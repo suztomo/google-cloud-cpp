@@ -20,10 +20,13 @@
 #include "google/cloud/common_options.h"
 #include "google/cloud/internal/rest_stub_helpers.h"
 #include "google/cloud/status_or.h"
+#include "absl/strings/str_cat.h"
 #include "google/longrunning/operations.pb.h"
 #include "google/spanner/admin/instance/v1/spanner_instance_admin.pb.h"
 #include <memory>
+#include <thread>
 #include <utility>
+#include <vector>
 
 namespace google {
 namespace cloud {
@@ -51,8 +54,7 @@ DefaultInstanceAdminRestStub::ListInstanceConfigs(
     google::spanner::admin::instance::v1::ListInstanceConfigsRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "instanceConfigs");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -73,8 +75,7 @@ DefaultInstanceAdminRestStub::GetInstanceConfig(
     google::spanner::admin::instance::v1::GetInstanceConfigRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<
@@ -95,8 +96,7 @@ DefaultInstanceAdminRestStub::AsyncCreateInstanceConfig(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
             "instanceConfigs");
         if (!path) {
           p.set_value(std::move(path).status());
@@ -125,8 +125,7 @@ DefaultInstanceAdminRestStub::CreateInstanceConfig(
     google::spanner::admin::instance::v1::CreateInstanceConfigRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "instanceConfigs");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -147,9 +146,8 @@ DefaultInstanceAdminRestStub::AsyncUpdateInstanceConfig(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(
-                request.instance_config().name()));
+            "v1", rest_internal::PathPiece::MultiSegment(
+                      request.instance_config().name()));
         if (!path) {
           p.set_value(std::move(path).status());
           return;
@@ -177,7 +175,7 @@ DefaultInstanceAdminRestStub::UpdateInstanceConfig(
     google::spanner::admin::instance::v1::UpdateInstanceConfigRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
+      "v1",
       rest_internal::PathPiece::MultiSegment(request.instance_config().name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -192,8 +190,7 @@ Status DefaultInstanceAdminRestStub::DeleteInstanceConfig(
     google::spanner::admin::instance::v1::DeleteInstanceConfigRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"etag", request.etag()});
@@ -214,8 +211,7 @@ DefaultInstanceAdminRestStub::ListInstanceConfigOperations(
     google::spanner::admin::instance::v1::
         ListInstanceConfigOperationsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "instanceConfigOperations");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -236,13 +232,13 @@ DefaultInstanceAdminRestStub::ListInstances(
     Options const& options,
     google::spanner::admin::instance::v1::ListInstancesRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "instances");
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "instances");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
+  query_params.push_back({"filter", request.filter()});
   query_params.push_back({"page_size", std::to_string(request.page_size())});
   query_params.push_back({"page_token", request.page_token()});
-  query_params.push_back({"filter", request.filter()});
   query_params =
       rest_internal::TrimEmptyQueryParameters(std::move(query_params));
   return rest_internal::Get<
@@ -258,8 +254,7 @@ DefaultInstanceAdminRestStub::ListInstancePartitions(
     google::spanner::admin::instance::v1::ListInstancePartitionsRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "instancePartitions");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -279,8 +274,7 @@ DefaultInstanceAdminRestStub::GetInstance(
     Options const& options,
     google::spanner::admin::instance::v1::GetInstanceRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<google::spanner::admin::instance::v1::Instance>(
@@ -300,8 +294,7 @@ DefaultInstanceAdminRestStub::AsyncCreateInstance(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
             "instances");
         if (!path) {
           p.set_value(std::move(path).status());
@@ -330,8 +323,8 @@ DefaultInstanceAdminRestStub::CreateInstance(
     google::spanner::admin::instance::v1::CreateInstanceRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "instances");
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "instances");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Post<google::longrunning::Operation>(
@@ -351,7 +344,7 @@ DefaultInstanceAdminRestStub::AsyncUpdateInstance(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
+            "v1",
             rest_internal::PathPiece::MultiSegment(request.instance().name()));
         if (!path) {
           p.set_value(std::move(path).status());
@@ -380,8 +373,7 @@ DefaultInstanceAdminRestStub::UpdateInstance(
     google::spanner::admin::instance::v1::UpdateInstanceRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.instance().name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.instance().name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Patch<google::longrunning::Operation>(
@@ -395,8 +387,7 @@ Status DefaultInstanceAdminRestStub::DeleteInstance(
     google::spanner::admin::instance::v1::DeleteInstanceRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Delete<google::cloud::rest_internal::EmptyResponseType>(
@@ -409,8 +400,7 @@ StatusOr<google::iam::v1::Policy> DefaultInstanceAdminRestStub::SetIamPolicy(
     Options const& options,
     google::iam::v1::SetIamPolicyRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.resource()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.resource()),
       rest_internal::PathPiece::Verb("setIamPolicy"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -424,8 +414,7 @@ StatusOr<google::iam::v1::Policy> DefaultInstanceAdminRestStub::GetIamPolicy(
     Options const& options,
     google::iam::v1::GetIamPolicyRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.resource()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.resource()),
       rest_internal::PathPiece::Verb("getIamPolicy"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -440,8 +429,7 @@ DefaultInstanceAdminRestStub::TestIamPermissions(
     Options const& options,
     google::iam::v1::TestIamPermissionsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.resource()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.resource()),
       rest_internal::PathPiece::Verb("testIamPermissions"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -457,8 +445,7 @@ DefaultInstanceAdminRestStub::GetInstancePartition(
     google::spanner::admin::instance::v1::GetInstancePartitionRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<
@@ -479,8 +466,7 @@ DefaultInstanceAdminRestStub::AsyncCreateInstancePartition(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
             "instancePartitions");
         if (!path) {
           p.set_value(std::move(path).status());
@@ -509,8 +495,7 @@ DefaultInstanceAdminRestStub::CreateInstancePartition(
     google::spanner::admin::instance::v1::CreateInstancePartitionRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "instancePartitions");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -525,8 +510,7 @@ Status DefaultInstanceAdminRestStub::DeleteInstancePartition(
     google::spanner::admin::instance::v1::DeleteInstancePartitionRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"etag", request.etag()});
@@ -549,9 +533,8 @@ DefaultInstanceAdminRestStub::AsyncUpdateInstancePartition(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(
-                request.instance_partition().name()));
+            "v1", rest_internal::PathPiece::MultiSegment(
+                      request.instance_partition().name()));
         if (!path) {
           p.set_value(std::move(path).status());
           return;
@@ -578,10 +561,9 @@ DefaultInstanceAdminRestStub::UpdateInstancePartition(
     Options const& options,
     google::spanner::admin::instance::v1::UpdateInstancePartitionRequest const&
         request) {
-  StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(
-          request.instance_partition().name()));
+  StatusOr<std::string> path =
+      rest_internal::EncodePath("v1", rest_internal::PathPiece::MultiSegment(
+                                          request.instance_partition().name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Patch<google::longrunning::Operation>(
@@ -597,8 +579,7 @@ DefaultInstanceAdminRestStub::ListInstancePartitionOperations(
     google::spanner::admin::instance::v1::
         ListInstancePartitionOperationsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "instancePartitionOperations");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -624,8 +605,7 @@ DefaultInstanceAdminRestStub::AsyncMoveInstance(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.name()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.name()),
             rest_internal::PathPiece::Verb("move"));
         if (!path) {
           p.set_value(std::move(path).status());
@@ -653,8 +633,7 @@ DefaultInstanceAdminRestStub::MoveInstance(
     Options const& options,
     google::spanner::admin::instance::v1::MoveInstanceRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()),
       rest_internal::PathPiece::Verb("move"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -669,13 +648,14 @@ DefaultInstanceAdminRestStub::ListOperations(
     Options const& options,
     google::longrunning::ListOperationsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"filter", request.filter()});
   query_params.push_back({"page_size", std::to_string(request.page_size())});
   query_params.push_back({"page_token", request.page_token()});
+  query_params.push_back({"return_partial_success",
+                          (request.return_partial_success() ? "1" : "0")});
   query_params =
       rest_internal::TrimEmptyQueryParameters(std::move(query_params));
   return rest_internal::Get<google::longrunning::ListOperationsResponse>(
@@ -689,8 +669,7 @@ DefaultInstanceAdminRestStub::GetOperation(
     Options const& options,
     google::longrunning::GetOperationRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<google::longrunning::Operation>(
@@ -703,8 +682,7 @@ Status DefaultInstanceAdminRestStub::DeleteOperation(
     Options const& options,
     google::longrunning::DeleteOperationRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Delete<google::cloud::rest_internal::EmptyResponseType>(
@@ -717,8 +695,7 @@ Status DefaultInstanceAdminRestStub::CancelOperation(
     Options const& options,
     google::longrunning::CancelOperationRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()),
       rest_internal::PathPiece::Verb("cancel"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;

@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_RELIABILITY_RISKS_V1_MOCKS_MOCK_RELIABILITY_RISKS_CONNECTION_H
 
 #include "google/cloud/compute/reliability_risks/v1/reliability_risks_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `ReliabilityRisksConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `ReliabilityRisksClient`. To do so,
- * construct an object of type `ReliabilityRisksClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockReliabilityRisksConnection
     : public compute_reliability_risks_v1::ReliabilityRisksConnection {

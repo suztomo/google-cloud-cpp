@@ -19,9 +19,10 @@
 #include "google/cloud/compute/storage_pools/v1/internal/storage_pools_rest_metadata_decorator.h"
 #include "google/cloud/internal/api_client_header.h"
 #include "google/cloud/internal/rest_set_metadata.h"
+#include "google/cloud/internal/routing_matcher.h"
+#include "google/cloud/internal/url_encode.h"
 #include "google/cloud/status_or.h"
 #include "absl/strings/str_cat.h"
-#include "absl/strings/str_format.h"
 #include <memory>
 #include <utility>
 

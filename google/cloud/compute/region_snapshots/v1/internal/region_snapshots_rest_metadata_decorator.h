@@ -19,12 +19,9 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_SNAPSHOTS_V1_INTERNAL_REGION_SNAPSHOTS_REST_METADATA_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_SNAPSHOTS_V1_INTERNAL_REGION_SNAPSHOTS_REST_METADATA_DECORATOR_H
 
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/compute/region_snapshots/v1/internal/region_snapshots_rest_stub.h"
-#include "google/cloud/compute/region_snapshots/v1/region_snapshots.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

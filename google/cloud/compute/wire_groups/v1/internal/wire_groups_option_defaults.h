@@ -26,7 +26,6 @@ namespace google {
 namespace cloud {
 namespace compute_wire_groups_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options WireGroupsDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

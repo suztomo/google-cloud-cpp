@@ -18,7 +18,9 @@
 // google/cloud/compute/organization_security_policies/v1/organization_security_policies.proto
 
 #include "google/cloud/compute/organization_security_policies/v1/organization_security_policies_client.h"
+#include "google/cloud/compute/organization_security_policies/v1/organization_security_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -112,7 +112,7 @@ Idempotency InstanceGroupManagersConnectionIdempotencyPolicy::ListErrors(
 Idempotency
 InstanceGroupManagersConnectionIdempotencyPolicy::ListManagedInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
-        ListManagedInstancesRequest const&) {
+        ListManagedInstancesRequest) {  // NOLINT
   return Idempotency::kNonIdempotent;
 }
 

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/network_attachments/v1/network_attachments.proto
 
 #include "google/cloud/compute/network_attachments/v1/network_attachments_client.h"
+#include "google/cloud/compute/network_attachments/v1/network_attachments_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_SUBNETWORKS_V1_MOCKS_MOCK_SUBNETWORKS_CONNECTION_H
 
 #include "google/cloud/compute/subnetworks/v1/subnetworks_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `SubnetworksConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `SubnetworksClient`. To do so,
- * construct an object of type `SubnetworksClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockSubnetworksConnection
     : public compute_subnetworks_v1::SubnetworksConnection {
@@ -56,83 +44,35 @@ class MockSubnetworksConnection
            AggregatedListSubnetworksRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteSubnetwork(Matcher<google::cloud::cpp::compute::subnetworks::v1::DeleteSubnetworkRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteSubnetwork,
               (google::cloud::cpp::compute::subnetworks::v1::
                    DeleteSubnetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteSubnetwork(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteSubnetwork,
               (NoAwaitTag, google::cloud::cpp::compute::subnetworks::v1::
                                DeleteSubnetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteSubnetwork(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteSubnetwork,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// ExpandIpCidrRange(Matcher<google::cloud::cpp::compute::subnetworks::v1::ExpandIpCidrRangeRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               ExpandIpCidrRange,
               (google::cloud::cpp::compute::subnetworks::v1::
                    ExpandIpCidrRangeRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, ExpandIpCidrRange(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               ExpandIpCidrRange,
               (NoAwaitTag, google::cloud::cpp::compute::subnetworks::v1::
                                ExpandIpCidrRangeRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// ExpandIpCidrRange(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               ExpandIpCidrRange,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -150,42 +90,18 @@ class MockSubnetworksConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertSubnetwork(Matcher<google::cloud::cpp::compute::subnetworks::v1::InsertSubnetworkRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertSubnetwork,
               (google::cloud::cpp::compute::subnetworks::v1::
                    InsertSubnetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertSubnetwork(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertSubnetwork,
               (NoAwaitTag, google::cloud::cpp::compute::subnetworks::v1::
                                InsertSubnetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertSubnetwork(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertSubnetwork,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -204,42 +120,18 @@ class MockSubnetworksConnection
       (google::cloud::cpp::compute::subnetworks::v1::ListUsableRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchSubnetwork(Matcher<google::cloud::cpp::compute::subnetworks::v1::PatchSubnetworkRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchSubnetwork,
               (google::cloud::cpp::compute::subnetworks::v1::
                    PatchSubnetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchSubnetwork(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchSubnetwork,
               (NoAwaitTag, google::cloud::cpp::compute::subnetworks::v1::
                                PatchSubnetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchSubnetwork(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchSubnetwork,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -251,42 +143,18 @@ class MockSubnetworksConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// SetPrivateIpGoogleAccess(Matcher<google::cloud::cpp::compute::subnetworks::v1::SetPrivateIpGoogleAccessRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               SetPrivateIpGoogleAccess,
               (google::cloud::cpp::compute::subnetworks::v1::
                    SetPrivateIpGoogleAccessRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, SetPrivateIpGoogleAccess(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               SetPrivateIpGoogleAccess,
               (NoAwaitTag, google::cloud::cpp::compute::subnetworks::v1::
                                SetPrivateIpGoogleAccessRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// SetPrivateIpGoogleAccess(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               SetPrivateIpGoogleAccess,
               (google::cloud::cpp::compute::v1::Operation const& operation),

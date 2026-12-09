@@ -18,7 +18,9 @@
 // google/cloud/compute/region_health_aggregation_policies/v1/region_health_aggregation_policies.proto
 
 #include "google/cloud/compute/region_health_aggregation_policies/v1/region_health_aggregation_policies_client.h"
+#include "google/cloud/compute/region_health_aggregation_policies/v1/region_health_aggregation_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

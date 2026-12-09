@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct PacketMirroringsRetryPolicyOption {
   using Type = std::shared_ptr<PacketMirroringsRetryPolicy>;
@@ -42,8 +40,6 @@ struct PacketMirroringsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct PacketMirroringsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct PacketMirroringsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct PacketMirroringsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<PacketMirroringsConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct PacketMirroringsConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct PacketMirroringsPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct PacketMirroringsPollingPolicyOption {
 
 /**
  * The options applicable to PacketMirrorings.
- *
- * @ingroup google-cloud-compute-options
  */
 using PacketMirroringsPolicyOptionList =
     OptionList<PacketMirroringsRetryPolicyOption,

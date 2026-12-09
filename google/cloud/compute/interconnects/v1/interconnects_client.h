@@ -21,6 +21,8 @@
 
 #include "google/cloud/compute/interconnects/v1/interconnects_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
@@ -29,41 +31,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_interconnects_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the interconnects resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects
-///
-/// This client uses Interconnects version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class InterconnectsClient {
  public:
   explicit InterconnectsClient(
@@ -90,190 +66,55 @@ class InterconnectsClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Deletes the specified Interconnect.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect  Name of the interconnect to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.DeleteInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L162}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInterconnect(std::string const& project,
                      std::string const& interconnect, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInterconnect
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified Interconnect.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInterconnect(
       NoAwaitTag, std::string const& project, std::string const& interconnect,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified Interconnect.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.DeleteInterconnectRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.DeleteInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L162}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInterconnect(google::cloud::cpp::compute::interconnects::v1::
                          DeleteInterconnectRequest const& request,
                      Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInterconnect
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified Interconnect.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInterconnect(
       NoAwaitTag,
       google::cloud::cpp::compute::interconnects::v1::
           DeleteInterconnectRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInterconnect
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified Interconnect.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInterconnect(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified Interconnect. Get a list of available Interconnects
   /// by making a list() request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect  Name of the interconnect to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Interconnect])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.GetInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L202}
-  /// [google.cloud.cpp.compute.v1.Interconnect]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L31}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Interconnect> GetInterconnect(
       std::string const& project, std::string const& interconnect,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified Interconnect. Get a list of available Interconnects
   /// by making a list() request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.GetInterconnectRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Interconnect])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.GetInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L202}
-  /// [google.cloud.cpp.compute.v1.Interconnect]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L31}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Interconnect> GetInterconnect(
       google::cloud::cpp::compute::interconnects::v1::
           GetInterconnectRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the interconnectDiagnostics for the specified
   /// Interconnect.
   ///
@@ -285,32 +126,10 @@ class InterconnectsClient {
   /// connection is a global resource. A global outage can prevent this
   /// API from functioning properly.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/getDiagnostics
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect  Name of the interconnect resource to query.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InterconnectsGetDiagnosticsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.GetDiagnosticsRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L191}
-  /// [google.cloud.cpp.compute.v1.InterconnectsGetDiagnosticsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L667}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::InterconnectsGetDiagnosticsResponse>
   GetDiagnostics(std::string const& project, std::string const& interconnect,
                  Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the interconnectDiagnostics for the specified
   /// Interconnect.
   ///
@@ -322,677 +141,215 @@ class InterconnectsClient {
   /// connection is a global resource. A global outage can prevent this
   /// API from functioning properly.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/getDiagnostics
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.GetDiagnosticsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InterconnectsGetDiagnosticsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.GetDiagnosticsRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L191}
-  /// [google.cloud.cpp.compute.v1.InterconnectsGetDiagnosticsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L667}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::InterconnectsGetDiagnosticsResponse>
   GetDiagnostics(google::cloud::cpp::compute::interconnects::v1::
                      GetDiagnosticsRequest const& request,
                  Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the interconnectMacsecConfig for the specified
   /// Interconnect.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/getMacsecConfig
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect  Name of the interconnect resource to query.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InterconnectsGetMacsecConfigResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.GetMacsecConfigRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L213}
-  /// [google.cloud.cpp.compute.v1.InterconnectsGetMacsecConfigResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L672}
-  ///
-  // clang-format on
   StatusOr<
       google::cloud::cpp::compute::v1::InterconnectsGetMacsecConfigResponse>
   GetMacsecConfig(std::string const& project, std::string const& interconnect,
                   Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the interconnectMacsecConfig for the specified
   /// Interconnect.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/getMacsecConfig
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.GetMacsecConfigRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InterconnectsGetMacsecConfigResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.GetMacsecConfigRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L213}
-  /// [google.cloud.cpp.compute.v1.InterconnectsGetMacsecConfigResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L672}
-  ///
-  // clang-format on
   StatusOr<
       google::cloud::cpp::compute::v1::InterconnectsGetMacsecConfigResponse>
   GetMacsecConfig(google::cloud::cpp::compute::interconnects::v1::
                       GetMacsecConfigRequest const& request,
                   Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates an Interconnect in the specified project using
   /// the data included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect_resource  The Interconnect for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.InsertInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L224}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInterconnect(std::string const& project,
                      google::cloud::cpp::compute::v1::Interconnect const&
                          interconnect_resource,
                      Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInterconnect
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates an Interconnect in the specified project using
+  /// the data included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertInterconnect(
       NoAwaitTag, std::string const& project,
       google::cloud::cpp::compute::v1::Interconnect const&
           interconnect_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates an Interconnect in the specified project using
   /// the data included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.InsertInterconnectRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.InsertInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L224}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInterconnect(google::cloud::cpp::compute::interconnects::v1::
                          InsertInterconnectRequest const& request,
                      Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInterconnect
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates an Interconnect in the specified project using
+  /// the data included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertInterconnect(
       NoAwaitTag,
       google::cloud::cpp::compute::interconnects::v1::
           InsertInterconnectRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInterconnect
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates an Interconnect in the specified project using
+  /// the data included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInterconnect(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of Interconnects available to the specified project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.Interconnect], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.ListInterconnectsRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L253}
-  /// [google.cloud.cpp.compute.v1.Interconnect]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L31}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::Interconnect> ListInterconnects(
       std::string const& project, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of Interconnects available to the specified project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.ListInterconnectsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.Interconnect], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.ListInterconnectsRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L253}
-  /// [google.cloud.cpp.compute.v1.Interconnect]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_087.proto#L31}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::Interconnect> ListInterconnects(
       google::cloud::cpp::compute::interconnects::v1::ListInterconnectsRequest
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified Interconnect with the data included in the request.
   /// This method supportsPATCH
   /// semantics and uses theJSON merge
   /// patch format and processing rules.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/patch
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect  Name of the interconnect to update.
-  /// @param interconnect_resource  The Interconnect for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.PatchInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L347}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchInterconnect(std::string const& project, std::string const& interconnect,
                     google::cloud::cpp::compute::v1::Interconnect const&
                         interconnect_resource,
                     Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchInterconnect
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified Interconnect with the data included in the request.
+  /// This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchInterconnect(
       NoAwaitTag, std::string const& project, std::string const& interconnect,
       google::cloud::cpp::compute::v1::Interconnect const&
           interconnect_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified Interconnect with the data included in the request.
   /// This method supportsPATCH
   /// semantics and uses theJSON merge
   /// patch format and processing rules.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/patch
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.PatchInterconnectRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.PatchInterconnectRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L347}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchInterconnect(google::cloud::cpp::compute::interconnects::v1::
                         PatchInterconnectRequest const& request,
                     Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchInterconnect
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified Interconnect with the data included in the request.
+  /// This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchInterconnect(
       NoAwaitTag,
       google::cloud::cpp::compute::interconnects::v1::
           PatchInterconnectRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchInterconnect
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Updates the specified Interconnect with the data included in the request.
+  /// This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/patch
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchInterconnect(google::cloud::cpp::compute::v1::Operation const& operation,
                     Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the labels on an Interconnect. To learn more about labels,
   /// read the Labeling
   /// Resources documentation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setLabels
-  ///
-  /// @param project  Project ID for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param global_set_labels_request_resource  The GlobalSetLabelsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.SetLabelsRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L380}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       std::string const& project, std::string const& resource,
       google::cloud::cpp::compute::v1::GlobalSetLabelsRequest const&
           global_set_labels_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the labels on an Interconnect. To learn more about labels,
+  /// read the Labeling
+  /// Resources documentation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setLabels
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetLabels(
       NoAwaitTag, std::string const& project, std::string const& resource,
       google::cloud::cpp::compute::v1::GlobalSetLabelsRequest const&
           global_set_labels_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the labels on an Interconnect. To learn more about labels,
   /// read the Labeling
   /// Resources documentation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setLabels
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.SetLabelsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.SetLabelsRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L380}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       google::cloud::cpp::compute::interconnects::v1::SetLabelsRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the labels on an Interconnect. To learn more about labels,
+  /// read the Labeling
+  /// Resources documentation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setLabels
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetLabels(
       NoAwaitTag,
       google::cloud::cpp::compute::interconnects::v1::SetLabelsRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets the labels on an Interconnect. To learn more about labels,
+  /// read the Labeling
+  /// Resources documentation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setLabels
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets name of an interconnect.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setName
-  ///
-  /// @param project  Project ID for this request.
-  /// @param interconnect  Name of the interconnect to update.
-  /// @param interconnects_set_name_request_resource  The InterconnectsSetNameRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.SetNameRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L399}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetName(
       std::string const& project, std::string const& interconnect,
       google::cloud::cpp::compute::v1::InterconnectsSetNameRequest const&
           interconnects_set_name_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetName
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets name of an interconnect.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setName
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetName(
       NoAwaitTag, std::string const& project, std::string const& interconnect,
       google::cloud::cpp::compute::v1::InterconnectsSetNameRequest const&
           interconnects_set_name_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets name of an interconnect.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setName
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.interconnects.v1.SetNameRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.interconnects.v1.SetNameRequest]: @cloud_cpp_reference_link{google/cloud/compute/interconnects/v1/interconnects.proto#L399}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetName(
       google::cloud::cpp::compute::interconnects::v1::SetNameRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetName
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets name of an interconnect.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setName
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetName(
       NoAwaitTag,
       google::cloud::cpp::compute::interconnects::v1::SetNameRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetName
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets name of an interconnect.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/interconnects/setName
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetName(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});

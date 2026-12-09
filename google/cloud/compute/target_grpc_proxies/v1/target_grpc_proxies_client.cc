@@ -17,7 +17,9 @@
 // source: google/cloud/compute/target_grpc_proxies/v1/target_grpc_proxies.proto
 
 #include "google/cloud/compute/target_grpc_proxies/v1/target_grpc_proxies_client.h"
+#include "google/cloud/compute/target_grpc_proxies/v1/target_grpc_proxies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

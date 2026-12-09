@@ -17,7 +17,9 @@
 // source: google/cloud/compute/wire_groups/v1/wire_groups.proto
 
 #include "google/cloud/compute/wire_groups/v1/wire_groups_client.h"
+#include "google/cloud/compute/wire_groups/v1/wire_groups_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

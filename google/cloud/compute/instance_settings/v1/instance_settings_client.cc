@@ -17,7 +17,9 @@
 // source: google/cloud/compute/instance_settings/v1/instance_settings.proto
 
 #include "google/cloud/compute/instance_settings/v1/instance_settings_client.h"
+#include "google/cloud/compute/instance_settings/v1/instance_settings_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/node_groups/v1/node_groups.proto
 
 #include "google/cloud/compute/node_groups/v1/node_groups_client.h"
+#include "google/cloud/compute/node_groups/v1/node_groups_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

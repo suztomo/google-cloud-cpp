@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct UrlMapsRetryPolicyOption {
   using Type = std::shared_ptr<UrlMapsRetryPolicy>;
@@ -42,8 +40,6 @@ struct UrlMapsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct UrlMapsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct UrlMapsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct UrlMapsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<UrlMapsConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct UrlMapsConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct UrlMapsPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct UrlMapsPollingPolicyOption {
 
 /**
  * The options applicable to UrlMaps.
- *
- * @ingroup google-cloud-compute-options
  */
 using UrlMapsPolicyOptionList =
     OptionList<UrlMapsRetryPolicyOption, UrlMapsBackoffPolicyOption,

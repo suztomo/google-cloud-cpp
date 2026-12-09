@@ -18,9 +18,9 @@
 // google/cloud/compute/region_network_firewall_policies/v1/region_network_firewall_policies.proto
 
 #include "google/cloud/compute/region_network_firewall_policies/v1/internal/region_network_firewall_policies_rest_connection_impl.h"
-#include "google/cloud/compute/region_network_firewall_policies/v1/internal/region_network_firewall_policies_rest_stub_factory.h"
+#include "google/cloud/compute/region_network_firewall_policies/v1/internal/region_network_firewall_policies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -47,7 +47,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::
       options_(internal::MergeOptions(
           std::move(options),
           RegionNetworkFirewallPoliciesConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::AddAssociation(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -96,16 +95,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::AddAssociation(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -124,7 +123,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::AddAssociation(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::AddAssociation(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -163,23 +161,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::AddAssociation(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::AddRule(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -228,16 +223,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::AddRule(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -256,7 +251,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::AddRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::AddRule(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -295,23 +289,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::AddRule(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::CloneRules(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -360,16 +351,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::CloneRules(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -388,7 +379,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::CloneRules(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::CloneRules(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -427,23 +417,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::CloneRules(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::DeleteFirewallPolicy(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -492,16 +479,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::DeleteFirewallPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -520,7 +507,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::DeleteFirewallPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::DeleteFirewallPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -559,20 +545,18 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::DeleteFirewallPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -656,7 +640,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::GetRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::InsertFirewallPolicy(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -705,16 +688,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::InsertFirewallPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -733,7 +716,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::InsertFirewallPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::InsertFirewallPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -772,20 +754,18 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::InsertFirewallPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -831,7 +811,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::PatchFirewallPolicy(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -880,16 +859,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchFirewallPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -908,7 +887,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchFirewallPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::PatchFirewallPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -947,23 +925,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchFirewallPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::PatchAssociation(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -1012,16 +987,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchAssociation(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1040,7 +1015,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchAssociation(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::PatchAssociation(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1079,23 +1053,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchAssociation(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::PatchRule(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -1144,16 +1115,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchRule(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1172,7 +1143,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::PatchRule(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1211,23 +1181,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::PatchRule(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveAssociation(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -1276,16 +1243,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveAssociation(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1304,7 +1271,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveAssociation(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveAssociation(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1343,23 +1309,20 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveAssociation(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveRule(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
@@ -1408,16 +1371,16 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveRule(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1436,7 +1399,6 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveRule(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1475,20 +1437,18 @@ RegionNetworkFirewallPoliciesRestConnectionImpl::RemoveRule(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

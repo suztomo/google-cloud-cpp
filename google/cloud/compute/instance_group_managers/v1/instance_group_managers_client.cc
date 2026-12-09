@@ -18,7 +18,9 @@
 // google/cloud/compute/instance_group_managers/v1/instance_group_managers.proto
 
 #include "google/cloud/compute/instance_group_managers/v1/instance_group_managers_client.h"
+#include "google/cloud/compute/instance_group_managers/v1/instance_group_managers_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {
@@ -554,8 +556,7 @@ InstanceGroupManagersClient::ListErrors(
   return connection_->ListErrors(std::move(request));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::
-             InstanceGroupManagersListManagedInstancesResponse>
+StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
 InstanceGroupManagersClient::ListManagedInstances(
     std::string const& project, std::string const& zone,
     std::string const& instance_group_manager, Options opts) {
@@ -568,14 +569,13 @@ InstanceGroupManagersClient::ListManagedInstances(
   return connection_->ListManagedInstances(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::
-             InstanceGroupManagersListManagedInstancesResponse>
+StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
 InstanceGroupManagersClient::ListManagedInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
-        ListManagedInstancesRequest const& request,
+        ListManagedInstancesRequest request,
     Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->ListManagedInstances(request);
+  return connection_->ListManagedInstances(std::move(request));
 }
 
 StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>

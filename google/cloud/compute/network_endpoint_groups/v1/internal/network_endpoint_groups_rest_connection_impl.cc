@@ -18,9 +18,9 @@
 // google/cloud/compute/network_endpoint_groups/v1/network_endpoint_groups.proto
 
 #include "google/cloud/compute/network_endpoint_groups/v1/internal/network_endpoint_groups_rest_connection_impl.h"
-#include "google/cloud/compute/network_endpoint_groups/v1/internal/network_endpoint_groups_rest_stub_factory.h"
+#include "google/cloud/compute/network_endpoint_groups/v1/internal/network_endpoint_groups_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -93,7 +93,6 @@ NetworkEndpointGroupsRestConnectionImpl::AggregatedListNetworkEndpointGroups(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::AttachNetworkEndpoints(
     google::cloud::cpp::compute::network_endpoint_groups::v1::
@@ -141,16 +140,16 @@ NetworkEndpointGroupsRestConnectionImpl::AttachNetworkEndpoints(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -169,7 +168,6 @@ NetworkEndpointGroupsRestConnectionImpl::AttachNetworkEndpoints(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::AttachNetworkEndpoints(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -208,23 +206,20 @@ NetworkEndpointGroupsRestConnectionImpl::AttachNetworkEndpoints(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::DeleteNetworkEndpointGroup(
     google::cloud::cpp::compute::network_endpoint_groups::v1::
@@ -272,16 +267,16 @@ NetworkEndpointGroupsRestConnectionImpl::DeleteNetworkEndpointGroup(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -301,7 +296,6 @@ NetworkEndpointGroupsRestConnectionImpl::DeleteNetworkEndpointGroup(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::DeleteNetworkEndpointGroup(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -340,23 +334,20 @@ NetworkEndpointGroupsRestConnectionImpl::DeleteNetworkEndpointGroup(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::DetachNetworkEndpoints(
     google::cloud::cpp::compute::network_endpoint_groups::v1::
@@ -404,16 +395,16 @@ NetworkEndpointGroupsRestConnectionImpl::DetachNetworkEndpoints(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -432,7 +423,6 @@ NetworkEndpointGroupsRestConnectionImpl::DetachNetworkEndpoints(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::DetachNetworkEndpoints(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -471,20 +461,18 @@ NetworkEndpointGroupsRestConnectionImpl::DetachNetworkEndpoints(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -503,7 +491,6 @@ NetworkEndpointGroupsRestConnectionImpl::GetNetworkEndpointGroup(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::InsertNetworkEndpointGroup(
     google::cloud::cpp::compute::network_endpoint_groups::v1::
@@ -551,16 +538,16 @@ NetworkEndpointGroupsRestConnectionImpl::InsertNetworkEndpointGroup(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -580,7 +567,6 @@ NetworkEndpointGroupsRestConnectionImpl::InsertNetworkEndpointGroup(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 NetworkEndpointGroupsRestConnectionImpl::InsertNetworkEndpointGroup(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -619,20 +605,18 @@ NetworkEndpointGroupsRestConnectionImpl::InsertNetworkEndpointGroup(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 

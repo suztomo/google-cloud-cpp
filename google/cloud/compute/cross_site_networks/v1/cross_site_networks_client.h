@@ -21,48 +21,25 @@
 
 #include "google/cloud/compute/cross_site_networks/v1/cross_site_networks_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
+#include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_cross_site_networks_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the crossSiteNetworks resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks
-///
-/// This client uses CrossSiteNetworks version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class CrossSiteNetworksClient {
  public:
   explicit CrossSiteNetworksClient(
@@ -90,218 +67,57 @@ class CrossSiteNetworksClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Deletes the specified cross-site network in the given scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param cross_site_network  Name of the cross-site network to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.DeleteCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L104}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteCrossSiteNetwork(std::string const& project,
                          std::string const& cross_site_network,
                          Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteCrossSiteNetwork
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified cross-site network in the given scope.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteCrossSiteNetwork(
       NoAwaitTag, std::string const& project,
       std::string const& cross_site_network, Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified cross-site network in the given scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.cross_site_networks.v1.DeleteCrossSiteNetworkRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.DeleteCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L104}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteCrossSiteNetwork(google::cloud::cpp::compute::cross_site_networks::v1::
                              DeleteCrossSiteNetworkRequest const& request,
                          Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteCrossSiteNetwork
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified cross-site network in the given scope.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteCrossSiteNetwork(
       NoAwaitTag,
       google::cloud::cpp::compute::cross_site_networks::v1::
           DeleteCrossSiteNetworkRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteCrossSiteNetwork
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified cross-site network in the given scope.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteCrossSiteNetwork(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified cross-site network in the given scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param cross_site_network  Name of the cross-site network to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CrossSiteNetwork])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.GetCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L134}
-  /// [google.cloud.cpp.compute.v1.CrossSiteNetwork]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_028.proto#L28}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CrossSiteNetwork>
   GetCrossSiteNetwork(std::string const& project,
                       std::string const& cross_site_network, Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified cross-site network in the given scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.cross_site_networks.v1.GetCrossSiteNetworkRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CrossSiteNetwork])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.GetCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L134}
-  /// [google.cloud.cpp.compute.v1.CrossSiteNetwork]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_028.proto#L28}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CrossSiteNetwork>
   GetCrossSiteNetwork(google::cloud::cpp::compute::cross_site_networks::v1::
                           GetCrossSiteNetworkRequest const& request,
                       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a cross-site network in the specified project in the given scope
   /// using the parameters that are included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param cross_site_network_resource  The CrossSiteNetwork for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.InsertCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L145}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertCrossSiteNetwork(
       std::string const& project,
@@ -309,206 +125,57 @@ class CrossSiteNetworksClient {
           cross_site_network_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertCrossSiteNetwork
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a cross-site network in the specified project in the given scope
+  /// using the parameters that are included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertCrossSiteNetwork(
       NoAwaitTag, std::string const& project,
       google::cloud::cpp::compute::v1::CrossSiteNetwork const&
           cross_site_network_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a cross-site network in the specified project in the given scope
   /// using the parameters that are included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.cross_site_networks.v1.InsertCrossSiteNetworkRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.InsertCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L145}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertCrossSiteNetwork(google::cloud::cpp::compute::cross_site_networks::v1::
                              InsertCrossSiteNetworkRequest const& request,
                          Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertCrossSiteNetwork
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a cross-site network in the specified project in the given scope
+  /// using the parameters that are included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertCrossSiteNetwork(
       NoAwaitTag,
       google::cloud::cpp::compute::cross_site_networks::v1::
           InsertCrossSiteNetworkRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertCrossSiteNetwork
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates a cross-site network in the specified project in the given scope
+  /// using the parameters that are included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertCrossSiteNetwork(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists the cross-site networks for a project in the given scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.CrossSiteNetwork], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.ListCrossSiteNetworksRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L178}
-  /// [google.cloud.cpp.compute.v1.CrossSiteNetwork]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_028.proto#L28}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::CrossSiteNetwork>
   ListCrossSiteNetworks(std::string const& project, Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists the cross-site networks for a project in the given scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.cross_site_networks.v1.ListCrossSiteNetworksRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.CrossSiteNetwork], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.ListCrossSiteNetworksRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L178}
-  /// [google.cloud.cpp.compute.v1.CrossSiteNetwork]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_028.proto#L28}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::CrossSiteNetwork>
   ListCrossSiteNetworks(google::cloud::cpp::compute::cross_site_networks::v1::
                             ListCrossSiteNetworksRequest request,
                         Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified cross-site network with the data included in
   /// the request. This method supportsPATCH
   /// semantics and uses theJSON merge
   /// patch format and processing rules.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/patch
-  ///
-  /// @param project  Project ID for this request.
-  /// @param cross_site_network  Name of the cross-site network to update.
-  /// @param update_mask  update_mask indicates fields to be updated as part of this request.
-  /// @param cross_site_network_resource  The CrossSiteNetwork for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.PatchCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L272}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchCrossSiteNetwork(std::string const& project,
                         std::string const& cross_site_network,
@@ -517,17 +184,11 @@ class CrossSiteNetworksClient {
                             cross_site_network_resource,
                         Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchCrossSiteNetwork
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified cross-site network with the data included in
+  /// the request. This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchCrossSiteNetwork(
       NoAwaitTag, std::string const& project,
       std::string const& cross_site_network, std::string const& update_mask,
@@ -535,74 +196,32 @@ class CrossSiteNetworksClient {
           cross_site_network_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified cross-site network with the data included in
   /// the request. This method supportsPATCH
   /// semantics and uses theJSON merge
   /// patch format and processing rules.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/patch
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.cross_site_networks.v1.PatchCrossSiteNetworkRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.cross_site_networks.v1.PatchCrossSiteNetworkRequest]: @cloud_cpp_reference_link{google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto#L272}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchCrossSiteNetwork(google::cloud::cpp::compute::cross_site_networks::v1::
                             PatchCrossSiteNetworkRequest const& request,
                         Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchCrossSiteNetwork
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified cross-site network with the data included in
+  /// the request. This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchCrossSiteNetwork(
       NoAwaitTag,
       google::cloud::cpp::compute::cross_site_networks::v1::
           PatchCrossSiteNetworkRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchCrossSiteNetwork
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Updates the specified cross-site network with the data included in
+  /// the request. This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/crossSiteNetworks/patch
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchCrossSiteNetwork(
       google::cloud::cpp::compute::v1::Operation const& operation,

@@ -21,6 +21,9 @@
 #include "google/cloud/compute/reservation_blocks/v1/reservation_blocks_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,19 +35,17 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options ReservationBlocksDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_RESERVATION_BLOCKS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_RESERVATION_BLOCKS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_reservation_blocks_v1::
                        ReservationBlocksRetryPolicyOption>()) {
     options.set<
         compute_reservation_blocks_v1::ReservationBlocksRetryPolicyOption>(
         compute_reservation_blocks_v1::ReservationBlocksLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_reservation_blocks_v1::

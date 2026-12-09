@@ -22,6 +22,8 @@
 
 #include "google/cloud/compute/region_security_policies/v1/region_security_policies_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
@@ -30,41 +32,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_region_security_policies_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the regionSecurityPolicies resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies
-///
-/// This client uses RegionSecurityPolicies version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class RegionSecurityPoliciesClient {
  public:
   explicit RegionSecurityPoliciesClient(
@@ -94,38 +70,8 @@ class RegionSecurityPoliciesClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Inserts a rule into a security policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/addRule
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to update.
-  /// @param security_policy_rule_resource  The SecurityPolicyRule for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.AddRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L170}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AddRule(
       std::string const& project, std::string const& region,
       std::string const& security_policy,
@@ -133,17 +79,8 @@ class RegionSecurityPoliciesClient {
           security_policy_rule_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddRule
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Inserts a rule into a security policy.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/addRule
   StatusOr<google::cloud::cpp::compute::v1::Operation> AddRule(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& security_policy,
@@ -151,564 +88,152 @@ class RegionSecurityPoliciesClient {
           security_policy_rule_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Inserts a rule into a security policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/addRule
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.AddRuleRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.AddRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L170}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AddRule(
       google::cloud::cpp::compute::region_security_policies::v1::
           AddRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddRule
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Inserts a rule into a security policy.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/addRule
   StatusOr<google::cloud::cpp::compute::v1::Operation> AddRule(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           AddRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddRule
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Inserts a rule into a security policy.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/addRule
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AddRule(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.DeleteSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L198}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteSecurityPolicy(std::string const& project, std::string const& region,
                        std::string const& security_policy, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified policy.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteSecurityPolicy(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& security_policy, Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.DeleteSecurityPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.DeleteSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L198}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteSecurityPolicy(google::cloud::cpp::compute::region_security_policies::
                            v1::DeleteSecurityPolicyRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified policy.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteSecurityPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           DeleteSecurityPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteSecurityPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified policy.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteSecurityPolicy(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// List all of the ordered rules present in a single specified policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to get.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.SecurityPolicy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.GetSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L252}
-  /// [google.cloud.cpp.compute.v1.SecurityPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_147.proto#L31}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::SecurityPolicy> GetSecurityPolicy(
       std::string const& project, std::string const& region,
       std::string const& security_policy, Options opts = {});
 
-  // clang-format off
-  ///
   /// List all of the ordered rules present in a single specified policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.GetSecurityPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.SecurityPolicy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.GetSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L252}
-  /// [google.cloud.cpp.compute.v1.SecurityPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_147.proto#L31}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::SecurityPolicy> GetSecurityPolicy(
       google::cloud::cpp::compute::region_security_policies::v1::
           GetSecurityPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets a rule at the specified priority.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/getRule
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to which the queried rule belongs.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.SecurityPolicyRule])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.GetRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L234}
-  /// [google.cloud.cpp.compute.v1.SecurityPolicyRule]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_147.proto#L504}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::SecurityPolicyRule> GetRule(
       std::string const& project, std::string const& region,
       std::string const& security_policy, Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets a rule at the specified priority.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/getRule
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.GetRuleRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.SecurityPolicyRule])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.GetRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L234}
-  /// [google.cloud.cpp.compute.v1.SecurityPolicyRule]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_147.proto#L504}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::SecurityPolicyRule> GetRule(
       google::cloud::cpp::compute::region_security_policies::v1::
           GetRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a new policy in the specified project using the data included in
   /// the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy_resource  The SecurityPolicy for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.InsertSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L267}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertSecurityPolicy(std::string const& project, std::string const& region,
                        google::cloud::cpp::compute::v1::SecurityPolicy const&
                            security_policy_resource,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a new policy in the specified project using the data included in
+  /// the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertSecurityPolicy(
       NoAwaitTag, std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::SecurityPolicy const&
           security_policy_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a new policy in the specified project using the data included in
   /// the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.InsertSecurityPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.InsertSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L267}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertSecurityPolicy(google::cloud::cpp::compute::region_security_policies::
                            v1::InsertSecurityPolicyRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a new policy in the specified project using the data included in
+  /// the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertSecurityPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           InsertSecurityPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertSecurityPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates a new policy in the specified project using the data included in
+  /// the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertSecurityPolicy(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// List all the policies that have been configured for the specified project
   /// and region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.SecurityPolicy], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.ListRegionSecurityPoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L306}
-  /// [google.cloud.cpp.compute.v1.SecurityPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_147.proto#L31}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::SecurityPolicy>
   ListRegionSecurityPolicies(std::string const& project,
                              std::string const& region, Options opts = {});
 
-  // clang-format off
-  ///
   /// List all the policies that have been configured for the specified project
   /// and region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.ListRegionSecurityPoliciesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.SecurityPolicy], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.ListRegionSecurityPoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L306}
-  /// [google.cloud.cpp.compute.v1.SecurityPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_147.proto#L31}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::SecurityPolicy>
   ListRegionSecurityPolicies(
       google::cloud::cpp::compute::region_security_policies::v1::
           ListRegionSecurityPoliciesRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Patches the specified policy with the data included in the request. To
   /// clear fields in the policy, leave the fields empty and specify them in the
   /// updateMask. This cannot be used to be update the rules in the policy.
   /// Please use the per rule methods like addRule, patchRule, and removeRule
   /// instead.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patch
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to update.
-  /// @param update_mask  Indicates fields to be cleared as part of this request.
-  /// @param security_policy_resource  The SecurityPolicy for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.PatchSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L438}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchSecurityPolicy(std::string const& project, std::string const& region,
                       std::string const& security_policy,
@@ -717,17 +242,12 @@ class RegionSecurityPoliciesClient {
                           security_policy_resource,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Patches the specified policy with the data included in the request. To
+  /// clear fields in the policy, leave the fields empty and specify them in the
+  /// updateMask. This cannot be used to be update the rules in the policy.
+  /// Please use the per rule methods like addRule, patchRule, and removeRule
+  /// instead.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchSecurityPolicy(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& security_policy, std::string const& update_mask,
@@ -735,113 +255,43 @@ class RegionSecurityPoliciesClient {
           security_policy_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Patches the specified policy with the data included in the request. To
   /// clear fields in the policy, leave the fields empty and specify them in the
   /// updateMask. This cannot be used to be update the rules in the policy.
   /// Please use the per rule methods like addRule, patchRule, and removeRule
   /// instead.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patch
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.PatchSecurityPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.PatchSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L438}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchSecurityPolicy(google::cloud::cpp::compute::region_security_policies::
                           v1::PatchSecurityPolicyRequest const& request,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Patches the specified policy with the data included in the request. To
+  /// clear fields in the policy, leave the fields empty and specify them in the
+  /// updateMask. This cannot be used to be update the rules in the policy.
+  /// Please use the per rule methods like addRule, patchRule, and removeRule
+  /// instead.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchSecurityPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           PatchSecurityPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchSecurityPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Patches the specified policy with the data included in the request. To
+  /// clear fields in the policy, leave the fields empty and specify them in the
+  /// updateMask. This cannot be used to be update the rules in the policy.
+  /// Please use the per rule methods like addRule, patchRule, and removeRule
+  /// instead.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patch
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchSecurityPolicy(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Patches a rule at the specified priority. To clear fields in the rule,
   /// leave the fields empty and specify them in the updateMask.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patchRule
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to update.
-  /// @param security_policy_rule_resource  The SecurityPolicyRule for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.PatchRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L404}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> PatchRule(
       std::string const& project, std::string const& region,
       std::string const& security_policy,
@@ -849,17 +299,9 @@ class RegionSecurityPoliciesClient {
           security_policy_rule_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchRule
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Patches a rule at the specified priority. To clear fields in the rule,
+  /// leave the fields empty and specify them in the updateMask.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patchRule
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchRule(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& security_policy,
@@ -867,229 +309,67 @@ class RegionSecurityPoliciesClient {
           security_policy_rule_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Patches a rule at the specified priority. To clear fields in the rule,
   /// leave the fields empty and specify them in the updateMask.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patchRule
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.PatchRuleRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.PatchRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L404}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> PatchRule(
       google::cloud::cpp::compute::region_security_policies::v1::
           PatchRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchRule
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Patches a rule at the specified priority. To clear fields in the rule,
+  /// leave the fields empty and specify them in the updateMask.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patchRule
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchRule(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           PatchRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchRule
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Patches a rule at the specified priority. To clear fields in the rule,
+  /// leave the fields empty and specify them in the updateMask.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/patchRule
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> PatchRule(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes a rule at the specified priority.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/removeRule
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param security_policy  Name of the security policy to update.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.RemoveRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L481}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> RemoveRule(
       std::string const& project, std::string const& region,
       std::string const& security_policy, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveRule
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes a rule at the specified priority.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/removeRule
   StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveRule(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& security_policy, Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes a rule at the specified priority.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/removeRule
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.RemoveRuleRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.RemoveRuleRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L481}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> RemoveRule(
       google::cloud::cpp::compute::region_security_policies::v1::
           RemoveRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveRule
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes a rule at the specified priority.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/removeRule
   StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveRule(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           RemoveRuleRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveRule
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes a rule at the specified priority.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/removeRule
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> RemoveRule(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the labels on a security policy. To learn more about labels,
   /// read the Labeling Resources
   /// documentation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/setLabels
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param region_set_labels_request_resource  The RegionSetLabelsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.SetLabelsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L505}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       std::string const& project, std::string const& region,
       std::string const& resource,
@@ -1097,17 +377,10 @@ class RegionSecurityPoliciesClient {
           region_set_labels_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the labels on a security policy. To learn more about labels,
+  /// read the Labeling Resources
+  /// documentation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/setLabels
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetLabels(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& resource,
@@ -1115,73 +388,29 @@ class RegionSecurityPoliciesClient {
           region_set_labels_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the labels on a security policy. To learn more about labels,
   /// read the Labeling Resources
   /// documentation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/setLabels
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_security_policies.v1.SetLabelsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_security_policies.v1.SetLabelsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_security_policies/v1/region_security_policies.proto#L505}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       google::cloud::cpp::compute::region_security_policies::v1::
           SetLabelsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the labels on a security policy. To learn more about labels,
+  /// read the Labeling Resources
+  /// documentation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/setLabels
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetLabels(
       NoAwaitTag,
       google::cloud::cpp::compute::region_security_policies::v1::
           SetLabelsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets the labels on a security policy. To learn more about labels,
+  /// read the Labeling Resources
+  /// documentation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionSecurityPolicies/setLabels
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});

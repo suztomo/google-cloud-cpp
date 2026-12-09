@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_TARGET_GRPC_PROXIES_V1_MOCKS_MOCK_TARGET_GRPC_PROXIES_CONNECTION_H
 
 #include "google/cloud/compute/target_grpc_proxies/v1/target_grpc_proxies_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,60 +29,24 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `TargetGrpcProxiesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `TargetGrpcProxiesClient`. To do so,
- * construct an object of type `TargetGrpcProxiesClient` with an instance of
- * this class. Then use the Google Test framework functions to program the
- * behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockTargetGrpcProxiesConnection
     : public compute_target_grpc_proxies_v1::TargetGrpcProxiesConnection {
  public:
   MOCK_METHOD(Options, options, (), (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteTargetGrpcProxy(Matcher<google::cloud::cpp::compute::target_grpc_proxies::v1::DeleteTargetGrpcProxyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteTargetGrpcProxy,
               (google::cloud::cpp::compute::target_grpc_proxies::v1::
                    DeleteTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteTargetGrpcProxy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteTargetGrpcProxy,
               (NoAwaitTag, google::cloud::cpp::compute::target_grpc_proxies::
                                v1::DeleteTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteTargetGrpcProxy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteTargetGrpcProxy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -94,42 +58,18 @@ class MockTargetGrpcProxiesConnection
                    GetTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertTargetGrpcProxy(Matcher<google::cloud::cpp::compute::target_grpc_proxies::v1::InsertTargetGrpcProxyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertTargetGrpcProxy,
               (google::cloud::cpp::compute::target_grpc_proxies::v1::
                    InsertTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertTargetGrpcProxy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertTargetGrpcProxy,
               (NoAwaitTag, google::cloud::cpp::compute::target_grpc_proxies::
                                v1::InsertTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertTargetGrpcProxy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertTargetGrpcProxy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -141,42 +81,18 @@ class MockTargetGrpcProxiesConnection
                    ListTargetGrpcProxiesRequest request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchTargetGrpcProxy(Matcher<google::cloud::cpp::compute::target_grpc_proxies::v1::PatchTargetGrpcProxyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchTargetGrpcProxy,
               (google::cloud::cpp::compute::target_grpc_proxies::v1::
                    PatchTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchTargetGrpcProxy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchTargetGrpcProxy,
               (NoAwaitTag, google::cloud::cpp::compute::target_grpc_proxies::
                                v1::PatchTargetGrpcProxyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchTargetGrpcProxy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchTargetGrpcProxy,
               (google::cloud::cpp::compute::v1::Operation const& operation),

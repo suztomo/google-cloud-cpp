@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_global_forwarding_rules_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options GlobalForwardingRulesDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

@@ -17,6 +17,11 @@
 // source: google/spanner/admin/database/v1/spanner_database_admin.proto
 
 #include "google/cloud/spanner/admin/internal/database_admin_auth_decorator.h"
+#include "google/cloud/internal/async_read_write_stream_auth.h"
+#include "google/cloud/internal/async_streaming_read_rpc_auth.h"
+#include "google/cloud/internal/async_streaming_write_rpc_auth.h"
+#include "google/cloud/internal/streaming_write_rpc_impl.h"
+#include "google/cloud/status_or.h"
 #include "google/spanner/admin/database/v1/spanner_database_admin.grpc.pb.h"
 #include <memory>
 #include <utility>

@@ -20,10 +20,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_MANAGED_RULESETS_V1_INTERNAL_MANAGED_RULESETS_REST_METADATA_DECORATOR_H
 
 #include "google/cloud/compute/managed_rulesets/v1/internal/managed_rulesets_rest_stub.h"
-#include "google/cloud/compute/managed_rulesets/v1/managed_rulesets.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

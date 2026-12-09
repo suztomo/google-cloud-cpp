@@ -245,6 +245,12 @@ StatusOr<google::iam::v1::Policy> DatabaseAdminClient::SetIamPolicy(
 }
 
 StatusOr<google::iam::v1::Policy> DatabaseAdminClient::SetIamPolicy(
+    google::iam::v1::SetIamPolicyRequest const& request, Options opts) {
+  internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
+  return connection_->SetIamPolicy(request);
+}
+
+StatusOr<google::iam::v1::Policy> DatabaseAdminClient::SetIamPolicy(
     std::string const& resource, IamUpdater const& updater, Options opts) {
   internal::CheckExpectedOptions<DatabaseAdminBackoffPolicyOption>(opts,
                                                                    __func__);
@@ -277,12 +283,6 @@ StatusOr<google::iam::v1::Policy> DatabaseAdminClient::SetIamPolicy(
     }
     std::this_thread::sleep_for(backoff_policy->OnCompletion());
   }
-}
-
-StatusOr<google::iam::v1::Policy> DatabaseAdminClient::SetIamPolicy(
-    google::iam::v1::SetIamPolicyRequest const& request, Options opts) {
-  internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->SetIamPolicy(request);
 }
 
 StatusOr<google::iam::v1::Policy> DatabaseAdminClient::GetIamPolicy(

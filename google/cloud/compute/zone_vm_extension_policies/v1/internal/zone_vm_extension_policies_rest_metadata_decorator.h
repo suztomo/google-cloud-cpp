@@ -20,12 +20,9 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ZONE_VM_EXTENSION_POLICIES_V1_INTERNAL_ZONE_VM_EXTENSION_POLICIES_REST_METADATA_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ZONE_VM_EXTENSION_POLICIES_V1_INTERNAL_ZONE_VM_EXTENSION_POLICIES_REST_METADATA_DECORATOR_H
 
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/compute/zone_vm_extension_policies/v1/internal/zone_vm_extension_policies_rest_stub.h"
-#include "google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

@@ -19,11 +19,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_CROSS_SITE_NETWORKS_V1_INTERNAL_CROSS_SITE_NETWORKS_REST_LOGGING_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_CROSS_SITE_NETWORKS_V1_INTERNAL_CROSS_SITE_NETWORKS_REST_LOGGING_DECORATOR_H
 
-#include "google/cloud/compute/cross_site_networks/v1/cross_site_networks.pb.h"
 #include "google/cloud/compute/cross_site_networks/v1/internal/cross_site_networks_rest_stub.h"
-#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

@@ -21,6 +21,7 @@
 #include "google/cloud/internal/async_streaming_read_rpc_auth.h"
 #include "google/cloud/internal/async_streaming_write_rpc_auth.h"
 #include "google/cloud/internal/streaming_write_rpc_impl.h"
+#include "google/cloud/status_or.h"
 #include "google/storage/v2/storage.grpc.pb.h"
 #include <memory>
 #include <utility>
@@ -174,7 +175,6 @@ StorageAuth::AsyncBidiReadObject(
   using StreamAuth = google::cloud::internal::AsyncStreamingReadWriteRpcAuth<
       google::storage::v2::BidiReadObjectRequest,
       google::storage::v2::BidiReadObjectResponse>;
-
   auto call = [child = child_, cq, options = std::move(options)](
                   std::shared_ptr<grpc::ClientContext> ctx) {
     return child->AsyncBidiReadObject(cq, std::move(ctx), options);
@@ -214,7 +214,6 @@ StorageAuth::AsyncBidiWriteObject(
   using StreamAuth = google::cloud::internal::AsyncStreamingReadWriteRpcAuth<
       google::storage::v2::BidiWriteObjectRequest,
       google::storage::v2::BidiWriteObjectResponse>;
-
   auto call = [child = child_, cq, options = std::move(options)](
                   std::shared_ptr<grpc::ClientContext> ctx) {
     return child->AsyncBidiWriteObject(cq, std::move(ctx), options);
@@ -313,7 +312,9 @@ future<Status> StorageAuth::AsyncDeleteObject(
              request](future<StatusOr<std::shared_ptr<grpc::ClientContext>>>
                           f) mutable {
         auto context = f.get();
-        if (!context) return make_ready_future(std::move(context).status());
+        if (!context) {
+          return make_ready_future(std::move(context).status());
+        }
         return child->AsyncDeleteObject(cq, *std::move(context),
                                         std::move(options), request);
       });
@@ -328,7 +329,6 @@ StorageAuth::AsyncReadObject(
     google::storage::v2::ReadObjectRequest const& request) {
   using StreamAuth = google::cloud::internal::AsyncStreamingReadRpcAuth<
       google::storage::v2::ReadObjectResponse>;
-
   auto& child = child_;
   auto call = [child, cq, opts = std::move(options),
                request](std::shared_ptr<grpc::ClientContext> ctx) {
@@ -348,10 +348,10 @@ StorageAuth::AsyncWriteObject(
   using StreamAuth = google::cloud::internal::AsyncStreamingWriteRpcAuth<
       google::storage::v2::WriteObjectRequest,
       google::storage::v2::WriteObjectResponse>;
-
-  auto call = [child = child_, cq, options = std::move(options)](
+  auto& child = child_;
+  auto call = [child, cq, opts = std::move(options)](
                   std::shared_ptr<grpc::ClientContext> ctx) {
-    return child->AsyncWriteObject(cq, std::move(ctx), options);
+    return child->AsyncWriteObject(cq, std::move(ctx), opts);
   };
   return std::make_unique<StreamAuth>(
       std::move(context), auth_, StreamAuth::StreamFactory(std::move(call)));

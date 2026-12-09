@@ -239,7 +239,7 @@ class InstanceAdminStub {
 
 class DefaultInstanceAdminStub : public InstanceAdminStub {
  public:
-  DefaultInstanceAdminStub(
+  explicit DefaultInstanceAdminStub(
       std::unique_ptr<
           google::spanner::admin::instance::v1::InstanceAdmin::StubInterface>
           grpc_stub,

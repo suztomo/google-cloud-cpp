@@ -26,7 +26,6 @@ namespace google {
 namespace cloud {
 namespace compute_node_templates_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options NodeTemplatesDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

@@ -20,7 +20,6 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_PUBSUB_INTERNAL_PUBLISHER_METADATA_DECORATOR_H
 
 #include "google/cloud/pubsub/internal/publisher_stub.h"
-#include "google/cloud/options.h"
 #include "google/cloud/version.h"
 #include <map>
 #include <memory>

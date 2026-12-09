@@ -20,11 +20,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_SPANNER_ADMIN_INTERNAL_INSTANCE_ADMIN_REST_METADATA_DECORATOR_H
 
 #include "google/cloud/spanner/admin/internal/instance_admin_rest_stub.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
-#include "google/longrunning/operations.pb.h"
-#include "google/spanner/admin/instance/v1/spanner_instance_admin.pb.h"
+#include <future>
 #include <memory>
 #include <string>
 

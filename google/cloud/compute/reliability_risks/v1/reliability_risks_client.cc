@@ -17,7 +17,9 @@
 // source: google/cloud/compute/reliability_risks/v1/reliability_risks.proto
 
 #include "google/cloud/compute/reliability_risks/v1/reliability_risks_client.h"
+#include "google/cloud/compute/reliability_risks/v1/reliability_risks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

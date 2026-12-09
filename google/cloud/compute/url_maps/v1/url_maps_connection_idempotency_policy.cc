@@ -73,7 +73,7 @@ Idempotency UrlMapsConnectionIdempotencyPolicy::PatchUrlMap(
 Idempotency UrlMapsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::url_maps::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency UrlMapsConnectionIdempotencyPolicy::UpdateUrlMap(

@@ -18,7 +18,9 @@
 // google/cloud/compute/region_notification_endpoints/v1/region_notification_endpoints.proto
 
 #include "google/cloud/compute/region_notification_endpoints/v1/region_notification_endpoints_client.h"
+#include "google/cloud/compute/region_notification_endpoints/v1/region_notification_endpoints_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -23,6 +23,7 @@
 #include "google/cloud/compute/instance_group_managers/v1/instance_group_managers.pb.h"
 #include "google/cloud/compute/instance_group_managers/v1/instance_group_managers_connection_idempotency_policy.h"
 #include "google/cloud/compute/instance_group_managers/v1/internal/instance_group_managers_retry_traits.h"
+#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/future.h"
 #include "google/cloud/internal/retry_policy_impl.h"
@@ -53,20 +54,10 @@ class InstanceGroupManagersRetryPolicy : public ::google::cloud::RetryPolicy {
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - More than a prescribed number of transient failures is detected.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class InstanceGroupManagersLimitedErrorCountRetryPolicy
     : public InstanceGroupManagersRetryPolicy {
  public:
-  /**
-   * Create an instance that tolerates up to @p maximum_failures transient
-   * errors.
-   *
-   * @note Disable the retry loop by providing an instance of this policy with
-   *     @p maximum_failures == 0.
-   */
   explicit InstanceGroupManagersLimitedErrorCountRetryPolicy(
       int maximum_failures)
       : impl_(maximum_failures) {}
@@ -110,33 +101,10 @@ class InstanceGroupManagersLimitedErrorCountRetryPolicy
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - The elapsed time in the retry loop exceeds a prescribed duration.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class InstanceGroupManagersLimitedTimeRetryPolicy
     : public InstanceGroupManagersRetryPolicy {
  public:
-  /**
-   * Constructor given a `std::chrono::duration<>` object.
-   *
-   * @tparam DurationRep a placeholder to match the `Rep` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the underlying
-   *     arithmetic type used to store the number of ticks. For our purposes it
-   *     is simply a formal parameter.
-   * @tparam DurationPeriod a placeholder to match the `Period` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the length of the
-   *     tick in seconds, expressed as a `std::ratio<>`. For our purposes it is
-   *     simply a formal parameter.
-   * @param maximum_duration the maximum time allowed before the policy expires.
-   *     While the application can express this time in any units they desire,
-   *     the class truncates to milliseconds.
-   *
-   * @see https://en.cppreference.com/w/cpp/chrono/duration for more information
-   *     about `std::chrono::duration`.
-   */
   template <typename DurationRep, typename DurationPeriod>
   explicit InstanceGroupManagersLimitedTimeRetryPolicy(
       std::chrono::duration<DurationRep, DurationPeriod> maximum_duration)
@@ -178,16 +146,6 @@ class InstanceGroupManagersLimitedTimeRetryPolicy
 /**
  * The `InstanceGroupManagersConnection` object for
  * `InstanceGroupManagersClient`.
- *
- * This interface defines virtual methods for each of the user-facing overload
- * sets in `InstanceGroupManagersClient`. This allows users to inject custom
- * behavior (e.g., with a Google Mock object) when writing tests that use
- * objects of type `InstanceGroupManagersClient`.
- *
- * To create a concrete instance, see `MakeInstanceGroupManagersConnection()`.
- *
- * For mocking, see
- * `compute_instance_group_managers_v1_mocks::MockInstanceGroupManagersConnection`.
  */
 class InstanceGroupManagersConnection {
  public:
@@ -306,10 +264,9 @@ class InstanceGroupManagersConnection {
   ListErrors(google::cloud::cpp::compute::instance_group_managers::v1::
                  ListErrorsRequest request);
 
-  virtual StatusOr<google::cloud::cpp::compute::v1::
-                       InstanceGroupManagersListManagedInstancesResponse>
+  virtual StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
   ListManagedInstances(google::cloud::cpp::compute::instance_group_managers::
-                           v1::ListManagedInstancesRequest const& request);
+                           v1::ListManagedInstancesRequest request);
 
   virtual StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
   ListPerInstanceConfigs(google::cloud::cpp::compute::instance_group_managers::

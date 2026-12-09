@@ -21,47 +21,24 @@
 
 #include "google/cloud/compute/license_codes/v1/license_codes_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
+#include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_license_codes_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the licenseCodes resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes
-///
-/// This client uses LicenseCodes version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class LicenseCodesClient {
  public:
   explicit LicenseCodesClient(
@@ -88,244 +65,76 @@ class LicenseCodesClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Return a specified license code. License codes are mirrored across
   /// all projects that have permissions to read the License Code.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param license_code  Number corresponding to the License code resource to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.LicenseCode])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.GetLicenseCodeRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L118}
-  /// [google.cloud.cpp.compute.v1.LicenseCode]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_096.proto#L33}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::LicenseCode> GetLicenseCode(
       std::string const& project, std::string const& license_code,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Return a specified license code. License codes are mirrored across
   /// all projects that have permissions to read the License Code.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.license_codes.v1.GetLicenseCodeRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.LicenseCode])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.GetLicenseCodeRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L118}
-  /// [google.cloud.cpp.compute.v1.LicenseCode]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_096.proto#L33}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::LicenseCode> GetLicenseCode(
       google::cloud::cpp::compute::license_codes::v1::
           GetLicenseCodeRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the access control policy for a resource. May be empty if no such
   /// policy or resource exists.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/getIamPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.GetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L103}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> GetIamPolicy(
       std::string const& project, std::string const& resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the access control policy for a resource. May be empty if no such
   /// policy or resource exists.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/getIamPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.license_codes.v1.GetIamPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.GetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L103}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> GetIamPolicy(
       google::cloud::cpp::compute::license_codes::v1::GetIamPolicyRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the access control policy on the specified resource.
   /// Replaces any existing policy.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/setIamPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param global_set_policy_request_resource  The GlobalSetPolicyRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.SetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L129}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> SetIamPolicy(
       std::string const& project, std::string const& resource,
       google::cloud::cpp::compute::v1::GlobalSetPolicyRequest const&
           global_set_policy_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the access control policy on the specified resource.
   /// Replaces any existing policy.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/setIamPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.license_codes.v1.SetIamPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.SetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L129}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> SetIamPolicy(
       google::cloud::cpp::compute::license_codes::v1::SetIamPolicyRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/testIamPermissions
-  ///
-  /// @param project  Project ID for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param test_permissions_request_resource  The TestPermissionsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L145}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(
       std::string const& project, std::string const& resource,
@@ -333,37 +142,11 @@ class LicenseCodesClient {
           test_permissions_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
-  ///  *Caution* This resource is intended
+  /// *Caution* This resource is intended
   /// for use only by third-party partners who are creatingCloud Marketplace
   /// images.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/licenseCodes/testIamPermissions
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.license_codes.v1.TestIamPermissionsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.license_codes.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/license_codes/v1/license_codes.proto#L145}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(google::cloud::cpp::compute::license_codes::v1::
                          TestIamPermissionsRequest const& request,

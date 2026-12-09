@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_zones/v1/region_zones.proto
 
 #include "google/cloud/compute/region_zones/v1/region_zones_client.h"
+#include "google/cloud/compute/region_zones/v1/region_zones_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

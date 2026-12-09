@@ -17,7 +17,9 @@
 // source: google/cloud/compute/instant_snapshots/v1/instant_snapshots.proto
 
 #include "google/cloud/compute/instant_snapshots/v1/instant_snapshots_client.h"
+#include "google/cloud/compute/instant_snapshots/v1/instant_snapshots_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

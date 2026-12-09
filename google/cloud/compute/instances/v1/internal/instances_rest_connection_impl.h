@@ -24,7 +24,6 @@
 #include "google/cloud/compute/instances/v1/instances_options.h"
 #include "google/cloud/compute/instances/v1/internal/instances_rest_stub.h"
 #include "google/cloud/compute/instances/v1/internal/instances_retry_traits.h"
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"

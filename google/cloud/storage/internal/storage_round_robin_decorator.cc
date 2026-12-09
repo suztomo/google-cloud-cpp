@@ -19,6 +19,7 @@
 #include "google/cloud/storage/internal/storage_round_robin_decorator.h"
 #include <memory>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 // Must be included last.
@@ -129,7 +130,7 @@ StorageRoundRobin::ReadObject(
   return Child()->ReadObject(std::move(context), options, request);
 }
 
-std::unique_ptr<google::cloud::AsyncStreamingReadWriteRpc<
+std::unique_ptr<::google::cloud::AsyncStreamingReadWriteRpc<
     google::storage::v2::BidiReadObjectRequest,
     google::storage::v2::BidiReadObjectResponse>>
 StorageRoundRobin::AsyncBidiReadObject(
@@ -146,7 +147,7 @@ StatusOr<google::storage::v2::Object> StorageRoundRobin::UpdateObject(
   return Child()->UpdateObject(context, options, request);
 }
 
-std::unique_ptr<google::cloud::internal::StreamingWriteRpc<
+std::unique_ptr<::google::cloud::internal::StreamingWriteRpc<
     google::storage::v2::WriteObjectRequest,
     google::storage::v2::WriteObjectResponse>>
 StorageRoundRobin::WriteObject(std::shared_ptr<grpc::ClientContext> context,
@@ -154,7 +155,7 @@ StorageRoundRobin::WriteObject(std::shared_ptr<grpc::ClientContext> context,
   return Child()->WriteObject(std::move(context), options);
 }
 
-std::unique_ptr<google::cloud::AsyncStreamingReadWriteRpc<
+std::unique_ptr<::google::cloud::AsyncStreamingReadWriteRpc<
     google::storage::v2::BidiWriteObjectRequest,
     google::storage::v2::BidiWriteObjectResponse>>
 StorageRoundRobin::AsyncBidiWriteObject(
@@ -226,7 +227,7 @@ future<Status> StorageRoundRobin::AsyncDeleteObject(
                                     request);
 }
 
-std::unique_ptr<google::cloud::internal::AsyncStreamingReadRpc<
+std::unique_ptr<::google::cloud::internal::AsyncStreamingReadRpc<
     google::storage::v2::ReadObjectResponse>>
 StorageRoundRobin::AsyncReadObject(
     google::cloud::CompletionQueue const& cq,
@@ -237,7 +238,7 @@ StorageRoundRobin::AsyncReadObject(
                                   request);
 }
 
-std::unique_ptr<google::cloud::internal::AsyncStreamingWriteRpc<
+std::unique_ptr<::google::cloud::internal::AsyncStreamingWriteRpc<
     google::storage::v2::WriteObjectRequest,
     google::storage::v2::WriteObjectResponse>>
 StorageRoundRobin::AsyncWriteObject(

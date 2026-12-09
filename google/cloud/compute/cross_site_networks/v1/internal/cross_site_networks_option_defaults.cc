@@ -21,6 +21,9 @@
 #include "google/cloud/compute/cross_site_networks/v1/cross_site_networks_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,19 +35,17 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options CrossSiteNetworksDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_CROSS_SITE_NETWORKS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_CROSS_SITE_NETWORKS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_cross_site_networks_v1::
                        CrossSiteNetworksRetryPolicyOption>()) {
     options.set<
         compute_cross_site_networks_v1::CrossSiteNetworksRetryPolicyOption>(
         compute_cross_site_networks_v1::CrossSiteNetworksLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_cross_site_networks_v1::

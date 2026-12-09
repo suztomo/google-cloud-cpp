@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ImageFamilyViewsRetryPolicyOption {
   using Type = std::shared_ptr<ImageFamilyViewsRetryPolicy>;
@@ -42,8 +40,6 @@ struct ImageFamilyViewsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ImageFamilyViewsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct ImageFamilyViewsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ImageFamilyViewsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<ImageFamilyViewsConnectionIdempotencyPolicy>;
@@ -60,8 +54,6 @@ struct ImageFamilyViewsConnectionIdempotencyPolicyOption {
 
 /**
  * The options applicable to ImageFamilyViews.
- *
- * @ingroup google-cloud-compute-options
  */
 using ImageFamilyViewsPolicyOptionList =
     OptionList<ImageFamilyViewsRetryPolicyOption,

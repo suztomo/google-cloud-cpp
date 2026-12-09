@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_GLOBAL_NETWORK_ENDPOINT_GROUPS_V1_MOCKS_MOCK_GLOBAL_NETWORK_ENDPOINT_GROUPS_CONNECTION_H
 
 #include "google/cloud/compute/global_network_endpoint_groups/v1/global_network_endpoint_groups_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,18 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `GlobalNetworkEndpointGroupsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `GlobalNetworkEndpointGroupsClient`.
- * To do so, construct an object of type `GlobalNetworkEndpointGroupsClient`
- * with an instance of this class. Then use the Google Test framework functions
- * to program the behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockGlobalNetworkEndpointGroupsConnection
     : public compute_global_network_endpoint_groups_v1::
@@ -49,27 +37,12 @@ class MockGlobalNetworkEndpointGroupsConnection
  public:
   MOCK_METHOD(Options, options, (), (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// AttachNetworkEndpoints(Matcher<google::cloud::cpp::compute::global_network_endpoint_groups::v1::AttachNetworkEndpointsRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               AttachNetworkEndpoints,
               (google::cloud::cpp::compute::global_network_endpoint_groups::v1::
                    AttachNetworkEndpointsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, AttachNetworkEndpoints(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               AttachNetworkEndpoints,
               (NoAwaitTag,
@@ -77,41 +50,17 @@ class MockGlobalNetworkEndpointGroupsConnection
                    AttachNetworkEndpointsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// AttachNetworkEndpoints(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               AttachNetworkEndpoints,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteNetworkEndpointGroup(Matcher<google::cloud::cpp::compute::global_network_endpoint_groups::v1::DeleteNetworkEndpointGroupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteNetworkEndpointGroup,
               (google::cloud::cpp::compute::global_network_endpoint_groups::v1::
                    DeleteNetworkEndpointGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteNetworkEndpointGroup(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteNetworkEndpointGroup,
               (NoAwaitTag,
@@ -119,41 +68,17 @@ class MockGlobalNetworkEndpointGroupsConnection
                    DeleteNetworkEndpointGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteNetworkEndpointGroup(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteNetworkEndpointGroup,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DetachNetworkEndpoints(Matcher<google::cloud::cpp::compute::global_network_endpoint_groups::v1::DetachNetworkEndpointsRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DetachNetworkEndpoints,
               (google::cloud::cpp::compute::global_network_endpoint_groups::v1::
                    DetachNetworkEndpointsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DetachNetworkEndpoints(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DetachNetworkEndpoints,
               (NoAwaitTag,
@@ -161,15 +86,6 @@ class MockGlobalNetworkEndpointGroupsConnection
                    DetachNetworkEndpointsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DetachNetworkEndpoints(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DetachNetworkEndpoints,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -181,27 +97,12 @@ class MockGlobalNetworkEndpointGroupsConnection
                    GetNetworkEndpointGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertNetworkEndpointGroup(Matcher<google::cloud::cpp::compute::global_network_endpoint_groups::v1::InsertNetworkEndpointGroupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertNetworkEndpointGroup,
               (google::cloud::cpp::compute::global_network_endpoint_groups::v1::
                    InsertNetworkEndpointGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertNetworkEndpointGroup(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertNetworkEndpointGroup,
               (NoAwaitTag,
@@ -209,15 +110,6 @@ class MockGlobalNetworkEndpointGroupsConnection
                    InsertNetworkEndpointGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertNetworkEndpointGroup(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertNetworkEndpointGroup,
               (google::cloud::cpp::compute::v1::Operation const& operation),

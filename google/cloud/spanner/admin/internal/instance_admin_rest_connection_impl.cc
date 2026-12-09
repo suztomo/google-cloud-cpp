@@ -17,10 +17,10 @@
 // source: google/spanner/admin/instance/v1/spanner_instance_admin.proto
 
 #include "google/cloud/spanner/admin/internal/instance_admin_rest_connection_impl.h"
-#include "google/cloud/spanner/admin/internal/instance_admin_rest_stub_factory.h"
+#include "google/cloud/spanner/admin/internal/instance_admin_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
 #include "google/cloud/internal/async_rest_long_running_operation.h"
+#include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
 #include "google/cloud/internal/rest_retry_loop.h"
@@ -93,7 +93,6 @@ InstanceAdminRestConnectionImpl::GetInstanceConfig(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>
 InstanceAdminRestConnectionImpl::CreateInstanceConfig(
     google::spanner::admin::instance::v1::CreateInstanceConfigRequest const&
@@ -148,7 +147,6 @@ InstanceAdminRestConnectionImpl::CreateInstanceConfig(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>
 InstanceAdminRestConnectionImpl::CreateInstanceConfig(
     google::longrunning::Operation const& operation) {
@@ -185,7 +183,6 @@ InstanceAdminRestConnectionImpl::CreateInstanceConfig(
           google::spanner::admin::instance::v1::InstanceConfig>,
       polling_policy(*current), __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>
 InstanceAdminRestConnectionImpl::UpdateInstanceConfig(
     google::spanner::admin::instance::v1::UpdateInstanceConfigRequest const&
@@ -240,7 +237,6 @@ InstanceAdminRestConnectionImpl::UpdateInstanceConfig(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>
 InstanceAdminRestConnectionImpl::UpdateInstanceConfig(
     google::longrunning::Operation const& operation) {
@@ -421,7 +417,6 @@ InstanceAdminRestConnectionImpl::GetInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::Instance>>
 InstanceAdminRestConnectionImpl::CreateInstance(
     google::spanner::admin::instance::v1::CreateInstanceRequest const&
@@ -477,7 +472,6 @@ InstanceAdminRestConnectionImpl::CreateInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::Instance>>
 InstanceAdminRestConnectionImpl::CreateInstance(
     google::longrunning::Operation const& operation) {
@@ -514,7 +508,6 @@ InstanceAdminRestConnectionImpl::CreateInstance(
           google::spanner::admin::instance::v1::Instance>,
       polling_policy(*current), __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::Instance>>
 InstanceAdminRestConnectionImpl::UpdateInstance(
     google::spanner::admin::instance::v1::UpdateInstanceRequest const&
@@ -570,7 +563,6 @@ InstanceAdminRestConnectionImpl::UpdateInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::Instance>>
 InstanceAdminRestConnectionImpl::UpdateInstance(
     google::longrunning::Operation const& operation) {
@@ -678,7 +670,6 @@ InstanceAdminRestConnectionImpl::GetInstancePartition(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>
 InstanceAdminRestConnectionImpl::CreateInstancePartition(
     google::spanner::admin::instance::v1::CreateInstancePartitionRequest const&
@@ -733,7 +724,6 @@ InstanceAdminRestConnectionImpl::CreateInstancePartition(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>
 InstanceAdminRestConnectionImpl::CreateInstancePartition(
     google::longrunning::Operation const& operation) {
@@ -785,7 +775,6 @@ Status InstanceAdminRestConnectionImpl::DeleteInstancePartition(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>
 InstanceAdminRestConnectionImpl::UpdateInstancePartition(
     google::spanner::admin::instance::v1::UpdateInstancePartitionRequest const&
@@ -840,7 +829,6 @@ InstanceAdminRestConnectionImpl::UpdateInstancePartition(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>
 InstanceAdminRestConnectionImpl::UpdateInstancePartition(
     google::longrunning::Operation const& operation) {
@@ -917,7 +905,6 @@ InstanceAdminRestConnectionImpl::ListInstancePartitionOperations(
         return result;
       });
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::MoveInstanceResponse>>
 InstanceAdminRestConnectionImpl::MoveInstance(
     google::spanner::admin::instance::v1::MoveInstanceRequest const& request) {
@@ -971,7 +958,6 @@ InstanceAdminRestConnectionImpl::MoveInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::instance::v1::MoveInstanceResponse>>
 InstanceAdminRestConnectionImpl::MoveInstance(
     google::longrunning::Operation const& operation) {

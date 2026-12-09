@@ -17,7 +17,9 @@
 // source: google/cloud/compute/instance_templates/v1/instance_templates.proto
 
 #include "google/cloud/compute/instance_templates/v1/instance_templates_client.h"
+#include "google/cloud/compute/instance_templates/v1/instance_templates_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

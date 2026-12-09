@@ -18,7 +18,9 @@
 // google/cloud/compute/region_health_check_services/v1/region_health_check_services.proto
 
 #include "google/cloud/compute/region_health_check_services/v1/region_health_check_services_client.h"
+#include "google/cloud/compute/region_health_check_services/v1/region_health_check_services_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

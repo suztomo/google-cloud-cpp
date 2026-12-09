@@ -18,7 +18,9 @@
 // google/cloud/compute/interconnect_locations/v1/interconnect_locations.proto
 
 #include "google/cloud/compute/interconnect_locations/v1/interconnect_locations_client.h"
+#include "google/cloud/compute/interconnect_locations/v1/interconnect_locations_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

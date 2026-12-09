@@ -22,6 +22,8 @@
 
 #include "google/cloud/compute/region_backend_services/v1/region_backend_services_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
@@ -30,41 +32,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_region_backend_services_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the regionBackendServices resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices
-///
-/// This client uses RegionBackendServices version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class RegionBackendServicesClient {
  public:
   explicit RegionBackendServicesClient(
@@ -94,215 +70,56 @@ class RegionBackendServicesClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Deletes the specified regional BackendService resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service  Name of the BackendService resource to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.DeleteBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L204}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteBackendService(std::string const& project, std::string const& region,
                        std::string const& backend_service, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified regional BackendService resource.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteBackendService(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& backend_service, Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified regional BackendService resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.DeleteBackendServiceRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.DeleteBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L204}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteBackendService(google::cloud::cpp::compute::region_backend_services::
                            v1::DeleteBackendServiceRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified regional BackendService resource.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteBackendService(
       NoAwaitTag,
       google::cloud::cpp::compute::region_backend_services::v1::
           DeleteBackendServiceRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteBackendService
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified regional BackendService resource.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteBackendService(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified regional BackendService resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service  Name of the BackendService resource to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.BackendService])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.GetBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L240}
-  /// [google.cloud.cpp.compute.v1.BackendService]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L284}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::BackendService> GetBackendService(
       std::string const& project, std::string const& region,
       std::string const& backend_service, Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified regional BackendService resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.GetBackendServiceRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.BackendService])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.GetBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L240}
-  /// [google.cloud.cpp.compute.v1.BackendService]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L284}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::BackendService> GetBackendService(
       google::cloud::cpp::compute::region_backend_services::v1::
           GetBackendServiceRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the most recent health check results for this
   /// regional BackendService.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/getHealth
-  ///
-  /// @param project
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service  Name of the BackendService resource for which to get health.
-  /// @param resource_group_reference_resource  The ResourceGroupReference for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.BackendServiceGroupHealth])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.GetHealthRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L255}
-  /// [google.cloud.cpp.compute.v1.BackendServiceGroupHealth]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L1314}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::BackendServiceGroupHealth>
   GetHealth(std::string const& project, std::string const& region,
             std::string const& backend_service,
@@ -310,435 +127,117 @@ class RegionBackendServicesClient {
                 resource_group_reference_resource,
             Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the most recent health check results for this
   /// regional BackendService.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/getHealth
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.GetHealthRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.BackendServiceGroupHealth])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.GetHealthRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L255}
-  /// [google.cloud.cpp.compute.v1.BackendServiceGroupHealth]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L1314}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::BackendServiceGroupHealth>
   GetHealth(google::cloud::cpp::compute::region_backend_services::v1::
                 GetHealthRequest const& request,
             Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the access control policy for a resource. May be empty if no such
   /// policy or resource exists.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/getIamPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.GetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L273}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> GetIamPolicy(
       std::string const& project, std::string const& region,
       std::string const& resource, Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the access control policy for a resource. May be empty if no such
   /// policy or resource exists.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/getIamPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.GetIamPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.GetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L273}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> GetIamPolicy(
       google::cloud::cpp::compute::region_backend_services::v1::
           GetIamPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a regional BackendService resource in the specified project using
   /// the data included in the request. For more information, see
   /// Backend services overview.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service_resource  The BackendService for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.InsertBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L292}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertBackendService(std::string const& project, std::string const& region,
                        google::cloud::cpp::compute::v1::BackendService const&
                            backend_service_resource,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a regional BackendService resource in the specified project using
+  /// the data included in the request. For more information, see
+  /// Backend services overview.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertBackendService(
       NoAwaitTag, std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::BackendService const&
           backend_service_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a regional BackendService resource in the specified project using
   /// the data included in the request. For more information, see
   /// Backend services overview.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.InsertBackendServiceRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.InsertBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L292}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertBackendService(google::cloud::cpp::compute::region_backend_services::
                            v1::InsertBackendServiceRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a regional BackendService resource in the specified project using
+  /// the data included in the request. For more information, see
+  /// Backend services overview.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertBackendService(
       NoAwaitTag,
       google::cloud::cpp::compute::region_backend_services::v1::
           InsertBackendServiceRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertBackendService
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates a regional BackendService resource in the specified project using
+  /// the data included in the request. For more information, see
+  /// Backend services overview.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertBackendService(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of regional BackendService resources available to the
   /// specified project in the given region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.BackendService], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.ListRegionBackendServicesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L328}
-  /// [google.cloud.cpp.compute.v1.BackendService]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L284}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::BackendService>
   ListRegionBackendServices(std::string const& project,
                             std::string const& region, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of regional BackendService resources available to the
   /// specified project in the given region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.ListRegionBackendServicesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.BackendService], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.ListRegionBackendServicesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L328}
-  /// [google.cloud.cpp.compute.v1.BackendService]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L284}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::BackendService>
   ListRegionBackendServices(
       google::cloud::cpp::compute::region_backend_services::v1::
           ListRegionBackendServicesRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves a list of all usable backend services for Application Load
   /// Balancers and Proxy Network Load Balancers in the specified project in the
   /// given region. Backend services for external and internal passthrough
   /// Network Load Balancers are not included in the response.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/listUsable
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  ///  It must be a string that meets the requirements in RFC1035.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.BackendService], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.ListUsableRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L426}
-  /// [google.cloud.cpp.compute.v1.BackendService]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L284}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::BackendService> ListUsable(
       std::string const& project, std::string const& region, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves a list of all usable backend services for Application Load
   /// Balancers and Proxy Network Load Balancers in the specified project in the
   /// given region. Backend services for external and internal passthrough
   /// Network Load Balancers are not included in the response.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/listUsable
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.ListUsableRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.BackendService], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.ListUsableRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L426}
-  /// [google.cloud.cpp.compute.v1.BackendService]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_000.proto#L284}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::BackendService> ListUsable(
       google::cloud::cpp::compute::region_backend_services::v1::
           ListUsableRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified regional BackendService resource with the data
   /// included in the request. For more information, see
   /// Understanding backend services This method
   /// supports PATCH semantics and uses the JSON merge
   /// patch format and processing rules.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/patch
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service  Name of the BackendService resource to patch.
-  /// @param backend_service_resource  The BackendService for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.PatchBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L525}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchBackendService(std::string const& project, std::string const& region,
                       std::string const& backend_service,
@@ -746,17 +245,12 @@ class RegionBackendServicesClient {
                           backend_service_resource,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified regional BackendService resource with the data
+  /// included in the request. For more information, see
+  /// Understanding backend services This method
+  /// supports PATCH semantics and uses the JSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchBackendService(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& backend_service,
@@ -764,107 +258,43 @@ class RegionBackendServicesClient {
           backend_service_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified regional BackendService resource with the data
   /// included in the request. For more information, see
   /// Understanding backend services This method
   /// supports PATCH semantics and uses the JSON merge
   /// patch format and processing rules.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/patch
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.PatchBackendServiceRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.PatchBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L525}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchBackendService(google::cloud::cpp::compute::region_backend_services::v1::
                           PatchBackendServiceRequest const& request,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified regional BackendService resource with the data
+  /// included in the request. For more information, see
+  /// Understanding backend services This method
+  /// supports PATCH semantics and uses the JSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchBackendService(
       NoAwaitTag,
       google::cloud::cpp::compute::region_backend_services::v1::
           PatchBackendServiceRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchBackendService
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Updates the specified regional BackendService resource with the data
+  /// included in the request. For more information, see
+  /// Understanding backend services This method
+  /// supports PATCH semantics and uses the JSON merge
+  /// patch format and processing rules.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/patch
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchBackendService(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the access control policy on the specified resource.
   /// Replaces any existing policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setIamPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param region_set_policy_request_resource  The RegionSetPolicyRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.SetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L565}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> SetIamPolicy(
       std::string const& project, std::string const& region,
       std::string const& resource,
@@ -872,75 +302,18 @@ class RegionBackendServicesClient {
           region_set_policy_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the access control policy on the specified resource.
   /// Replaces any existing policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setIamPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.SetIamPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.SetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L565}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> SetIamPolicy(
       google::cloud::cpp::compute::region_backend_services::v1::
           SetIamPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the Google Cloud Armor security policy for the specified backend
   /// service. For more information, seeGoogle
   /// Cloud Armor Overview
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setSecurityPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service  Name of the BackendService resource to which the security policy should be
-  ///  set. The name should conform to RFC1035.
-  /// @param security_policy_reference_resource  The SecurityPolicyReference for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.SetSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L585}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   SetSecurityPolicy(
       std::string const& project, std::string const& region,
@@ -949,17 +322,10 @@ class RegionBackendServicesClient {
           security_policy_reference_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the Google Cloud Armor security policy for the specified backend
+  /// service. For more information, seeGoogle
+  /// Cloud Armor Overview
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setSecurityPolicy
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetSecurityPolicy(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& backend_service,
@@ -967,103 +333,35 @@ class RegionBackendServicesClient {
           security_policy_reference_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the Google Cloud Armor security policy for the specified backend
   /// service. For more information, seeGoogle
   /// Cloud Armor Overview
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setSecurityPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.SetSecurityPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.SetSecurityPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L585}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   SetSecurityPolicy(google::cloud::cpp::compute::region_backend_services::v1::
                         SetSecurityPolicyRequest const& request,
                     Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetSecurityPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the Google Cloud Armor security policy for the specified backend
+  /// service. For more information, seeGoogle
+  /// Cloud Armor Overview
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setSecurityPolicy
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetSecurityPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::region_backend_services::v1::
           SetSecurityPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetSecurityPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets the Google Cloud Armor security policy for the specified backend
+  /// service. For more information, seeGoogle
+  /// Cloud Armor Overview
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/setSecurityPolicy
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   SetSecurityPolicy(google::cloud::cpp::compute::v1::Operation const& operation,
                     Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/testIamPermissions
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param test_permissions_request_resource  The TestPermissionsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L627}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(
       std::string const& project, std::string const& region,
@@ -1072,74 +370,18 @@ class RegionBackendServicesClient {
           test_permissions_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/testIamPermissions
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.TestIamPermissionsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L627}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(google::cloud::cpp::compute::region_backend_services::v1::
                          TestIamPermissionsRequest const& request,
                      Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified regional BackendService resource with the data
   /// included in the request. For more information,
   /// see
   /// Backend services overview.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/update
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param backend_service  Name of the BackendService resource to update.
-  /// @param backend_service_resource  The BackendService for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.UpdateBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L646}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateBackendService(std::string const& project, std::string const& region,
                        std::string const& backend_service,
@@ -1147,17 +389,11 @@ class RegionBackendServicesClient {
                            backend_service_resource,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified regional BackendService resource with the data
+  /// included in the request. For more information,
+  /// see
+  /// Backend services overview.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/update
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateBackendService(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& backend_service,
@@ -1165,74 +401,32 @@ class RegionBackendServicesClient {
           backend_service_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates the specified regional BackendService resource with the data
   /// included in the request. For more information,
   /// see
   /// Backend services overview.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/update
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_backend_services.v1.UpdateBackendServiceRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_backend_services.v1.UpdateBackendServiceRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_backend_services/v1/region_backend_services.proto#L646}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateBackendService(google::cloud::cpp::compute::region_backend_services::
                            v1::UpdateBackendServiceRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateBackendService
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Updates the specified regional BackendService resource with the data
+  /// included in the request. For more information,
+  /// see
+  /// Backend services overview.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/update
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateBackendService(
       NoAwaitTag,
       google::cloud::cpp::compute::region_backend_services::v1::
           UpdateBackendServiceRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateBackendService
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Updates the specified regional BackendService resource with the data
+  /// included in the request. For more information,
+  /// see
+  /// Backend services overview.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionBackendServices/update
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateBackendService(
       google::cloud::cpp::compute::v1::Operation const& operation,

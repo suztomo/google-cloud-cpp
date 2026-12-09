@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct NetworkAttachmentsRetryPolicyOption {
   using Type = std::shared_ptr<NetworkAttachmentsRetryPolicy>;
@@ -42,8 +40,6 @@ struct NetworkAttachmentsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct NetworkAttachmentsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct NetworkAttachmentsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct NetworkAttachmentsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<NetworkAttachmentsConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct NetworkAttachmentsConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct NetworkAttachmentsPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct NetworkAttachmentsPollingPolicyOption {
 
 /**
  * The options applicable to NetworkAttachments.
- *
- * @ingroup google-cloud-compute-options
  */
 using NetworkAttachmentsPolicyOptionList =
     OptionList<NetworkAttachmentsRetryPolicyOption,

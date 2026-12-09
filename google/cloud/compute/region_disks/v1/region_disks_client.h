@@ -21,6 +21,8 @@
 
 #include "google/cloud/compute/region_disks/v1/region_disks_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
@@ -29,41 +31,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_region_disks_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the regionDisks resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks
-///
-/// This client uses RegionDisks version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class RegionDisksClient {
  public:
   explicit RegionDisksClient(std::shared_ptr<RegionDisksConnection> connection,
@@ -90,40 +66,10 @@ class RegionDisksClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Adds existing resource policies to a regional disk. You can only add one
   /// policy which will be applied to this disk for scheduling snapshot
   /// creation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/addResourcePolicies
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param disk  The disk name for this request.
-  /// @param region_disks_add_resource_policies_request_resource  The RegionDisksAddResourcePoliciesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.AddResourcePoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L284}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   AddResourcePolicies(
       std::string const& project, std::string const& region,
@@ -133,17 +79,10 @@ class RegionDisksClient {
               region_disks_add_resource_policies_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddResourcePolicies
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Adds existing resource policies to a regional disk. You can only add one
+  /// policy which will be applied to this disk for scheduling snapshot
+  /// creation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/addResourcePolicies
   StatusOr<google::cloud::cpp::compute::v1::Operation> AddResourcePolicies(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk,
@@ -152,819 +91,260 @@ class RegionDisksClient {
               region_disks_add_resource_policies_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Adds existing resource policies to a regional disk. You can only add one
   /// policy which will be applied to this disk for scheduling snapshot
   /// creation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/addResourcePolicies
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.AddResourcePoliciesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.AddResourcePoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L284}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   AddResourcePolicies(google::cloud::cpp::compute::region_disks::v1::
                           AddResourcePoliciesRequest const& request,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddResourcePolicies
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Adds existing resource policies to a regional disk. You can only add one
+  /// policy which will be applied to this disk for scheduling snapshot
+  /// creation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/addResourcePolicies
   StatusOr<google::cloud::cpp::compute::v1::Operation> AddResourcePolicies(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::
           AddResourcePoliciesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddResourcePolicies
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Adds existing resource policies to a regional disk. You can only add one
+  /// policy which will be applied to this disk for scheduling snapshot
+  /// creation.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/addResourcePolicies
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   AddResourcePolicies(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Bulk create a set of disks.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/bulkInsert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param bulk_insert_disk_resource  The BulkInsertDiskResource for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.BulkInsertRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L324}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> BulkInsert(
       std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::BulkInsertDiskResource const&
           bulk_insert_disk_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief BulkInsert
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Bulk create a set of disks.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/bulkInsert
   StatusOr<google::cloud::cpp::compute::v1::Operation> BulkInsert(
       NoAwaitTag, std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::BulkInsertDiskResource const&
           bulk_insert_disk_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Bulk create a set of disks.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/bulkInsert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.BulkInsertRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.BulkInsertRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L324}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> BulkInsert(
       google::cloud::cpp::compute::region_disks::v1::BulkInsertRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief BulkInsert
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Bulk create a set of disks.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/bulkInsert
   StatusOr<google::cloud::cpp::compute::v1::Operation> BulkInsert(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::BulkInsertRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief BulkInsert
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Bulk create a set of disks.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/bulkInsert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> BulkInsert(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a snapshot of a specified persistent disk. For regular snapshot
   /// creation, consider using snapshots.insert
   /// instead, as that method supports more features, such as creating snapshots
   /// in a project different from the source disk project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/createSnapshot
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param disk  Name of the regional persistent disk to snapshot.
-  /// @param snapshot_resource  The Snapshot for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.CreateSnapshotRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L360}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> CreateSnapshot(
       std::string const& project, std::string const& region,
       std::string const& disk,
       google::cloud::cpp::compute::v1::Snapshot const& snapshot_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief CreateSnapshot
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a snapshot of a specified persistent disk. For regular snapshot
+  /// creation, consider using snapshots.insert
+  /// instead, as that method supports more features, such as creating snapshots
+  /// in a project different from the source disk project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/createSnapshot
   StatusOr<google::cloud::cpp::compute::v1::Operation> CreateSnapshot(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk,
       google::cloud::cpp::compute::v1::Snapshot const& snapshot_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a snapshot of a specified persistent disk. For regular snapshot
   /// creation, consider using snapshots.insert
   /// instead, as that method supports more features, such as creating snapshots
   /// in a project different from the source disk project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/createSnapshot
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.CreateSnapshotRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.CreateSnapshotRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L360}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> CreateSnapshot(
       google::cloud::cpp::compute::region_disks::v1::
           CreateSnapshotRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief CreateSnapshot
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a snapshot of a specified persistent disk. For regular snapshot
+  /// creation, consider using snapshots.insert
+  /// instead, as that method supports more features, such as creating snapshots
+  /// in a project different from the source disk project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/createSnapshot
   StatusOr<google::cloud::cpp::compute::v1::Operation> CreateSnapshot(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::
           CreateSnapshotRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief CreateSnapshot
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates a snapshot of a specified persistent disk. For regular snapshot
+  /// creation, consider using snapshots.insert
+  /// instead, as that method supports more features, such as creating snapshots
+  /// in a project different from the source disk project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/createSnapshot
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> CreateSnapshot(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified regional persistent disk. Deleting a regional disk
   /// removes all the replicas of its data permanently and is irreversible.
   /// However, deleting a disk does not delete anysnapshots
   /// previously made from the disk. You must separatelydelete
   /// snapshots.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param disk  Name of the regional persistent disk to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.DeleteDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L399}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> DeleteDisk(
       std::string const& project, std::string const& region,
       std::string const& disk, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteDisk
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteDisk(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& disk, Options opts = {});
-
-  // clang-format off
-  ///
   /// Deletes the specified regional persistent disk. Deleting a regional disk
   /// removes all the replicas of its data permanently and is irreversible.
   /// However, deleting a disk does not delete anysnapshots
   /// previously made from the disk. You must separatelydelete
   /// snapshots.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.DeleteDiskRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.DeleteDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L399}
-  ///
-  // clang-format on
+  StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteDisk(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& disk, Options opts = {});
+
+  /// Deletes the specified regional persistent disk. Deleting a regional disk
+  /// removes all the replicas of its data permanently and is irreversible.
+  /// However, deleting a disk does not delete anysnapshots
+  /// previously made from the disk. You must separatelydelete
+  /// snapshots.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> DeleteDisk(
       google::cloud::cpp::compute::region_disks::v1::DeleteDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteDisk
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified regional persistent disk. Deleting a regional disk
+  /// removes all the replicas of its data permanently and is irreversible.
+  /// However, deleting a disk does not delete anysnapshots
+  /// previously made from the disk. You must separatelydelete
+  /// snapshots.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteDisk(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::DeleteDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteDisk
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified regional persistent disk. Deleting a regional disk
+  /// removes all the replicas of its data permanently and is irreversible.
+  /// However, deleting a disk does not delete anysnapshots
+  /// previously made from the disk. You must separatelydelete
+  /// snapshots.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> DeleteDisk(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns a specified regional persistent disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param disk  Name of the regional persistent disk to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Disk])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.GetDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L434}
-  /// [google.cloud.cpp.compute.v1.Disk]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_018.proto#L75}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Disk> GetDisk(
       std::string const& project, std::string const& region,
       std::string const& disk, Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns a specified regional persistent disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.GetDiskRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Disk])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.GetDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L434}
-  /// [google.cloud.cpp.compute.v1.Disk]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_018.proto#L75}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Disk> GetDisk(
       google::cloud::cpp::compute::region_disks::v1::GetDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the access control policy for a resource. May be empty if no such
   /// policy or resource exists.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/getIamPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.GetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L448}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> GetIamPolicy(
       std::string const& project, std::string const& region,
       std::string const& resource, Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the access control policy for a resource. May be empty if no such
   /// policy or resource exists.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/getIamPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.GetIamPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.GetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L448}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> GetIamPolicy(
       google::cloud::cpp::compute::region_disks::v1::GetIamPolicyRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a persistent regional disk in the specified project using the data
   /// included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param disk_resource  The Disk for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.InsertDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L467}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> InsertDisk(
       std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::Disk const& disk_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertDisk
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a persistent regional disk in the specified project using the data
+  /// included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertDisk(
       NoAwaitTag, std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::Disk const& disk_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a persistent regional disk in the specified project using the data
   /// included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.InsertDiskRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.InsertDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L467}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> InsertDisk(
       google::cloud::cpp::compute::region_disks::v1::InsertDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertDisk
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a persistent regional disk in the specified project using the data
+  /// included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertDisk(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::InsertDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertDisk
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates a persistent regional disk in the specified project using the data
+  /// included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> InsertDisk(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of persistent disks contained within
   /// the specified region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.Disk], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.ListRegionDisksRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L506}
-  /// [google.cloud.cpp.compute.v1.Disk]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_018.proto#L75}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::Disk> ListRegionDisks(
       std::string const& project, std::string const& region, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of persistent disks contained within
   /// the specified region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.ListRegionDisksRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.Disk], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.ListRegionDisksRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L506}
-  /// [google.cloud.cpp.compute.v1.Disk]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_018.proto#L75}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::Disk> ListRegionDisks(
       google::cloud::cpp::compute::region_disks::v1::ListRegionDisksRequest
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Removes resource policies from a regional disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/removeResourcePolicies
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param disk  The disk name for this request.
-  /// @param region_disks_remove_resource_policies_request_resource  The RegionDisksRemoveResourcePoliciesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.RemoveResourcePoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L604}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   RemoveResourcePolicies(
       std::string const& project, std::string const& region,
@@ -974,17 +354,8 @@ class RegionDisksClient {
               region_disks_remove_resource_policies_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveResourcePolicies
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Removes resource policies from a regional disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/removeResourcePolicies
   StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveResourcePolicies(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk,
@@ -993,108 +364,30 @@ class RegionDisksClient {
               region_disks_remove_resource_policies_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Removes resource policies from a regional disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/removeResourcePolicies
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.RemoveResourcePoliciesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.RemoveResourcePoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L604}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   RemoveResourcePolicies(google::cloud::cpp::compute::region_disks::v1::
                              RemoveResourcePoliciesRequest const& request,
                          Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveResourcePolicies
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Removes resource policies from a regional disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/removeResourcePolicies
   StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveResourcePolicies(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::
           RemoveResourcePoliciesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveResourcePolicies
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Removes resource policies from a regional disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/removeResourcePolicies
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   RemoveResourcePolicies(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Resizes the specified regional persistent disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/resize
-  ///
-  /// @param project  The project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param disk  Name of the regional persistent disk.
-  /// @param region_disks_resize_request_resource  The RegionDisksResizeRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.ResizeRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L644}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> Resize(
       std::string const& project, std::string const& region,
       std::string const& disk,
@@ -1102,17 +395,8 @@ class RegionDisksClient {
           region_disks_resize_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief Resize
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Resizes the specified regional persistent disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/resize
   StatusOr<google::cloud::cpp::compute::v1::Operation> Resize(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk,
@@ -1120,102 +404,30 @@ class RegionDisksClient {
           region_disks_resize_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Resizes the specified regional persistent disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/resize
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.ResizeRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.ResizeRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L644}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> Resize(
       google::cloud::cpp::compute::region_disks::v1::ResizeRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief Resize
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Resizes the specified regional persistent disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/resize
   StatusOr<google::cloud::cpp::compute::v1::Operation> Resize(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::ResizeRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief Resize
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Resizes the specified regional persistent disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/resize
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> Resize(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the access control policy on the specified resource.
   /// Replaces any existing policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setIamPolicy
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param region_set_policy_request_resource  The RegionSetPolicyRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.SetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L684}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> SetIamPolicy(
       std::string const& project, std::string const& region,
       std::string const& resource,
@@ -1223,72 +435,16 @@ class RegionDisksClient {
           region_set_policy_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the access control policy on the specified resource.
   /// Replaces any existing policy.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setIamPolicy
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.SetIamPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Policy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.SetIamPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L684}
-  /// [google.cloud.cpp.compute.v1.Policy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_010.proto#L317}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Policy> SetIamPolicy(
       google::cloud::cpp::compute::region_disks::v1::SetIamPolicyRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the labels on the target regional disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setLabels
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param region_set_labels_request_resource  The RegionSetLabelsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.SetLabelsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L704}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       std::string const& project, std::string const& region,
       std::string const& resource,
@@ -1296,17 +452,8 @@ class RegionDisksClient {
           region_set_labels_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the labels on the target regional disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setLabels
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetLabels(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& resource,
@@ -1314,108 +461,30 @@ class RegionDisksClient {
           region_set_labels_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the labels on the target regional disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setLabels
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.SetLabelsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.SetLabelsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L704}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       google::cloud::cpp::compute::region_disks::v1::SetLabelsRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the labels on the target regional disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setLabels
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetLabels(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::SetLabelsRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetLabels
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets the labels on the target regional disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/setLabels
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetLabels(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Starts asynchronous replication.
   /// Must be invoked on the primary disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/startAsyncReplication
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param disk  The name of the persistent disk.
-  /// @param region_disks_start_async_replication_request_resource  The RegionDisksStartAsyncReplicationRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.StartAsyncReplicationRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L745}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StartAsyncReplication(
       std::string const& project, std::string const& region,
@@ -1425,17 +494,9 @@ class RegionDisksClient {
               region_disks_start_async_replication_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StartAsyncReplication
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Starts asynchronous replication.
+  /// Must be invoked on the primary disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/startAsyncReplication
   StatusOr<google::cloud::cpp::compute::v1::Operation> StartAsyncReplication(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk,
@@ -1444,232 +505,73 @@ class RegionDisksClient {
               region_disks_start_async_replication_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Starts asynchronous replication.
   /// Must be invoked on the primary disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/startAsyncReplication
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.StartAsyncReplicationRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.StartAsyncReplicationRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L745}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StartAsyncReplication(google::cloud::cpp::compute::region_disks::v1::
                             StartAsyncReplicationRequest const& request,
                         Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StartAsyncReplication
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Starts asynchronous replication.
+  /// Must be invoked on the primary disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/startAsyncReplication
   StatusOr<google::cloud::cpp::compute::v1::Operation> StartAsyncReplication(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::
           StartAsyncReplicationRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StartAsyncReplication
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Starts asynchronous replication.
+  /// Must be invoked on the primary disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/startAsyncReplication
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StartAsyncReplication(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Stops asynchronous replication.
   /// Can be invoked either on the primary or on the secondary disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopAsyncReplication
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param disk  The name of the persistent disk.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.StopAsyncReplicationRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L785}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StopAsyncReplication(std::string const& project, std::string const& region,
                        std::string const& disk, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopAsyncReplication
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Stops asynchronous replication.
+  /// Can be invoked either on the primary or on the secondary disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopAsyncReplication
   StatusOr<google::cloud::cpp::compute::v1::Operation> StopAsyncReplication(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk, Options opts = {});
 
-  // clang-format off
-  ///
   /// Stops asynchronous replication.
   /// Can be invoked either on the primary or on the secondary disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopAsyncReplication
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.StopAsyncReplicationRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.StopAsyncReplicationRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L785}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StopAsyncReplication(google::cloud::cpp::compute::region_disks::v1::
                            StopAsyncReplicationRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopAsyncReplication
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Stops asynchronous replication.
+  /// Can be invoked either on the primary or on the secondary disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopAsyncReplication
   StatusOr<google::cloud::cpp::compute::v1::Operation> StopAsyncReplication(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::
           StopAsyncReplicationRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopAsyncReplication
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Stops asynchronous replication.
+  /// Can be invoked either on the primary or on the secondary disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopAsyncReplication
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StopAsyncReplication(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Stops asynchronous replication for a consistency group of disks.
   /// Can be invoked either in the primary or secondary scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopGroupAsyncReplication
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request. This must be the region of the
-  ///  primary or secondary disks in the consistency group.
-  /// @param disks_stop_group_async_replication_resource  The DisksStopGroupAsyncReplicationResource for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.StopGroupAsyncReplicationRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L820}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StopGroupAsyncReplication(std::string const& project,
                             std::string const& region,
@@ -1678,17 +580,9 @@ class RegionDisksClient {
                                     disks_stop_group_async_replication_resource,
                             Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopGroupAsyncReplication
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Stops asynchronous replication for a consistency group of disks.
+  /// Can be invoked either in the primary or secondary scope.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopGroupAsyncReplication
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   StopGroupAsyncReplication(NoAwaitTag, std::string const& project,
                             std::string const& region,
@@ -1697,103 +591,33 @@ class RegionDisksClient {
                                     disks_stop_group_async_replication_resource,
                             Options opts = {});
 
-  // clang-format off
-  ///
   /// Stops asynchronous replication for a consistency group of disks.
   /// Can be invoked either in the primary or secondary scope.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopGroupAsyncReplication
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.StopGroupAsyncReplicationRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.StopGroupAsyncReplicationRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L820}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StopGroupAsyncReplication(google::cloud::cpp::compute::region_disks::v1::
                                 StopGroupAsyncReplicationRequest const& request,
                             Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopGroupAsyncReplication
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Stops asynchronous replication for a consistency group of disks.
+  /// Can be invoked either in the primary or secondary scope.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopGroupAsyncReplication
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   StopGroupAsyncReplication(NoAwaitTag,
                             google::cloud::cpp::compute::region_disks::v1::
                                 StopGroupAsyncReplicationRequest const& request,
                             Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopGroupAsyncReplication
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Stops asynchronous replication for a consistency group of disks.
+  /// Can be invoked either in the primary or secondary scope.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/stopGroupAsyncReplication
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   StopGroupAsyncReplication(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/testIamPermissions
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param test_permissions_request_resource  The TestPermissionsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L858}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(
       std::string const& project, std::string const& region,
@@ -1802,199 +626,58 @@ class RegionDisksClient {
           test_permissions_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/testIamPermissions
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.TestIamPermissionsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L858}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(google::cloud::cpp::compute::region_disks::v1::
                          TestIamPermissionsRequest const& request,
                      Options opts = {});
 
-  // clang-format off
-  ///
   /// Update the specified disk with the data included in the request. Update is
   /// performed only on selected fields included as part of update-mask.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/update
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param disk  The disk name for this request.
-  /// @param update_mask  update_mask indicates fields to be updated as part of this request.
-  /// @param disk_resource  The Disk for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.UpdateDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L877}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> UpdateDisk(
       std::string const& project, std::string const& region,
       std::string const& disk, std::string const& update_mask,
       google::cloud::cpp::compute::v1::Disk const& disk_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateDisk
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Update the specified disk with the data included in the request. Update is
+  /// performed only on selected fields included as part of update-mask.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/update
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateDisk(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk, std::string const& update_mask,
       google::cloud::cpp::compute::v1::Disk const& disk_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Update the specified disk with the data included in the request. Update is
   /// performed only on selected fields included as part of update-mask.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/update
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.UpdateDiskRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.UpdateDiskRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L877}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> UpdateDisk(
       google::cloud::cpp::compute::region_disks::v1::UpdateDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateDisk
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Update the specified disk with the data included in the request. Update is
+  /// performed only on selected fields included as part of update-mask.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/update
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateDisk(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::UpdateDiskRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateDisk
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Update the specified disk with the data included in the request. Update is
+  /// performed only on selected fields included as part of update-mask.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/update
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> UpdateDisk(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Rotates the customer-managed
   /// encryption key to the latest version for the specified persistent disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/updateKmsKey
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of the region for this request.
-  /// @param disk  Name of the Disk resource, should conform to RFC1035.
-  /// @param region_disk_update_kms_key_request_resource  The RegionDiskUpdateKmsKeyRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.UpdateKmsKeyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L921}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> UpdateKmsKey(
       std::string const& project, std::string const& region,
       std::string const& disk,
@@ -2002,17 +685,9 @@ class RegionDisksClient {
           region_disk_update_kms_key_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateKmsKey
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Rotates the customer-managed
+  /// encryption key to the latest version for the specified persistent disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/updateKmsKey
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateKmsKey(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& disk,
@@ -2020,72 +695,26 @@ class RegionDisksClient {
           region_disk_update_kms_key_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Rotates the customer-managed
   /// encryption key to the latest version for the specified persistent disk.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/updateKmsKey
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_disks.v1.UpdateKmsKeyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_disks.v1.UpdateKmsKeyRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_disks/v1/region_disks.proto#L921}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> UpdateKmsKey(
       google::cloud::cpp::compute::region_disks::v1::UpdateKmsKeyRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateKmsKey
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Rotates the customer-managed
+  /// encryption key to the latest version for the specified persistent disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/updateKmsKey
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateKmsKey(
       NoAwaitTag,
       google::cloud::cpp::compute::region_disks::v1::UpdateKmsKeyRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateKmsKey
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Rotates the customer-managed
+  /// encryption key to the latest version for the specified persistent disk.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionDisks/updateKmsKey
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> UpdateKmsKey(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});

@@ -115,7 +115,7 @@ Idempotency NodeGroupsConnectionIdempotencyPolicy::SimulateMaintenanceEvent(
 Idempotency NodeGroupsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::node_groups::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<NodeGroupsConnectionIdempotencyPolicy>

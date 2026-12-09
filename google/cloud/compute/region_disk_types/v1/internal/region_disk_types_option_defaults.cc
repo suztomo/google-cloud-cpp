@@ -21,6 +21,9 @@
 #include "google/cloud/compute/region_disk_types/v1/region_disk_types_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,17 +35,15 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options RegionDiskTypesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_REGION_DISK_TYPES_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_REGION_DISK_TYPES_AUTHORITY", "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<
           compute_region_disk_types_v1::RegionDiskTypesRetryPolicyOption>()) {
     options.set<compute_region_disk_types_v1::RegionDiskTypesRetryPolicyOption>(
         compute_region_disk_types_v1::RegionDiskTypesLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<

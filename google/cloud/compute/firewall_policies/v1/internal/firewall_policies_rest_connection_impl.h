@@ -24,7 +24,6 @@
 #include "google/cloud/compute/firewall_policies/v1/firewall_policies_options.h"
 #include "google/cloud/compute/firewall_policies/v1/internal/firewall_policies_rest_stub.h"
 #include "google/cloud/compute/firewall_policies/v1/internal/firewall_policies_retry_traits.h"
-#include "google/cloud/compute/global_organization_operations/v1/global_organization_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"

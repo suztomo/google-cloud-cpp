@@ -86,7 +86,7 @@ Idempotency InstantSnapshotsConnectionIdempotencyPolicy::SetLabels(
 Idempotency InstantSnapshotsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::instant_snapshots::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<InstantSnapshotsConnectionIdempotencyPolicy>

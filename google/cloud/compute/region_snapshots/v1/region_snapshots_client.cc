@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_snapshots/v1/region_snapshots.proto
 
 #include "google/cloud/compute/region_snapshots/v1/region_snapshots_client.h"
+#include "google/cloud/compute/region_snapshots/v1/region_snapshots_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

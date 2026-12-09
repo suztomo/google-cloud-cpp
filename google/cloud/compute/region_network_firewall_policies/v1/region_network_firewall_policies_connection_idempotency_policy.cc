@@ -156,7 +156,7 @@ Idempotency
 RegionNetworkFirewallPoliciesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_network_firewall_policies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionNetworkFirewallPoliciesConnectionIdempotencyPolicy>

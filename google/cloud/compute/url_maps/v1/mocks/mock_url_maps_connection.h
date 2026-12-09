@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_URL_MAPS_V1_MOCKS_MOCK_URL_MAPS_CONNECTION_H
 
 #include "google/cloud/compute/url_maps/v1/url_maps_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `UrlMapsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `UrlMapsClient`. To do so,
- * construct an object of type `UrlMapsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
  public:
@@ -54,15 +42,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteUrlMap(Matcher<google::cloud::cpp::compute::url_maps::v1::DeleteUrlMapRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       DeleteUrlMap,
@@ -70,12 +49,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteUrlMap(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, DeleteUrlMap,
       (NoAwaitTag,
@@ -83,15 +56,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteUrlMap(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteUrlMap,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -103,15 +67,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertUrlMap(Matcher<google::cloud::cpp::compute::url_maps::v1::InsertUrlMapRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       InsertUrlMap,
@@ -119,12 +74,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertUrlMap(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, InsertUrlMap,
       (NoAwaitTag,
@@ -132,29 +81,11 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertUrlMap(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertUrlMap,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InvalidateCache(Matcher<google::cloud::cpp::compute::url_maps::v1::InvalidateCacheRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       InvalidateCache,
@@ -162,12 +93,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InvalidateCache(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, InvalidateCache,
       (NoAwaitTag,
@@ -175,15 +100,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InvalidateCache(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InvalidateCache,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -194,27 +110,12 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
       (google::cloud::cpp::compute::url_maps::v1::ListUrlMapsRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchUrlMap(Matcher<google::cloud::cpp::compute::url_maps::v1::PatchUrlMapRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>, PatchUrlMap,
       (google::cloud::cpp::compute::url_maps::v1::PatchUrlMapRequest const&
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchUrlMap(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, PatchUrlMap,
       (NoAwaitTag,
@@ -222,15 +123,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchUrlMap(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchUrlMap,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -243,15 +135,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            TestIamPermissionsRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateUrlMap(Matcher<google::cloud::cpp::compute::url_maps::v1::UpdateUrlMapRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       UpdateUrlMap,
@@ -259,12 +142,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateUrlMap(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, UpdateUrlMap,
       (NoAwaitTag,
@@ -272,15 +149,6 @@ class MockUrlMapsConnection : public compute_url_maps_v1::UrlMapsConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateUrlMap(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateUrlMap,
               (google::cloud::cpp::compute::v1::Operation const& operation),

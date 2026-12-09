@@ -167,14 +167,17 @@ RoutersTracingConnection::GetNatIpInfo(
   return internal::EndSpan(*span, child_->GetNatIpInfo(request));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
 RoutersTracingConnection::GetNatMappingInfo(
-    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
+    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest
         request) {
   auto span = internal::MakeSpan(
       "compute_routers_v1::RoutersConnection::GetNatMappingInfo");
-  auto scope = opentelemetry::trace::Scope(span);
-  return internal::EndSpan(*span, child_->GetNatMappingInfo(request));
+  internal::OTelScope scope(span);
+  auto sr = child_->GetNatMappingInfo(std::move(request));
+  return internal::MakeTracedStreamRange<
+      google::cloud::cpp::compute::v1::VmEndpointNatMappings>(std::move(span),
+                                                              std::move(sr));
 }
 
 StatusOr<google::cloud::cpp::compute::v1::RoutersGetRoutePolicyResponse>
@@ -238,34 +241,41 @@ RoutersTracingConnection::ListRouters(
       google::cloud::cpp::compute::v1::Router>(std::move(span), std::move(sr));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes>
+StreamRange<google::cloud::cpp::compute::v1::BgpRoute>
 RoutersTracingConnection::ListBgpRoutes(
-    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-        request) {
+    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request) {
   auto span = internal::MakeSpan(
       "compute_routers_v1::RoutersConnection::ListBgpRoutes");
-  auto scope = opentelemetry::trace::Scope(span);
-  return internal::EndSpan(*span, child_->ListBgpRoutes(request));
+  internal::OTelScope scope(span);
+  auto sr = child_->ListBgpRoutes(std::move(request));
+  return internal::MakeTracedStreamRange<
+      google::cloud::cpp::compute::v1::BgpRoute>(std::move(span),
+                                                 std::move(sr));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets>
+StreamRange<google::cloud::cpp::compute::v1::NamedSet>
 RoutersTracingConnection::ListNamedSets(
-    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-        request) {
+    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request) {
   auto span = internal::MakeSpan(
       "compute_routers_v1::RoutersConnection::ListNamedSets");
-  auto scope = opentelemetry::trace::Scope(span);
-  return internal::EndSpan(*span, child_->ListNamedSets(request));
+  internal::OTelScope scope(span);
+  auto sr = child_->ListNamedSets(std::move(request));
+  return internal::MakeTracedStreamRange<
+      google::cloud::cpp::compute::v1::NamedSet>(std::move(span),
+                                                 std::move(sr));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
+StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>
 RoutersTracingConnection::ListRoutePolicies(
-    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
+    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest
         request) {
   auto span = internal::MakeSpan(
       "compute_routers_v1::RoutersConnection::ListRoutePolicies");
-  auto scope = opentelemetry::trace::Scope(span);
-  return internal::EndSpan(*span, child_->ListRoutePolicies(request));
+  internal::OTelScope scope(span);
+  auto sr = child_->ListRoutePolicies(std::move(request));
+  return internal::MakeTracedStreamRange<
+      google::cloud::cpp::compute::v1::RoutePolicy>(std::move(span),
+                                                    std::move(sr));
 }
 
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>

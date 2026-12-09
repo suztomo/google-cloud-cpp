@@ -18,7 +18,9 @@
 // google/cloud/compute/reservation_sub_blocks/v1/reservation_sub_blocks.proto
 
 #include "google/cloud/compute/reservation_sub_blocks/v1/reservation_sub_blocks_client.h"
+#include "google/cloud/compute/reservation_sub_blocks/v1/reservation_sub_blocks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

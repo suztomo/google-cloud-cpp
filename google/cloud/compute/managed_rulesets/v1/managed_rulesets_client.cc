@@ -17,7 +17,9 @@
 // source: google/cloud/compute/managed_rulesets/v1/managed_rulesets.proto
 
 #include "google/cloud/compute/managed_rulesets/v1/managed_rulesets_client.h"
+#include "google/cloud/compute/managed_rulesets/v1/managed_rulesets_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

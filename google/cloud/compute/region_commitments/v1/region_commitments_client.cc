@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_commitments/v1/region_commitments.proto
 
 #include "google/cloud/compute/region_commitments/v1/region_commitments_client.h"
+#include "google/cloud/compute/region_commitments/v1/region_commitments_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

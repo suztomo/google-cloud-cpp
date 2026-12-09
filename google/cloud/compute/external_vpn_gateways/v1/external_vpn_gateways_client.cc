@@ -18,7 +18,9 @@
 // google/cloud/compute/external_vpn_gateways/v1/external_vpn_gateways.proto
 
 #include "google/cloud/compute/external_vpn_gateways/v1/external_vpn_gateways_client.h"
+#include "google/cloud/compute/external_vpn_gateways/v1/external_vpn_gateways_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

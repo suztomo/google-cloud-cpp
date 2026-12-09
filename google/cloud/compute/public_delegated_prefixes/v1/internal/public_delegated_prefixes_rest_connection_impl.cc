@@ -18,9 +18,9 @@
 // google/cloud/compute/public_delegated_prefixes/v1/public_delegated_prefixes.proto
 
 #include "google/cloud/compute/public_delegated_prefixes/v1/internal/public_delegated_prefixes_rest_connection_impl.h"
-#include "google/cloud/compute/public_delegated_prefixes/v1/internal/public_delegated_prefixes_rest_stub_factory.h"
+#include "google/cloud/compute/public_delegated_prefixes/v1/internal/public_delegated_prefixes_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -94,7 +94,6 @@ PublicDelegatedPrefixesRestConnectionImpl::
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::Announce(
     google::cloud::cpp::compute::public_delegated_prefixes::v1::
@@ -142,16 +141,16 @@ PublicDelegatedPrefixesRestConnectionImpl::Announce(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -170,7 +169,6 @@ PublicDelegatedPrefixesRestConnectionImpl::Announce(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::Announce(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -209,23 +207,20 @@ PublicDelegatedPrefixesRestConnectionImpl::Announce(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::DeletePublicDelegatedPrefix(
     google::cloud::cpp::compute::public_delegated_prefixes::v1::
@@ -274,16 +269,16 @@ PublicDelegatedPrefixesRestConnectionImpl::DeletePublicDelegatedPrefix(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -303,7 +298,6 @@ PublicDelegatedPrefixesRestConnectionImpl::DeletePublicDelegatedPrefix(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::DeletePublicDelegatedPrefix(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -342,20 +336,18 @@ PublicDelegatedPrefixesRestConnectionImpl::DeletePublicDelegatedPrefix(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -374,7 +366,6 @@ PublicDelegatedPrefixesRestConnectionImpl::GetPublicDelegatedPrefix(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::InsertPublicDelegatedPrefix(
     google::cloud::cpp::compute::public_delegated_prefixes::v1::
@@ -423,16 +414,16 @@ PublicDelegatedPrefixesRestConnectionImpl::InsertPublicDelegatedPrefix(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -452,7 +443,6 @@ PublicDelegatedPrefixesRestConnectionImpl::InsertPublicDelegatedPrefix(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::InsertPublicDelegatedPrefix(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -491,20 +481,18 @@ PublicDelegatedPrefixesRestConnectionImpl::InsertPublicDelegatedPrefix(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -547,7 +535,6 @@ PublicDelegatedPrefixesRestConnectionImpl::ListPublicDelegatedPrefixes(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::PatchPublicDelegatedPrefix(
     google::cloud::cpp::compute::public_delegated_prefixes::v1::
@@ -595,16 +582,16 @@ PublicDelegatedPrefixesRestConnectionImpl::PatchPublicDelegatedPrefix(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -624,7 +611,6 @@ PublicDelegatedPrefixesRestConnectionImpl::PatchPublicDelegatedPrefix(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::PatchPublicDelegatedPrefix(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -663,23 +649,20 @@ PublicDelegatedPrefixesRestConnectionImpl::PatchPublicDelegatedPrefix(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::Withdraw(
     google::cloud::cpp::compute::public_delegated_prefixes::v1::
@@ -727,16 +710,16 @@ PublicDelegatedPrefixesRestConnectionImpl::Withdraw(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -755,7 +738,6 @@ PublicDelegatedPrefixesRestConnectionImpl::Withdraw(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 PublicDelegatedPrefixesRestConnectionImpl::Withdraw(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -794,20 +776,18 @@ PublicDelegatedPrefixesRestConnectionImpl::Withdraw(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

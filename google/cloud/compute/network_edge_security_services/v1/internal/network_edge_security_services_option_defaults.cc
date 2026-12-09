@@ -22,6 +22,9 @@
 #include "google/cloud/compute/network_edge_security_services/v1/network_edge_security_services_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -33,21 +36,19 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options NetworkEdgeSecurityServicesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options),
       "GOOGLE_CLOUD_CPP_NETWORK_EDGE_SECURITY_SERVICES_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_NETWORK_EDGE_SECURITY_SERVICES_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_network_edge_security_services_v1::
                        NetworkEdgeSecurityServicesRetryPolicyOption>()) {
     options.set<compute_network_edge_security_services_v1::
                     NetworkEdgeSecurityServicesRetryPolicyOption>(
         compute_network_edge_security_services_v1::
             NetworkEdgeSecurityServicesLimitedTimeRetryPolicy(
-                std::chrono::minutes(10))
+                std::chrono::minutes(30))
                 .clone());
   }
   if (!options.has<compute_network_edge_security_services_v1::

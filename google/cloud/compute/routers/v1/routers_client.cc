@@ -17,7 +17,9 @@
 // source: google/cloud/compute/routers/v1/routers.proto
 
 #include "google/cloud/compute/routers/v1/routers_client.h"
+#include "google/cloud/compute/routers/v1/routers_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {
@@ -261,7 +263,7 @@ RoutersClient::GetNatIpInfo(
   return connection_->GetNatIpInfo(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
 RoutersClient::GetNatMappingInfo(std::string const& project,
                                  std::string const& region,
                                  std::string const& router, Options opts) {
@@ -273,13 +275,12 @@ RoutersClient::GetNatMappingInfo(std::string const& project,
   return connection_->GetNatMappingInfo(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
 RoutersClient::GetNatMappingInfo(
-    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
-        request,
+    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest request,
     Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->GetNatMappingInfo(request);
+  return connection_->GetNatMappingInfo(std::move(request));
 }
 
 StatusOr<google::cloud::cpp::compute::v1::RoutersGetRoutePolicyResponse>
@@ -392,7 +393,7 @@ StreamRange<google::cloud::cpp::compute::v1::Router> RoutersClient::ListRouters(
   return connection_->ListRouters(std::move(request));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes>
+StreamRange<google::cloud::cpp::compute::v1::BgpRoute>
 RoutersClient::ListBgpRoutes(std::string const& project,
                              std::string const& region,
                              std::string const& router, Options opts) {
@@ -404,16 +405,15 @@ RoutersClient::ListBgpRoutes(std::string const& project,
   return connection_->ListBgpRoutes(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes>
+StreamRange<google::cloud::cpp::compute::v1::BgpRoute>
 RoutersClient::ListBgpRoutes(
-    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-        request,
+    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request,
     Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->ListBgpRoutes(request);
+  return connection_->ListBgpRoutes(std::move(request));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets>
+StreamRange<google::cloud::cpp::compute::v1::NamedSet>
 RoutersClient::ListNamedSets(std::string const& project,
                              std::string const& region,
                              std::string const& router, Options opts) {
@@ -425,16 +425,15 @@ RoutersClient::ListNamedSets(std::string const& project,
   return connection_->ListNamedSets(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets>
+StreamRange<google::cloud::cpp::compute::v1::NamedSet>
 RoutersClient::ListNamedSets(
-    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-        request,
+    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request,
     Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->ListNamedSets(request);
+  return connection_->ListNamedSets(std::move(request));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
+StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>
 RoutersClient::ListRoutePolicies(std::string const& project,
                                  std::string const& region,
                                  std::string const& router, Options opts) {
@@ -446,13 +445,12 @@ RoutersClient::ListRoutePolicies(std::string const& project,
   return connection_->ListRoutePolicies(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
+StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>
 RoutersClient::ListRoutePolicies(
-    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
-        request,
+    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest request,
     Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->ListRoutePolicies(request);
+  return connection_->ListRoutePolicies(std::move(request));
 }
 
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>

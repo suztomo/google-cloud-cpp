@@ -21,48 +21,25 @@
 
 #include "google/cloud/compute/hosts/v1/hosts_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
+#include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_hosts_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the hosts resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts
-///
-/// This client uses Hosts version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class HostsClient {
  public:
   explicit HostsClient(std::shared_ptr<HostsConnection> connection,
@@ -87,110 +64,21 @@ class HostsClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Retrieves information about the specified host.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/get
-  ///
-  /// @param project  The project ID for this request.
-  /// @param zone  The name of the zone for this request, formatted as RFC1035.
-  /// @param association  The parent resource association for the Host. This field specifies the
-  ///  hierarchical context (e.g., reservation, block, sub-block) when
-  ///  accessing the host. For example, reservations/reservation_name,
-  ///  reservations/reservation_name/reservationBlocks/reservation_block_name or
-  ///  reservations/reservation_name/reservationBlocks/reservation_block_name/reservationSubBlocks/reservation_sub_block_name.
-  /// @param host  The name of the host, formatted as RFC1035 or a resource ID
-  ///  number.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Host])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.hosts.v1.GetHostRequest]: @cloud_cpp_reference_link{google/cloud/compute/hosts/v1/hosts.proto#L75}
-  /// [google.cloud.cpp.compute.v1.Host]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_068.proto#L25}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Host> GetHost(
       std::string const& project, std::string const& zone,
       std::string const& association, std::string const& host,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves information about the specified host.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.hosts.v1.GetHostRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.Host])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.hosts.v1.GetHostRequest]: @cloud_cpp_reference_link{google/cloud/compute/hosts/v1/hosts.proto#L75}
-  /// [google.cloud.cpp.compute.v1.Host]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_068.proto#L25}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::Host> GetHost(
       google::cloud::cpp::compute::hosts::v1::GetHostRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Allows customers to get SBOM versions of a host.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/getVersion
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request. Zone name should conform to RFC1035.
-  /// @param association  The parent resource association for the Host. This field specifies the
-  ///  hierarchical context (e.g., reservation, block, sub-block) when
-  ///  accessing the host.
-  /// @param host  The name of the host, formatted as RFC1035 or a resource ID
-  ///  number.
-  /// @param hosts_get_version_request_resource  The HostsGetVersionRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.hosts.v1.GetVersionRequest]: @cloud_cpp_reference_link{google/cloud/compute/hosts/v1/hosts.proto#L97}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetVersion(
       std::string const& project, std::string const& zone,
       std::string const& association, std::string const& host,
@@ -198,17 +86,8 @@ class HostsClient {
           hosts_get_version_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetVersion
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Allows customers to get SBOM versions of a host.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/getVersion
   StatusOr<google::cloud::cpp::compute::v1::Operation> GetVersion(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& association, std::string const& host,
@@ -216,152 +95,33 @@ class HostsClient {
           hosts_get_version_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Allows customers to get SBOM versions of a host.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/getVersion
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.hosts.v1.GetVersionRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.hosts.v1.GetVersionRequest]: @cloud_cpp_reference_link{google/cloud/compute/hosts/v1/hosts.proto#L97}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetVersion(
       google::cloud::cpp::compute::hosts::v1::GetVersionRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetVersion
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Allows customers to get SBOM versions of a host.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/getVersion
   StatusOr<google::cloud::cpp::compute::v1::Operation> GetVersion(
       NoAwaitTag,
       google::cloud::cpp::compute::hosts::v1::GetVersionRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetVersion
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Allows customers to get SBOM versions of a host.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/getVersion
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetVersion(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves a list of hosts.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/list
-  ///
-  /// @param project  The project ID for this request.
-  /// @param zone  The name of the zone for this request, formatted as RFC1035.
-  /// @param association  The parent resource association for the Host. This field specifies the
-  ///  hierarchical context (e.g., reservation, block, sub-block) when
-  ///  accessing the host. For example, reservations/reservation_name,
-  ///  reservations/reservation_name/reservationBlocks/reservation_block_name or
-  ///  reservations/reservation_name/reservationBlocks/reservation_block_name/reservationSubBlocks/reservation_sub_block_name.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.Host], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.hosts.v1.ListHostsRequest]: @cloud_cpp_reference_link{google/cloud/compute/hosts/v1/hosts.proto#L134}
-  /// [google.cloud.cpp.compute.v1.Host]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_068.proto#L25}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::Host> ListHosts(
       std::string const& project, std::string const& zone,
       std::string const& association, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves a list of hosts.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/hosts/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.hosts.v1.ListHostsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.Host], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.hosts.v1.ListHostsRequest]: @cloud_cpp_reference_link{google/cloud/compute/hosts/v1/hosts.proto#L134}
-  /// [google.cloud.cpp.compute.v1.Host]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_068.proto#L25}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::Host> ListHosts(
       google::cloud::cpp::compute::hosts::v1::ListHostsRequest request,
       Options opts = {});

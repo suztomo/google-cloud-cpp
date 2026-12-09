@@ -20,6 +20,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ORGANIZATION_SECURITY_POLICIES_V1_ORGANIZATION_SECURITY_POLICIES_CONNECTION_IDEMPOTENCY_POLICY_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ORGANIZATION_SECURITY_POLICIES_V1_ORGANIZATION_SECURITY_POLICIES_CONNECTION_IDEMPOTENCY_POLICY_H
 
+#include "google/cloud/compute/global_organization_operations/v1/global_organization_operations.pb.h"
 #include "google/cloud/compute/organization_security_policies/v1/organization_security_policies.pb.h"
 #include "google/cloud/idempotency.h"
 #include "google/cloud/version.h"

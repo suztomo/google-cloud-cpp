@@ -96,10 +96,9 @@ class ProjectsTracingConnection
       google::cloud::cpp::compute::projects::v1::GetXpnHostRequest const&
           request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::ProjectsGetXpnResources>
-  GetXpnResources(
-      google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest const&
-          request) override;
+  StreamRange<google::cloud::cpp::compute::v1::XpnResourceId> GetXpnResources(
+      google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest request)
+      override;
 
   StreamRange<google::cloud::cpp::compute::v1::Project> ListXpnHosts(
       google::cloud::cpp::compute::projects::v1::ListXpnHostsRequest request)

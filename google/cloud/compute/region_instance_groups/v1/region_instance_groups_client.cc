@@ -18,7 +18,9 @@
 // google/cloud/compute/region_instance_groups/v1/region_instance_groups.proto
 
 #include "google/cloud/compute/region_instance_groups/v1/region_instance_groups_client.h"
+#include "google/cloud/compute/region_instance_groups/v1/region_instance_groups_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

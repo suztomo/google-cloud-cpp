@@ -17,7 +17,9 @@
 // source: google/cloud/compute/forwarding_rules/v1/forwarding_rules.proto
 
 #include "google/cloud/compute/forwarding_rules/v1/forwarding_rules_client.h"
+#include "google/cloud/compute/forwarding_rules/v1/forwarding_rules_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -19,7 +19,6 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROUTERS_V1_INTERNAL_ROUTERS_REST_CONNECTION_IMPL_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROUTERS_V1_INTERNAL_ROUTERS_REST_CONNECTION_IMPL_H
 
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/compute/routers/v1/internal/routers_rest_stub.h"
 #include "google/cloud/compute/routers/v1/internal/routers_retry_traits.h"
 #include "google/cloud/compute/routers/v1/routers_connection.h"
@@ -106,9 +105,9 @@ class RoutersRestConnectionImpl : public compute_routers_v1::RoutersConnection {
       google::cloud::cpp::compute::routers::v1::GetNatIpInfoRequest const&
           request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+  StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
   GetNatMappingInfo(
-      google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
+      google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest
           request) override;
 
   StatusOr<google::cloud::cpp::compute::v1::RoutersGetRoutePolicyResponse>
@@ -137,17 +136,16 @@ class RoutersRestConnectionImpl : public compute_routers_v1::RoutersConnection {
       google::cloud::cpp::compute::routers::v1::ListRoutersRequest request)
       override;
 
-  StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes> ListBgpRoutes(
-      google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-          request) override;
+  StreamRange<google::cloud::cpp::compute::v1::BgpRoute> ListBgpRoutes(
+      google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request)
+      override;
 
-  StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets> ListNamedSets(
-      google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-          request) override;
+  StreamRange<google::cloud::cpp::compute::v1::NamedSet> ListNamedSets(
+      google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request)
+      override;
 
-  StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
-  ListRoutePolicies(
-      google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
+  StreamRange<google::cloud::cpp::compute::v1::RoutePolicy> ListRoutePolicies(
+      google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest
           request) override;
 
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> PatchRouter(

@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace pubsub_admin_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options SubscriptionAdminDefaultOptions(std::string const& location,
                                         Options options);
 

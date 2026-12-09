@@ -54,12 +54,17 @@ Status StorageMetadata::DeleteBucket(
     google::storage::v2::DeleteBucketRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.name().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.name())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::DeleteBucketRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::DeleteBucketRequest const& request)
+                 -> std::string const& { return request.name(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -73,12 +78,17 @@ StatusOr<google::storage::v2::Bucket> StorageMetadata::GetBucket(
     google::storage::v2::GetBucketRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.name().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.name())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::GetBucketRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::GetBucketRequest const& request)
+                 -> std::string const& { return request.name(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -92,15 +102,20 @@ StatusOr<google::storage::v2::Bucket> StorageMetadata::CreateBucket(
     google::storage::v2::CreateBucketRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().project().empty()) {
-    params.push_back(absl::StrCat(
-        "project=", internal::UrlEncode(request.bucket().project())));
-  } else if (!request.parent().empty()) {
-    params.push_back(
-        absl::StrCat("project=", internal::UrlEncode(request.parent())));
-  }
-
+  static auto* project_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::CreateBucketRequest>{
+        "project=",
+        {
+            {[](google::storage::v2::CreateBucketRequest const& request)
+                 -> std::string const& { return request.bucket().project(); },
+             std::regex{"(.+)", std::regex::optimize}},
+            {[](google::storage::v2::CreateBucketRequest const& request)
+                 -> std::string const& { return request.parent(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  project_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -114,12 +129,17 @@ StatusOr<google::storage::v2::ListBucketsResponse> StorageMetadata::ListBuckets(
     google::storage::v2::ListBucketsRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.parent().empty()) {
-    params.push_back(
-        absl::StrCat("project=", internal::UrlEncode(request.parent())));
-  }
-
+  static auto* project_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::ListBucketsRequest>{
+        "project=",
+        {
+            {[](google::storage::v2::ListBucketsRequest const& request)
+                 -> std::string const& { return request.parent(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  project_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -134,12 +154,17 @@ StorageMetadata::LockBucketRetentionPolicy(
     google::storage::v2::LockBucketRetentionPolicyRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::LockBucketRetentionPolicyRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::LockBucketRetentionPolicyRequest const&
+                    request) -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -153,7 +178,6 @@ StatusOr<google::iam::v1::Policy> StorageMetadata::GetIamPolicy(
     google::iam::v1::GetIamPolicyRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
   static auto* bucket_matcher = [] {
     return new google::cloud::internal::RoutingMatcher<
         google::iam::v1::GetIamPolicyRequest>{
@@ -161,15 +185,14 @@ StatusOr<google::iam::v1::Policy> StorageMetadata::GetIamPolicy(
         {
             {[](google::iam::v1::GetIamPolicyRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/.+",
                         std::regex::optimize}},
             {[](google::iam::v1::GetIamPolicyRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::nullopt},
+             std::regex{"(.+)", std::regex::optimize}},
         }};
   }();
   bucket_matcher->AppendParam(request, params);
-
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -183,7 +206,6 @@ StatusOr<google::iam::v1::Policy> StorageMetadata::SetIamPolicy(
     google::iam::v1::SetIamPolicyRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
   static auto* bucket_matcher = [] {
     return new google::cloud::internal::RoutingMatcher<
         google::iam::v1::SetIamPolicyRequest>{
@@ -191,15 +213,14 @@ StatusOr<google::iam::v1::Policy> StorageMetadata::SetIamPolicy(
         {
             {[](google::iam::v1::SetIamPolicyRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/.+",
                         std::regex::optimize}},
             {[](google::iam::v1::SetIamPolicyRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::nullopt},
+             std::regex{"(.+)", std::regex::optimize}},
         }};
   }();
   bucket_matcher->AppendParam(request, params);
-
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -214,7 +235,6 @@ StorageMetadata::TestIamPermissions(
     google::iam::v1::TestIamPermissionsRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
   static auto* bucket_matcher = [] {
     return new google::cloud::internal::RoutingMatcher<
         google::iam::v1::TestIamPermissionsRequest>{
@@ -222,19 +242,18 @@ StorageMetadata::TestIamPermissions(
         {
             {[](google::iam::v1::TestIamPermissionsRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/managedFolders/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/managedFolders/.+",
                         std::regex::optimize}},
             {[](google::iam::v1::TestIamPermissionsRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/objects/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/objects/.+",
                         std::regex::optimize}},
             {[](google::iam::v1::TestIamPermissionsRequest const& request)
                  -> std::string const& { return request.resource(); },
-             std::nullopt},
+             std::regex{"(.+)", std::regex::optimize}},
         }};
   }();
   bucket_matcher->AppendParam(request, params);
-
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -248,12 +267,17 @@ StatusOr<google::storage::v2::Bucket> StorageMetadata::UpdateBucket(
     google::storage::v2::UpdateBucketRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().name().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket().name())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::UpdateBucketRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::UpdateBucketRequest const& request)
+                 -> std::string const& { return request.bucket().name(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -267,12 +291,19 @@ StatusOr<google::storage::v2::Object> StorageMetadata::ComposeObject(
     google::storage::v2::ComposeObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.destination().bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "bucket=", internal::UrlEncode(request.destination().bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::ComposeObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::ComposeObjectRequest const& request)
+                 -> std::string const& {
+               return request.destination().bucket();
+             },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -286,12 +317,17 @@ Status StorageMetadata::DeleteObject(
     google::storage::v2::DeleteObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::DeleteObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::DeleteObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -305,12 +341,17 @@ StatusOr<google::storage::v2::Object> StorageMetadata::RestoreObject(
     google::storage::v2::RestoreObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::RestoreObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::RestoreObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -325,7 +366,6 @@ StorageMetadata::CancelResumableWrite(
     google::storage::v2::CancelResumableWriteRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
   static auto* bucket_matcher = [] {
     return new google::cloud::internal::RoutingMatcher<
         google::storage::v2::CancelResumableWriteRequest>{
@@ -333,12 +373,11 @@ StorageMetadata::CancelResumableWrite(
         {
             {[](google::storage::v2::CancelResumableWriteRequest const& request)
                  -> std::string const& { return request.upload_id(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/.+",
                         std::regex::optimize}},
         }};
   }();
   bucket_matcher->AppendParam(request, params);
-
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -352,12 +391,17 @@ StatusOr<google::storage::v2::Object> StorageMetadata::GetObject(
     google::storage::v2::GetObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::GetObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::GetObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -373,12 +417,17 @@ StorageMetadata::ReadObject(
     google::storage::v2::ReadObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::ReadObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::ReadObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, options);
   } else {
@@ -404,12 +453,17 @@ StatusOr<google::storage::v2::Object> StorageMetadata::UpdateObject(
     google::storage::v2::UpdateObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.object().bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "bucket=", internal::UrlEncode(request.object().bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::UpdateObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::UpdateObjectRequest const& request)
+                 -> std::string const& { return request.object().bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -444,12 +498,17 @@ StatusOr<google::storage::v2::ListObjectsResponse> StorageMetadata::ListObjects(
     google::storage::v2::ListObjectsRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.parent().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.parent())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::ListObjectsRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::ListObjectsRequest const& request)
+                 -> std::string const& { return request.parent(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -463,17 +522,28 @@ StatusOr<google::storage::v2::RewriteResponse> StorageMetadata::RewriteObject(
     google::storage::v2::RewriteObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(2);
-
-  if (!request.source_bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "source_bucket=", internal::UrlEncode(request.source_bucket())));
-  }
-
-  if (!request.destination_bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "bucket=", internal::UrlEncode(request.destination_bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::RewriteObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::RewriteObjectRequest const& request)
+                 -> std::string const& { return request.destination_bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
+  static auto* source_bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::RewriteObjectRequest>{
+        "source_bucket=",
+        {
+            {[](google::storage::v2::RewriteObjectRequest const& request)
+                 -> std::string const& { return request.source_bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  source_bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -488,13 +558,19 @@ StorageMetadata::StartResumableWrite(
     google::storage::v2::StartResumableWriteRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.write_object_spec().resource().bucket().empty()) {
-    params.push_back(absl::StrCat(
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::StartResumableWriteRequest>{
         "bucket=",
-        internal::UrlEncode(request.write_object_spec().resource().bucket())));
-  }
-
+        {
+            {[](google::storage::v2::StartResumableWriteRequest const& request)
+                 -> std::string const& {
+               return request.write_object_spec().resource().bucket();
+             },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -509,7 +585,6 @@ StorageMetadata::QueryWriteStatus(
     google::storage::v2::QueryWriteStatusRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
   static auto* bucket_matcher = [] {
     return new google::cloud::internal::RoutingMatcher<
         google::storage::v2::QueryWriteStatusRequest>{
@@ -517,12 +592,11 @@ StorageMetadata::QueryWriteStatus(
         {
             {[](google::storage::v2::QueryWriteStatusRequest const& request)
                  -> std::string const& { return request.upload_id(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/.+",
                         std::regex::optimize}},
         }};
   }();
   bucket_matcher->AppendParam(request, params);
-
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -536,12 +610,17 @@ StatusOr<google::storage::v2::Object> StorageMetadata::MoveObject(
     google::storage::v2::MoveObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::MoveObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::MoveObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(context, options);
   } else {
@@ -557,12 +636,17 @@ future<StatusOr<google::storage::v2::Bucket>> StorageMetadata::AsyncGetBucket(
     google::storage::v2::GetBucketRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.name().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.name())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::GetBucketRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::GetBucketRequest const& request)
+                 -> std::string const& { return request.name(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {
@@ -580,12 +664,19 @@ StorageMetadata::AsyncComposeObject(
     google::storage::v2::ComposeObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.destination().bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "bucket=", internal::UrlEncode(request.destination().bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::ComposeObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::ComposeObjectRequest const& request)
+                 -> std::string const& {
+               return request.destination().bucket();
+             },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {
@@ -602,12 +693,17 @@ future<Status> StorageMetadata::AsyncDeleteObject(
     google::storage::v2::DeleteObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::DeleteObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::DeleteObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {
@@ -626,12 +722,17 @@ StorageMetadata::AsyncReadObject(
     google::storage::v2::ReadObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.bucket().empty()) {
-    params.push_back(
-        absl::StrCat("bucket=", internal::UrlEncode(request.bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::ReadObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::ReadObjectRequest const& request)
+                 -> std::string const& { return request.bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {
@@ -660,17 +761,28 @@ StorageMetadata::AsyncRewriteObject(
     google::storage::v2::RewriteObjectRequest const& request) {
   std::vector<std::string> params;
   params.reserve(2);
-
-  if (!request.source_bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "source_bucket=", internal::UrlEncode(request.source_bucket())));
-  }
-
-  if (!request.destination_bucket().empty()) {
-    params.push_back(absl::StrCat(
-        "bucket=", internal::UrlEncode(request.destination_bucket())));
-  }
-
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::RewriteObjectRequest>{
+        "bucket=",
+        {
+            {[](google::storage::v2::RewriteObjectRequest const& request)
+                 -> std::string const& { return request.destination_bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
+  static auto* source_bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::RewriteObjectRequest>{
+        "source_bucket=",
+        {
+            {[](google::storage::v2::RewriteObjectRequest const& request)
+                 -> std::string const& { return request.source_bucket(); },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  source_bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {
@@ -688,13 +800,19 @@ StorageMetadata::AsyncStartResumableWrite(
     google::storage::v2::StartResumableWriteRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
-  if (!request.write_object_spec().resource().bucket().empty()) {
-    params.push_back(absl::StrCat(
+  static auto* bucket_matcher = [] {
+    return new google::cloud::internal::RoutingMatcher<
+        google::storage::v2::StartResumableWriteRequest>{
         "bucket=",
-        internal::UrlEncode(request.write_object_spec().resource().bucket())));
-  }
-
+        {
+            {[](google::storage::v2::StartResumableWriteRequest const& request)
+                 -> std::string const& {
+               return request.write_object_spec().resource().bucket();
+             },
+             std::regex{"(.+)", std::regex::optimize}},
+        }};
+  }();
+  bucket_matcher->AppendParam(request, params);
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {
@@ -712,7 +830,6 @@ StorageMetadata::AsyncQueryWriteStatus(
     google::storage::v2::QueryWriteStatusRequest const& request) {
   std::vector<std::string> params;
   params.reserve(1);
-
   static auto* bucket_matcher = [] {
     return new google::cloud::internal::RoutingMatcher<
         google::storage::v2::QueryWriteStatusRequest>{
@@ -720,12 +837,11 @@ StorageMetadata::AsyncQueryWriteStatus(
         {
             {[](google::storage::v2::QueryWriteStatusRequest const& request)
                  -> std::string const& { return request.upload_id(); },
-             std::regex{"(projects/[^/]+/buckets/[^/]+)/.*",
+             std::regex{"(projects/[^/]+/buckets/[^/]+)/.+",
                         std::regex::optimize}},
         }};
   }();
   bucket_matcher->AppendParam(request, params);
-
   if (params.empty()) {
     SetMetadata(*context, *options);
   } else {

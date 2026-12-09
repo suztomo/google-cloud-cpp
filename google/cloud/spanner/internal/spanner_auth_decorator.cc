@@ -17,6 +17,11 @@
 // source: google/spanner/v1/spanner.proto
 
 #include "google/cloud/spanner/internal/spanner_auth_decorator.h"
+#include "google/cloud/internal/async_read_write_stream_auth.h"
+#include "google/cloud/internal/async_streaming_read_rpc_auth.h"
+#include "google/cloud/internal/async_streaming_write_rpc_auth.h"
+#include "google/cloud/internal/streaming_write_rpc_impl.h"
+#include "google/cloud/status_or.h"
 #include "google/spanner/v1/spanner.grpc.pb.h"
 #include <memory>
 #include <utility>
@@ -241,7 +246,9 @@ future<Status> SpannerAuth::AsyncDeleteSession(
                 future<StatusOr<std::shared_ptr<grpc::ClientContext>>>
                     f) mutable {
         auto context = f.get();
-        if (!context) return make_ready_future(std::move(context).status());
+        if (!context) {
+          return make_ready_future(std::move(context).status());
+        }
         return child->AsyncDeleteSession(cq, *std::move(context),
                                          std::move(options), request,
                                          std::move(operation_context));

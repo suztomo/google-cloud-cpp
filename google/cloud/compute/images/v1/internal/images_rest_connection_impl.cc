@@ -17,9 +17,9 @@
 // source: google/cloud/compute/images/v1/images.proto
 
 #include "google/cloud/compute/images/v1/internal/images_rest_connection_impl.h"
-#include "google/cloud/compute/images/v1/internal/images_rest_stub_factory.h"
+#include "google/cloud/compute/images/v1/internal/images_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -42,7 +42,6 @@ ImagesRestConnectionImpl::ImagesRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(std::move(options),
                                       ImagesConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::DeleteImage(
     google::cloud::cpp::compute::images::v1::DeleteImageRequest const&
@@ -91,14 +90,14 @@ ImagesRestConnectionImpl::DeleteImage(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -118,7 +117,6 @@ ImagesRestConnectionImpl::DeleteImage(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::DeleteImage(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -157,21 +155,18 @@ ImagesRestConnectionImpl::DeleteImage(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::Deprecate(
     google::cloud::cpp::compute::images::v1::DeprecateRequest const& request) {
@@ -219,14 +214,14 @@ ImagesRestConnectionImpl::Deprecate(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -245,7 +240,6 @@ ImagesRestConnectionImpl::Deprecate(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::Deprecate(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -284,18 +278,16 @@ ImagesRestConnectionImpl::Deprecate(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -346,7 +338,6 @@ ImagesRestConnectionImpl::GetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::InsertImage(
     google::cloud::cpp::compute::images::v1::InsertImageRequest const&
@@ -395,14 +386,14 @@ ImagesRestConnectionImpl::InsertImage(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -422,7 +413,6 @@ ImagesRestConnectionImpl::InsertImage(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::InsertImage(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -461,18 +451,16 @@ ImagesRestConnectionImpl::InsertImage(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -510,7 +498,6 @@ ImagesRestConnectionImpl::ListImages(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::PatchImage(
     google::cloud::cpp::compute::images::v1::PatchImageRequest const& request) {
@@ -558,14 +545,14 @@ ImagesRestConnectionImpl::PatchImage(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -584,7 +571,6 @@ ImagesRestConnectionImpl::PatchImage(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::PatchImage(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -623,18 +609,16 @@ ImagesRestConnectionImpl::PatchImage(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -653,7 +637,6 @@ ImagesRestConnectionImpl::SetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::SetLabels(
     google::cloud::cpp::compute::images::v1::SetLabelsRequest const& request) {
@@ -701,14 +684,14 @@ ImagesRestConnectionImpl::SetLabels(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -727,7 +710,6 @@ ImagesRestConnectionImpl::SetLabels(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ImagesRestConnectionImpl::SetLabels(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -766,18 +748,16 @@ ImagesRestConnectionImpl::SetLabels(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 

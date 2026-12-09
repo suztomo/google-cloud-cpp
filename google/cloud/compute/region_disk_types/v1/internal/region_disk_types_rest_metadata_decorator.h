@@ -20,10 +20,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_DISK_TYPES_V1_INTERNAL_REGION_DISK_TYPES_REST_METADATA_DECORATOR_H
 
 #include "google/cloud/compute/region_disk_types/v1/internal/region_disk_types_rest_stub.h"
-#include "google/cloud/compute/region_disk_types/v1/region_disk_types.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

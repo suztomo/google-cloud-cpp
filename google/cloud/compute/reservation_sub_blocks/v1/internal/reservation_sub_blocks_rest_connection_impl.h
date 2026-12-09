@@ -25,7 +25,6 @@
 #include "google/cloud/compute/reservation_sub_blocks/v1/reservation_sub_blocks_connection.h"
 #include "google/cloud/compute/reservation_sub_blocks/v1/reservation_sub_blocks_connection_idempotency_policy.h"
 #include "google/cloud/compute/reservation_sub_blocks/v1/reservation_sub_blocks_options.h"
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_autoscalers/v1/region_autoscalers.proto
 
 #include "google/cloud/compute/region_autoscalers/v1/region_autoscalers_client.h"
+#include "google/cloud/compute/region_autoscalers/v1/region_autoscalers_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

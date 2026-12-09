@@ -18,7 +18,9 @@
 // google/cloud/compute/region_backend_services/v1/region_backend_services.proto
 
 #include "google/cloud/compute/region_backend_services/v1/region_backend_services_client.h"
+#include "google/cloud/compute/region_backend_services/v1/region_backend_services_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

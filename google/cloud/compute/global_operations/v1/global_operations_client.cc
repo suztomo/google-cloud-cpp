@@ -17,7 +17,9 @@
 // source: google/cloud/compute/global_operations/v1/global_operations.proto
 
 #include "google/cloud/compute/global_operations/v1/global_operations_client.h"
+#include "google/cloud/compute/global_operations/v1/global_operations_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -17,9 +17,9 @@
 // source: google/cloud/compute/region_url_maps/v1/region_url_maps.proto
 
 #include "google/cloud/compute/region_url_maps/v1/internal/region_url_maps_rest_connection_impl.h"
-#include "google/cloud/compute/region_url_maps/v1/internal/region_url_maps_rest_stub_factory.h"
+#include "google/cloud/compute/region_url_maps/v1/internal/region_url_maps_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -43,7 +43,6 @@ RegionUrlMapsRestConnectionImpl::RegionUrlMapsRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(std::move(options),
                                       RegionUrlMapsConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::DeleteUrlMap(
     google::cloud::cpp::compute::region_url_maps::v1::DeleteUrlMapRequest const&
@@ -91,16 +90,16 @@ RegionUrlMapsRestConnectionImpl::DeleteUrlMap(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -120,7 +119,6 @@ RegionUrlMapsRestConnectionImpl::DeleteUrlMap(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::DeleteUrlMap(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -159,20 +157,18 @@ RegionUrlMapsRestConnectionImpl::DeleteUrlMap(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -191,7 +187,6 @@ RegionUrlMapsRestConnectionImpl::GetUrlMap(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::InsertUrlMap(
     google::cloud::cpp::compute::region_url_maps::v1::InsertUrlMapRequest const&
@@ -239,16 +234,16 @@ RegionUrlMapsRestConnectionImpl::InsertUrlMap(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -268,7 +263,6 @@ RegionUrlMapsRestConnectionImpl::InsertUrlMap(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::InsertUrlMap(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -307,20 +301,18 @@ RegionUrlMapsRestConnectionImpl::InsertUrlMap(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -360,7 +352,6 @@ RegionUrlMapsRestConnectionImpl::ListRegionUrlMaps(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::PatchUrlMap(
     google::cloud::cpp::compute::region_url_maps::v1::PatchUrlMapRequest const&
@@ -408,16 +399,16 @@ RegionUrlMapsRestConnectionImpl::PatchUrlMap(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -437,7 +428,6 @@ RegionUrlMapsRestConnectionImpl::PatchUrlMap(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::PatchUrlMap(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -476,23 +466,20 @@ RegionUrlMapsRestConnectionImpl::PatchUrlMap(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::UpdateUrlMap(
     google::cloud::cpp::compute::region_url_maps::v1::UpdateUrlMapRequest const&
@@ -540,16 +527,16 @@ RegionUrlMapsRestConnectionImpl::UpdateUrlMap(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -569,7 +556,6 @@ RegionUrlMapsRestConnectionImpl::UpdateUrlMap(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionUrlMapsRestConnectionImpl::UpdateUrlMap(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -608,20 +594,18 @@ RegionUrlMapsRestConnectionImpl::UpdateUrlMap(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

@@ -34,8 +34,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionHealthChecksRetryPolicyOption {
   using Type = std::shared_ptr<RegionHealthChecksRetryPolicy>;
@@ -43,8 +41,6 @@ struct RegionHealthChecksRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionHealthChecksBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -52,8 +48,6 @@ struct RegionHealthChecksBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionHealthChecksConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<RegionHealthChecksConnectionIdempotencyPolicy>;
@@ -62,8 +56,6 @@ struct RegionHealthChecksConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionHealthChecksPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -71,8 +63,6 @@ struct RegionHealthChecksPollingPolicyOption {
 
 /**
  * The options applicable to RegionHealthChecks.
- *
- * @ingroup google-cloud-compute-options
  */
 using RegionHealthChecksPolicyOptionList =
     OptionList<RegionHealthChecksRetryPolicyOption,

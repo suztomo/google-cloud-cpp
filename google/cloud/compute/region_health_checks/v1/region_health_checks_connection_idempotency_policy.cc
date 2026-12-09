@@ -69,7 +69,7 @@ Idempotency RegionHealthChecksConnectionIdempotencyPolicy::PatchHealthCheck(
 Idempotency RegionHealthChecksConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_health_checks::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency RegionHealthChecksConnectionIdempotencyPolicy::UpdateHealthCheck(

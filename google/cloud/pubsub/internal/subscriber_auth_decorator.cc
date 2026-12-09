@@ -18,6 +18,10 @@
 
 #include "google/cloud/pubsub/internal/subscriber_auth_decorator.h"
 #include "google/cloud/internal/async_read_write_stream_auth.h"
+#include "google/cloud/internal/async_streaming_read_rpc_auth.h"
+#include "google/cloud/internal/async_streaming_write_rpc_auth.h"
+#include "google/cloud/internal/streaming_write_rpc_impl.h"
+#include "google/cloud/status_or.h"
 #include "google/pubsub/v1/pubsub.grpc.pb.h"
 #include <memory>
 #include <utility>
@@ -94,7 +98,6 @@ SubscriberAuth::AsyncStreamingPull(
   using StreamAuth = google::cloud::internal::AsyncStreamingReadWriteRpcAuth<
       google::pubsub::v1::StreamingPullRequest,
       google::pubsub::v1::StreamingPullResponse>;
-
   auto call = [child = child_, cq, options = std::move(options)](
                   std::shared_ptr<grpc::ClientContext> ctx) {
     return child->AsyncStreamingPull(cq, std::move(ctx), options);
@@ -195,7 +198,9 @@ future<Status> SubscriberAuth::AsyncModifyAckDeadline(
              request](future<StatusOr<std::shared_ptr<grpc::ClientContext>>>
                           f) mutable {
         auto context = f.get();
-        if (!context) return make_ready_future(std::move(context).status());
+        if (!context) {
+          return make_ready_future(std::move(context).status());
+        }
         return child->AsyncModifyAckDeadline(cq, *std::move(context),
                                              std::move(options), request);
       });
@@ -211,7 +216,9 @@ future<Status> SubscriberAuth::AsyncAcknowledge(
              request](future<StatusOr<std::shared_ptr<grpc::ClientContext>>>
                           f) mutable {
         auto context = f.get();
-        if (!context) return make_ready_future(std::move(context).status());
+        if (!context) {
+          return make_ready_future(std::move(context).status());
+        }
         return child->AsyncAcknowledge(cq, *std::move(context),
                                        std::move(options), request);
       });

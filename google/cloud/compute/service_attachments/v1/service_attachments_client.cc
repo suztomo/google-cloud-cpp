@@ -17,7 +17,9 @@
 // source: google/cloud/compute/service_attachments/v1/service_attachments.proto
 
 #include "google/cloud/compute/service_attachments/v1/service_attachments_client.h"
+#include "google/cloud/compute/service_attachments/v1/service_attachments_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

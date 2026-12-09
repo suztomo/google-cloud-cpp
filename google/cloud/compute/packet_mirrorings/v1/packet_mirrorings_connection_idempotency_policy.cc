@@ -74,7 +74,7 @@ Idempotency PacketMirroringsConnectionIdempotencyPolicy::PatchPacketMirroring(
 Idempotency PacketMirroringsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::packet_mirrorings::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<PacketMirroringsConnectionIdempotencyPolicy>

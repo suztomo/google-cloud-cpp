@@ -18,9 +18,9 @@
 // google/cloud/compute/region_target_https_proxies/v1/region_target_https_proxies.proto
 
 #include "google/cloud/compute/region_target_https_proxies/v1/internal/region_target_https_proxies_rest_connection_impl.h"
-#include "google/cloud/compute/region_target_https_proxies/v1/internal/region_target_https_proxies_rest_stub_factory.h"
+#include "google/cloud/compute/region_target_https_proxies/v1/internal/region_target_https_proxies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -46,7 +46,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::
       stub_(std::move(stub)),
       options_(internal::MergeOptions(
           std::move(options), RegionTargetHttpsProxiesConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::DeleteTargetHttpsProxy(
     google::cloud::cpp::compute::region_target_https_proxies::v1::
@@ -94,16 +93,16 @@ RegionTargetHttpsProxiesRestConnectionImpl::DeleteTargetHttpsProxy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -122,7 +121,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::DeleteTargetHttpsProxy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::DeleteTargetHttpsProxy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -161,20 +159,18 @@ RegionTargetHttpsProxiesRestConnectionImpl::DeleteTargetHttpsProxy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -193,7 +189,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::GetTargetHttpsProxy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::InsertTargetHttpsProxy(
     google::cloud::cpp::compute::region_target_https_proxies::v1::
@@ -241,16 +236,16 @@ RegionTargetHttpsProxiesRestConnectionImpl::InsertTargetHttpsProxy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -269,7 +264,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::InsertTargetHttpsProxy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::InsertTargetHttpsProxy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -308,20 +302,18 @@ RegionTargetHttpsProxiesRestConnectionImpl::InsertTargetHttpsProxy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -364,7 +356,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::ListRegionTargetHttpsProxies(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::PatchTargetHttpsProxy(
     google::cloud::cpp::compute::region_target_https_proxies::v1::
@@ -412,16 +403,16 @@ RegionTargetHttpsProxiesRestConnectionImpl::PatchTargetHttpsProxy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -440,7 +431,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::PatchTargetHttpsProxy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::PatchTargetHttpsProxy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -479,23 +469,20 @@ RegionTargetHttpsProxiesRestConnectionImpl::PatchTargetHttpsProxy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::SetSslCertificates(
     google::cloud::cpp::compute::region_target_https_proxies::v1::
@@ -543,16 +530,16 @@ RegionTargetHttpsProxiesRestConnectionImpl::SetSslCertificates(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -571,7 +558,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::SetSslCertificates(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::SetSslCertificates(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -610,23 +596,20 @@ RegionTargetHttpsProxiesRestConnectionImpl::SetSslCertificates(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::SetUrlMap(
     google::cloud::cpp::compute::region_target_https_proxies::v1::
@@ -674,16 +657,16 @@ RegionTargetHttpsProxiesRestConnectionImpl::SetUrlMap(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -702,7 +685,6 @@ RegionTargetHttpsProxiesRestConnectionImpl::SetUrlMap(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionTargetHttpsProxiesRestConnectionImpl::SetUrlMap(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -741,20 +723,18 @@ RegionTargetHttpsProxiesRestConnectionImpl::SetUrlMap(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

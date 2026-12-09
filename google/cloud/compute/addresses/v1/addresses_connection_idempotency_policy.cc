@@ -74,7 +74,7 @@ Idempotency AddressesConnectionIdempotencyPolicy::SetLabels(
 Idempotency AddressesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::addresses::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<AddressesConnectionIdempotencyPolicy>

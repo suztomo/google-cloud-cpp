@@ -21,6 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_INSTANCE_GROUP_MANAGERS_V1_INSTANCE_GROUP_MANAGERS_CONNECTION_IDEMPOTENCY_POLICY_H
 
 #include "google/cloud/compute/instance_group_managers/v1/instance_group_managers.pb.h"
+#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/idempotency.h"
 #include "google/cloud/version.h"
 #include <memory>
@@ -84,7 +85,7 @@ class InstanceGroupManagersConnectionIdempotencyPolicy {
 
   virtual google::cloud::Idempotency ListManagedInstances(
       google::cloud::cpp::compute::instance_group_managers::v1::
-          ListManagedInstancesRequest const& request);
+          ListManagedInstancesRequest request);
 
   virtual google::cloud::Idempotency ListPerInstanceConfigs(
       google::cloud::cpp::compute::instance_group_managers::v1::

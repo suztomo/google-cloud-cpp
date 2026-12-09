@@ -19,6 +19,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROUTERS_V1_ROUTERS_CONNECTION_IDEMPOTENCY_POLICY_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROUTERS_V1_ROUTERS_CONNECTION_IDEMPOTENCY_POLICY_H
 
+#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/compute/routers/v1/routers.pb.h"
 #include "google/cloud/idempotency.h"
 #include "google/cloud/version.h"
@@ -65,7 +66,7 @@ class RoutersConnectionIdempotencyPolicy {
           request);
 
   virtual google::cloud::Idempotency GetNatMappingInfo(
-      google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
+      google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest
           request);
 
   virtual google::cloud::Idempotency GetRoutePolicy(
@@ -84,15 +85,13 @@ class RoutersConnectionIdempotencyPolicy {
       google::cloud::cpp::compute::routers::v1::ListRoutersRequest request);
 
   virtual google::cloud::Idempotency ListBgpRoutes(
-      google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-          request);
+      google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request);
 
   virtual google::cloud::Idempotency ListNamedSets(
-      google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-          request);
+      google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request);
 
   virtual google::cloud::Idempotency ListRoutePolicies(
-      google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
+      google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest
           request);
 
   virtual google::cloud::Idempotency PatchRouter(

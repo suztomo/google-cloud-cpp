@@ -21,6 +21,9 @@
 #include "google/cloud/compute/instance_templates/v1/instance_templates_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,19 +35,17 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options InstanceTemplatesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_INSTANCE_TEMPLATES_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_INSTANCE_TEMPLATES_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_instance_templates_v1::
                        InstanceTemplatesRetryPolicyOption>()) {
     options.set<
         compute_instance_templates_v1::InstanceTemplatesRetryPolicyOption>(
         compute_instance_templates_v1::InstanceTemplatesLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_instance_templates_v1::

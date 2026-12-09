@@ -106,7 +106,7 @@ Idempotency TargetPoolsConnectionIdempotencyPolicy::SetSecurityPolicy(
 Idempotency TargetPoolsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::target_pools::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<TargetPoolsConnectionIdempotencyPolicy>

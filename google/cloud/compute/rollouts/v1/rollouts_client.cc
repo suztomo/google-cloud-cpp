@@ -17,7 +17,9 @@
 // source: google/cloud/compute/rollouts/v1/rollouts.proto
 
 #include "google/cloud/compute/rollouts/v1/rollouts_client.h"
+#include "google/cloud/compute/rollouts/v1/rollouts_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

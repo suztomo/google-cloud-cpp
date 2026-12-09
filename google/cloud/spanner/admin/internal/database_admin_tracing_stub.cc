@@ -17,7 +17,12 @@
 // source: google/spanner/admin/database/v1/spanner_database_admin.proto
 
 #include "google/cloud/spanner/admin/internal/database_admin_tracing_stub.h"
+#include "google/cloud/internal/async_read_write_stream_tracing.h"
+#include "google/cloud/internal/async_streaming_read_rpc_tracing.h"
+#include "google/cloud/internal/async_streaming_write_rpc_tracing.h"
 #include "google/cloud/internal/grpc_opentelemetry.h"
+#include "google/cloud/internal/streaming_read_rpc_tracing.h"
+#include "google/cloud/internal/streaming_write_rpc_tracing.h"
 #include <memory>
 #include <utility>
 

@@ -22,8 +22,10 @@
 #include "google/cloud/compute/firewall_policies/v1/firewall_policies.pb.h"
 #include "google/cloud/compute/global_organization_operations/v1/global_organization_operations.pb.h"
 #include "google/cloud/completion_queue.h"
+#include "google/cloud/future.h"
 #include "google/cloud/internal/rest_client.h"
 #include "google/cloud/internal/rest_context.h"
+#include "google/cloud/options.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
 #include <memory>

@@ -367,8 +367,8 @@ future<Status> StorageTracingStub::AsyncDeleteObject(
   return internal::EndSpan(std::move(context), std::move(span), std::move(f));
 }
 
-std::unique_ptr<
-    internal::AsyncStreamingReadRpc<google::storage::v2::ReadObjectResponse>>
+std::unique_ptr<::google::cloud::internal::AsyncStreamingReadRpc<
+    google::storage::v2::ReadObjectResponse>>
 StorageTracingStub::AsyncReadObject(
     google::cloud::CompletionQueue const& cq,
     std::shared_ptr<grpc::ClientContext> context,
@@ -384,9 +384,9 @@ StorageTracingStub::AsyncReadObject(
       std::move(context), std::move(stream), std::move(span));
 }
 
-std::unique_ptr<
-    internal::AsyncStreamingWriteRpc<google::storage::v2::WriteObjectRequest,
-                                     google::storage::v2::WriteObjectResponse>>
+std::unique_ptr<::google::cloud::internal::AsyncStreamingWriteRpc<
+    google::storage::v2::WriteObjectRequest,
+    google::storage::v2::WriteObjectResponse>>
 StorageTracingStub::AsyncWriteObject(
     google::cloud::CompletionQueue const& cq,
     std::shared_ptr<grpc::ClientContext> context,

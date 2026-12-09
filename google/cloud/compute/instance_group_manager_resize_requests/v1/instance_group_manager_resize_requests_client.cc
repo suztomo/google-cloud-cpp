@@ -18,7 +18,9 @@
 // google/cloud/compute/instance_group_manager_resize_requests/v1/instance_group_manager_resize_requests.proto
 
 #include "google/cloud/compute/instance_group_manager_resize_requests/v1/instance_group_manager_resize_requests_client.h"
+#include "google/cloud/compute/instance_group_manager_resize_requests/v1/instance_group_manager_resize_requests_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

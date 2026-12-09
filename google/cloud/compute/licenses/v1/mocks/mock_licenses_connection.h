@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_LICENSES_V1_MOCKS_MOCK_LICENSES_CONNECTION_H
 
 #include "google/cloud/compute/licenses/v1/licenses_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,32 +29,11 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `LicensesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `LicensesClient`. To do so,
- * construct an object of type `LicensesClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
  public:
   MOCK_METHOD(Options, options, (), (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteLicense(Matcher<google::cloud::cpp::compute::licenses::v1::DeleteLicenseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       DeleteLicense,
@@ -62,12 +41,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteLicense(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, DeleteLicense,
       (NoAwaitTag,
@@ -75,15 +48,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteLicense(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteLicense,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -101,15 +65,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertLicense(Matcher<google::cloud::cpp::compute::licenses::v1::InsertLicenseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       InsertLicense,
@@ -117,12 +72,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertLicense(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, InsertLicense,
       (NoAwaitTag,
@@ -130,15 +79,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertLicense(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertLicense,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -162,15 +102,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            TestIamPermissionsRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateLicense(Matcher<google::cloud::cpp::compute::licenses::v1::UpdateLicenseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       UpdateLicense,
@@ -178,12 +109,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateLicense(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, UpdateLicense,
       (NoAwaitTag,
@@ -191,15 +116,6 @@ class MockLicensesConnection : public compute_licenses_v1::LicensesConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateLicense(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateLicense,
               (google::cloud::cpp::compute::v1::Operation const& operation),

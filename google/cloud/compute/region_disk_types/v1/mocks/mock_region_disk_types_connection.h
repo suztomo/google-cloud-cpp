@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_DISK_TYPES_V1_MOCKS_MOCK_REGION_DISK_TYPES_CONNECTION_H
 
 #include "google/cloud/compute/region_disk_types/v1/region_disk_types_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `RegionDiskTypesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `RegionDiskTypesClient`. To do so,
- * construct an object of type `RegionDiskTypesClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockRegionDiskTypesConnection
     : public compute_region_disk_types_v1::RegionDiskTypesConnection {

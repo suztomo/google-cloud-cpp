@@ -55,13 +55,7 @@ void SetClientUniverseDomain(std::vector<std::string> const& argv) {
   }
   //! [set-client-universe-domain]
   google::cloud::Options options;
-
-  // AddUniverseDomainOption interrogates the UnifiedCredentialsOption, if set,
-  // in the provided Options for the Universe Domain associated with the
-  // credentials and adds it to the set of Options.
-  // If no UnifiedCredentialsOption is set, GoogleDefaultCredentials are used.
   auto ud_options = google::cloud::AddUniverseDomainOption(std::move(options));
-
   if (!ud_options.ok()) throw std::move(ud_options).status();
   auto ud_client = google::cloud::compute_image_views_v1::ImageViewsClient(
       google::cloud::compute_image_views_v1::MakeImageViewsConnectionRest(
@@ -107,13 +101,8 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
   auto connection =
       google::cloud::compute_image_views_v1::MakeImageViewsConnectionRest(
           options);
-
-  // c1 and c2 share the same retry policies
   auto c1 = google::cloud::compute_image_views_v1::ImageViewsClient(connection);
   auto c2 = google::cloud::compute_image_views_v1::ImageViewsClient(connection);
-
-  // You can override any of the policies in a new client. This new client
-  // will share the policies from c1 (or c2) *except* for the retry policy.
   auto c3 = google::cloud::compute_image_views_v1::ImageViewsClient(
       connection,
       google::cloud::Options{}
@@ -122,11 +111,6 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
               google::cloud::compute_image_views_v1::
                   ImageViewsLimitedTimeRetryPolicy(std::chrono::minutes(5))
                       .clone()));
-
-  // You can also override the policies in a single call:
-  // c3.SomeRpc(..., google::cloud::Options{}
-  //     .set<google::cloud::compute_image_views_v1::ImageViewsRetryPolicyOption>(
-  //       google::cloud::compute_image_views_v1::ImageViewsLimitedErrorCountRetryPolicy(10).clone()));
   //! [set-retry-policy]
 }
 
@@ -137,7 +121,7 @@ void WithServiceAccount(std::vector<std::string> const& argv) {
   //! [with-service-account]
   [](std::string const& keyfile) {
     auto is = std::ifstream(keyfile);
-    is.exceptions(std::ios::badbit);  // Minimal error handling in examples
+    is.exceptions(std::ios::badbit);
     auto contents = std::string(std::istreambuf_iterator<char>(is.rdbuf()), {});
     auto options =
         google::cloud::Options{}.set<google::cloud::UnifiedCredentialsOption>(

@@ -74,7 +74,7 @@ Idempotency TargetInstancesConnectionIdempotencyPolicy::SetSecurityPolicy(
 Idempotency TargetInstancesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::target_instances::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<TargetInstancesConnectionIdempotencyPolicy>

@@ -67,7 +67,8 @@ Idempotency ProjectsConnectionIdempotencyPolicy::GetXpnHost(
 }
 
 Idempotency ProjectsConnectionIdempotencyPolicy::GetXpnResources(
-    google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest const&) {
+    google::cloud::cpp::compute::projects::v1::
+        GetXpnResourcesRequest) {  // NOLINT
   return Idempotency::kIdempotent;
 }
 

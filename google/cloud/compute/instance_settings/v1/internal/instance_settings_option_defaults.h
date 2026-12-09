@@ -26,7 +26,6 @@ namespace google {
 namespace cloud {
 namespace compute_instance_settings_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options InstanceSettingsDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

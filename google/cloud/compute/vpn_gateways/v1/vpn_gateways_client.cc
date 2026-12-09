@@ -17,7 +17,9 @@
 // source: google/cloud/compute/vpn_gateways/v1/vpn_gateways.proto
 
 #include "google/cloud/compute/vpn_gateways/v1/vpn_gateways_client.h"
+#include "google/cloud/compute/vpn_gateways/v1/vpn_gateways_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -18,6 +18,7 @@
 
 #include "google/cloud/compute/region_instances/v1/internal/region_instances_tracing_connection.h"
 #include "google/cloud/internal/opentelemetry.h"
+#include "google/cloud/internal/traced_stream_range.h"
 #include <memory>
 #include <utility>
 

@@ -80,7 +80,7 @@ Idempotency TargetTcpProxiesConnectionIdempotencyPolicy::SetProxyHeader(
 Idempotency TargetTcpProxiesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::target_tcp_proxies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<TargetTcpProxiesConnectionIdempotencyPolicy>

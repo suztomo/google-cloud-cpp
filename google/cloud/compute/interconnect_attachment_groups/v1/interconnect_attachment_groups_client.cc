@@ -18,7 +18,9 @@
 // google/cloud/compute/interconnect_attachment_groups/v1/interconnect_attachment_groups.proto
 
 #include "google/cloud/compute/interconnect_attachment_groups/v1/interconnect_attachment_groups_client.h"
+#include "google/cloud/compute/interconnect_attachment_groups/v1/interconnect_attachment_groups_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

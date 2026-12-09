@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_organization_security_policies_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options OrganizationSecurityPoliciesDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

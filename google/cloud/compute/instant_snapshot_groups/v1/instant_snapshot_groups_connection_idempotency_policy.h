@@ -21,6 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_INSTANT_SNAPSHOT_GROUPS_V1_INSTANT_SNAPSHOT_GROUPS_CONNECTION_IDEMPOTENCY_POLICY_H
 
 #include "google/cloud/compute/instant_snapshot_groups/v1/instant_snapshot_groups.pb.h"
+#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/idempotency.h"
 #include "google/cloud/version.h"
 #include <memory>

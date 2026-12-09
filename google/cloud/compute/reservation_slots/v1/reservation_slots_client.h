@@ -21,48 +21,25 @@
 
 #include "google/cloud/compute/reservation_slots/v1/reservation_slots_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
+#include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_reservation_slots_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the reservationSlots resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots
-///
-/// This client uses ReservationSlots version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class ReservationSlotsClient {
  public:
   explicit ReservationSlotsClient(
@@ -90,34 +67,8 @@ class ReservationSlotsClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Retrieves information about the specified reservation slot.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/get
-  ///
-  /// @param project  The project ID for this request.
-  /// @param zone  The name of the zone for this request, formatted as RFC1035.
-  /// @param parent_name  The name of the parent reservation and parent block, formatted as
-  ///  reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
-  /// @param reservation_slot  The name of the reservation slot, formatted as RFC1035 or a resource ID
-  ///  number.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.ReservationSlotsGetResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.GetReservationSlotsGetResponseRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L135}
-  /// [google.cloud.cpp.compute.v1.ReservationSlotsGetResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_139.proto#L103}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::ReservationSlotsGetResponse>
   GetReservationSlotsGetResponse(std::string const& project,
                                  std::string const& zone,
@@ -125,200 +76,51 @@ class ReservationSlotsClient {
                                  std::string const& reservation_slot,
                                  Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves information about the specified reservation slot.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.reservation_slots.v1.GetReservationSlotsGetResponseRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.ReservationSlotsGetResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.GetReservationSlotsGetResponseRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L135}
-  /// [google.cloud.cpp.compute.v1.ReservationSlotsGetResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_139.proto#L103}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::ReservationSlotsGetResponse>
   GetReservationSlotsGetResponse(
       google::cloud::cpp::compute::reservation_slots::v1::
           GetReservationSlotsGetResponseRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Get health info on a reservation slot.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getHealth
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request. Zone name should conform to RFC1035.
-  /// @param parent_name  The name of the parent reservation, parent block and parent sub-block. In
-  ///  the format of
-  ///  reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
-  /// @param reservation_slot  The name of the reservation slot.
-  ///  Name should conform to RFC1035 or be a resource ID.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.GetHealthRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L104}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetHealth(
       std::string const& project, std::string const& zone,
       std::string const& parent_name, std::string const& reservation_slot,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetHealth
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Get health info on a reservation slot.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getHealth
   StatusOr<google::cloud::cpp::compute::v1::Operation> GetHealth(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& parent_name, std::string const& reservation_slot,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Get health info on a reservation slot.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getHealth
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.reservation_slots.v1.GetHealthRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.GetHealthRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L104}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetHealth(
       google::cloud::cpp::compute::reservation_slots::v1::
           GetHealthRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetHealth
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Get health info on a reservation slot.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getHealth
   StatusOr<google::cloud::cpp::compute::v1::Operation> GetHealth(
       NoAwaitTag,
       google::cloud::cpp::compute::reservation_slots::v1::
           GetHealthRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetHealth
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Get health info on a reservation slot.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getHealth
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetHealth(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Allows customers to get SBOM versions of a reservation slot.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getVersion
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request. Zone name should conform to RFC1035.
-  /// @param parent_name  The name of the parent reservation and parent block. In the format of
-  ///  reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
-  /// @param reservation_slot  The name of the reservation slot.
-  ///  Name should conform to RFC1035 or be a resource ID.
-  /// @param reservation_slots_get_version_request_resource  The ReservationSlotsGetVersionRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.GetVersionRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L155}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetVersion(
       std::string const& project, std::string const& zone,
       std::string const& parent_name, std::string const& reservation_slot,
@@ -326,17 +128,8 @@ class ReservationSlotsClient {
           reservation_slots_get_version_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetVersion
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Allows customers to get SBOM versions of a reservation slot.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getVersion
   StatusOr<google::cloud::cpp::compute::v1::Operation> GetVersion(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& parent_name, std::string const& reservation_slot,
@@ -344,189 +137,42 @@ class ReservationSlotsClient {
           reservation_slots_get_version_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Allows customers to get SBOM versions of a reservation slot.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getVersion
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.reservation_slots.v1.GetVersionRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.GetVersionRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L155}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetVersion(
       google::cloud::cpp::compute::reservation_slots::v1::
           GetVersionRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetVersion
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Allows customers to get SBOM versions of a reservation slot.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getVersion
   StatusOr<google::cloud::cpp::compute::v1::Operation> GetVersion(
       NoAwaitTag,
       google::cloud::cpp::compute::reservation_slots::v1::
           GetVersionRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief GetVersion
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Allows customers to get SBOM versions of a reservation slot.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/getVersion
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> GetVersion(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves a list of reservation slots under a single reservation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/list
-  ///
-  /// @param project  The project ID for this request.
-  /// @param zone  The name of the zone for this request, formatted as RFC1035.
-  /// @param parent_name  The name of the parent reservation and parent block, formatted as
-  ///  reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.ReservationSlot], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.ListReservationSlotsRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L202}
-  /// [google.cloud.cpp.compute.v1.ReservationSlot]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_139.proto#L27}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::ReservationSlot>
   ListReservationSlots(std::string const& project, std::string const& zone,
                        std::string const& parent_name, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves a list of reservation slots under a single reservation.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.reservation_slots.v1.ListReservationSlotsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.ReservationSlot], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.ListReservationSlotsRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L202}
-  /// [google.cloud.cpp.compute.v1.ReservationSlot]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_139.proto#L27}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::ReservationSlot>
   ListReservationSlots(google::cloud::cpp::compute::reservation_slots::v1::
                            ListReservationSlotsRequest request,
                        Options opts = {});
 
-  // clang-format off
-  ///
   /// Update a reservation slot in the specified sub-block.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/update
-  ///
-  /// @param project  The project ID for this request.
-  /// @param zone  The name of the zone for this request, formatted as RFC1035.
-  /// @param parent_name  The name of the sub-block resource.
-  /// @param reservation_slot  The name of the slot resource.
-  /// @param reservation_slot_resource  The ReservationSlot for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.UpdateReservationSlotsGetResponseRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L304}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateReservationSlotsGetResponse(
       std::string const& project, std::string const& zone,
@@ -535,17 +181,8 @@ class ReservationSlotsClient {
           reservation_slot_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateReservationSlotsGetResponse
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Update a reservation slot in the specified sub-block.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/update
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   UpdateReservationSlotsGetResponse(
       NoAwaitTag, std::string const& project, std::string const& zone,
@@ -554,57 +191,16 @@ class ReservationSlotsClient {
           reservation_slot_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Update a reservation slot in the specified sub-block.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/update
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.reservation_slots.v1.UpdateReservationSlotsGetResponseRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.reservation_slots.v1.UpdateReservationSlotsGetResponseRequest]: @cloud_cpp_reference_link{google/cloud/compute/reservation_slots/v1/reservation_slots.proto#L304}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateReservationSlotsGetResponse(
       google::cloud::cpp::compute::reservation_slots::v1::
           UpdateReservationSlotsGetResponseRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateReservationSlotsGetResponse
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Update a reservation slot in the specified sub-block.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/update
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   UpdateReservationSlotsGetResponse(
       NoAwaitTag,
@@ -612,15 +208,8 @@ class ReservationSlotsClient {
           UpdateReservationSlotsGetResponseRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateReservationSlotsGetResponse
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Update a reservation slot in the specified sub-block.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/reservationSlots/update
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateReservationSlotsGetResponse(
       google::cloud::cpp::compute::v1::Operation const& operation,

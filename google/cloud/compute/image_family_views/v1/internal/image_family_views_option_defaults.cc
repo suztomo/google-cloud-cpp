@@ -21,6 +21,9 @@
 #include "google/cloud/compute/image_family_views/v1/image_family_views_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,19 +35,17 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options ImageFamilyViewsDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_IMAGE_FAMILY_VIEWS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_IMAGE_FAMILY_VIEWS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<
           compute_image_family_views_v1::ImageFamilyViewsRetryPolicyOption>()) {
     options.set<
         compute_image_family_views_v1::ImageFamilyViewsRetryPolicyOption>(
         compute_image_family_views_v1::ImageFamilyViewsLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_image_family_views_v1::

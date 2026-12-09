@@ -151,11 +151,9 @@ class InstanceGroupManagersTracingConnection
   ListErrors(google::cloud::cpp::compute::instance_group_managers::v1::
                  ListErrorsRequest request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::
-               InstanceGroupManagersListManagedInstancesResponse>
-  ListManagedInstances(
-      google::cloud::cpp::compute::instance_group_managers::v1::
-          ListManagedInstancesRequest const& request) override;
+  StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
+  ListManagedInstances(google::cloud::cpp::compute::instance_group_managers::
+                           v1::ListManagedInstancesRequest request) override;
 
   StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
   ListPerInstanceConfigs(

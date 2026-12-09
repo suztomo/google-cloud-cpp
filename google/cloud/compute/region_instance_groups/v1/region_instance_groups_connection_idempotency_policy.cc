@@ -64,7 +64,7 @@ Idempotency RegionInstanceGroupsConnectionIdempotencyPolicy::SetNamedPorts(
 Idempotency RegionInstanceGroupsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_instance_groups::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionInstanceGroupsConnectionIdempotencyPolicy>

@@ -96,7 +96,7 @@ Idempotency
 InterconnectAttachmentGroupsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::interconnect_attachment_groups::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<InterconnectAttachmentGroupsConnectionIdempotencyPolicy>

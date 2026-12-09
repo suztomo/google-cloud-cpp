@@ -17,6 +17,11 @@
 // source: google/pubsub/v1/pubsub.proto
 
 #include "google/cloud/pubsub/internal/publisher_auth_decorator.h"
+#include "google/cloud/internal/async_read_write_stream_auth.h"
+#include "google/cloud/internal/async_streaming_read_rpc_auth.h"
+#include "google/cloud/internal/async_streaming_write_rpc_auth.h"
+#include "google/cloud/internal/streaming_write_rpc_impl.h"
+#include "google/cloud/status_or.h"
 #include "google/pubsub/v1/pubsub.grpc.pb.h"
 #include <memory>
 #include <utility>

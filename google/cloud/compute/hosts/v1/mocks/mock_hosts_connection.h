@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_HOSTS_V1_MOCKS_MOCK_HOSTS_CONNECTION_H
 
 #include "google/cloud/compute/hosts/v1/hosts_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `HostsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `HostsClient`. To do so,
- * construct an object of type `HostsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockHostsConnection : public compute_hosts_v1::HostsConnection {
  public:
@@ -51,41 +39,18 @@ class MockHostsConnection : public compute_hosts_v1::HostsConnection {
       (google::cloud::cpp::compute::hosts::v1::GetHostRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// GetVersion(Matcher<google::cloud::cpp::compute::hosts::v1::GetVersionRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               GetVersion,
               (google::cloud::cpp::compute::hosts::v1::GetVersionRequest const&
                    request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, GetVersion(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>, GetVersion,
               (NoAwaitTag,
                google::cloud::cpp::compute::hosts::v1::GetVersionRequest const&
                    request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// GetVersion(Matcher<google::cloud::cpp::compute::v1::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               GetVersion,
               (google::cloud::cpp::compute::v1::Operation const& operation),

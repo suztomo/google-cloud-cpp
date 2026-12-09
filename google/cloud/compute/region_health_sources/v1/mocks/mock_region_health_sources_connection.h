@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_HEALTH_SOURCES_V1_MOCKS_MOCK_REGION_HEALTH_SOURCES_CONNECTION_H
 
 #include "google/cloud/compute/region_health_sources/v1/region_health_sources_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,18 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `RegionHealthSourcesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `RegionHealthSourcesClient`. To do
- * so, construct an object of type `RegionHealthSourcesClient` with an instance
- * of this class. Then use the Google Test framework functions to program the
- * behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockRegionHealthSourcesConnection
     : public compute_region_health_sources_v1::RegionHealthSourcesConnection {
@@ -57,42 +45,18 @@ class MockRegionHealthSourcesConnection
            AggregatedListRegionHealthSourcesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteHealthSource(Matcher<google::cloud::cpp::compute::region_health_sources::v1::DeleteHealthSourceRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteHealthSource,
               (google::cloud::cpp::compute::region_health_sources::v1::
                    DeleteHealthSourceRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteHealthSource(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteHealthSource,
               (NoAwaitTag, google::cloud::cpp::compute::region_health_sources::
                                v1::DeleteHealthSourceRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteHealthSource(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteHealthSource,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -110,42 +74,18 @@ class MockRegionHealthSourcesConnection
                    GetHealthRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertHealthSource(Matcher<google::cloud::cpp::compute::region_health_sources::v1::InsertHealthSourceRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertHealthSource,
               (google::cloud::cpp::compute::region_health_sources::v1::
                    InsertHealthSourceRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertHealthSource(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertHealthSource,
               (NoAwaitTag, google::cloud::cpp::compute::region_health_sources::
                                v1::InsertHealthSourceRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertHealthSource(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertHealthSource,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -157,42 +97,18 @@ class MockRegionHealthSourcesConnection
                    ListRegionHealthSourcesRequest request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchHealthSource(Matcher<google::cloud::cpp::compute::region_health_sources::v1::PatchHealthSourceRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchHealthSource,
               (google::cloud::cpp::compute::region_health_sources::v1::
                    PatchHealthSourceRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchHealthSource(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchHealthSource,
               (NoAwaitTag, google::cloud::cpp::compute::region_health_sources::
                                v1::PatchHealthSourceRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchHealthSource(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchHealthSource,
               (google::cloud::cpp::compute::v1::Operation const& operation),

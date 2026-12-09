@@ -17,7 +17,9 @@
 // source: google/cloud/compute/advice/v1/advice.proto
 
 #include "google/cloud/compute/advice/v1/advice_client.h"
+#include "google/cloud/compute/advice/v1/advice_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

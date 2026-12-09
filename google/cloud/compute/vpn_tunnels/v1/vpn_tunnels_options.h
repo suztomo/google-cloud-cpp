@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct VpnTunnelsRetryPolicyOption {
   using Type = std::shared_ptr<VpnTunnelsRetryPolicy>;
@@ -42,8 +40,6 @@ struct VpnTunnelsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct VpnTunnelsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct VpnTunnelsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct VpnTunnelsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<VpnTunnelsConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct VpnTunnelsConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct VpnTunnelsPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct VpnTunnelsPollingPolicyOption {
 
 /**
  * The options applicable to VpnTunnels.
- *
- * @ingroup google-cloud-compute-options
  */
 using VpnTunnelsPolicyOptionList =
     OptionList<VpnTunnelsRetryPolicyOption, VpnTunnelsBackoffPolicyOption,

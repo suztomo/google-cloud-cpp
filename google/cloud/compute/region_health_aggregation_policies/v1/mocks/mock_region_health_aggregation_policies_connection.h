@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_HEALTH_AGGREGATION_POLICIES_V1_MOCKS_MOCK_REGION_HEALTH_AGGREGATION_POLICIES_CONNECTION_H
 
 #include "google/cloud/compute/region_health_aggregation_policies/v1/region_health_aggregation_policies_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,19 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `RegionHealthAggregationPoliciesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type
- * `RegionHealthAggregationPoliciesClient`. To do so, construct an object of
- * type `RegionHealthAggregationPoliciesClient` with an instance of this class.
- * Then use the Google Test framework functions to program the behavior of this
- * mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockRegionHealthAggregationPoliciesConnection
     : public compute_region_health_aggregation_policies_v1::
@@ -59,27 +46,12 @@ class MockRegionHealthAggregationPoliciesConnection
            AggregatedListRegionHealthAggregationPoliciesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteHealthAggregationPolicy(Matcher<google::cloud::cpp::compute::region_health_aggregation_policies::v1::DeleteHealthAggregationPolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteHealthAggregationPolicy,
               (google::cloud::cpp::compute::region_health_aggregation_policies::
                    v1::DeleteHealthAggregationPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteHealthAggregationPolicy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteHealthAggregationPolicy,
               (NoAwaitTag,
@@ -87,15 +59,6 @@ class MockRegionHealthAggregationPoliciesConnection
                    v1::DeleteHealthAggregationPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteHealthAggregationPolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteHealthAggregationPolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -108,27 +71,12 @@ class MockRegionHealthAggregationPoliciesConnection
            GetHealthAggregationPolicyRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertHealthAggregationPolicy(Matcher<google::cloud::cpp::compute::region_health_aggregation_policies::v1::InsertHealthAggregationPolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertHealthAggregationPolicy,
               (google::cloud::cpp::compute::region_health_aggregation_policies::
                    v1::InsertHealthAggregationPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertHealthAggregationPolicy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertHealthAggregationPolicy,
               (NoAwaitTag,
@@ -136,15 +84,6 @@ class MockRegionHealthAggregationPoliciesConnection
                    v1::InsertHealthAggregationPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertHealthAggregationPolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertHealthAggregationPolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -157,27 +96,12 @@ class MockRegionHealthAggregationPoliciesConnection
            ListRegionHealthAggregationPoliciesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchHealthAggregationPolicy(Matcher<google::cloud::cpp::compute::region_health_aggregation_policies::v1::PatchHealthAggregationPolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchHealthAggregationPolicy,
               (google::cloud::cpp::compute::region_health_aggregation_policies::
                    v1::PatchHealthAggregationPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchHealthAggregationPolicy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchHealthAggregationPolicy,
               (NoAwaitTag,
@@ -185,15 +109,6 @@ class MockRegionHealthAggregationPoliciesConnection
                    v1::PatchHealthAggregationPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchHealthAggregationPolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchHealthAggregationPolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),

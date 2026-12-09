@@ -20,10 +20,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PROJECT_VIEWS_V1_INTERNAL_PROJECT_VIEWS_REST_METADATA_DECORATOR_H
 
 #include "google/cloud/compute/project_views/v1/internal/project_views_rest_stub.h"
-#include "google/cloud/compute/project_views/v1/project_views.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_MANAGED_RULESETS_V1_MOCKS_MOCK_MANAGED_RULESETS_CONNECTION_H
 
 #include "google/cloud/compute/managed_rulesets/v1/managed_rulesets_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `ManagedRulesetsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `ManagedRulesetsClient`. To do so,
- * construct an object of type `ManagedRulesetsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockManagedRulesetsConnection
     : public compute_managed_rulesets_v1::ManagedRulesetsConnection {

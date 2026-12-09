@@ -18,7 +18,9 @@
 // google/cloud/compute/region_ssl_certificates/v1/region_ssl_certificates.proto
 
 #include "google/cloud/compute/region_ssl_certificates/v1/region_ssl_certificates_client.h"
+#include "google/cloud/compute/region_ssl_certificates/v1/region_ssl_certificates_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

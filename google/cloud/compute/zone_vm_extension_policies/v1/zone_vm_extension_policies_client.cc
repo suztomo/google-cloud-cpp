@@ -18,7 +18,9 @@
 // google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto
 
 #include "google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies_client.h"
+#include "google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

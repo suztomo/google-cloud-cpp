@@ -18,7 +18,12 @@
 
 #include "google/cloud/secretmanager/v1/internal/secret_manager_logging_decorator.h"
 #include "google/cloud/secretmanager/v1/service.grpc.pb.h"
+#include "google/cloud/internal/async_read_write_stream_logging.h"
+#include "google/cloud/internal/async_streaming_read_rpc_logging.h"
+#include "google/cloud/internal/async_streaming_write_rpc_logging.h"
 #include "google/cloud/internal/log_wrapper.h"
+#include "google/cloud/internal/streaming_read_rpc_logging.h"
+#include "google/cloud/internal/streaming_write_rpc_logging.h"
 #include "google/cloud/status_or.h"
 #include <memory>
 #include <set>
@@ -35,8 +40,12 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 SecretManagerServiceLogging::SecretManagerServiceLogging(
     std::shared_ptr<SecretManagerServiceStub> child,
-    TracingOptions tracing_options, std::set<std::string> const&)
-    : child_(std::move(child)), tracing_options_(std::move(tracing_options)) {}
+    TracingOptions tracing_options, std::set<std::string> const& components)
+    : child_(std::move(child)),
+      tracing_options_(std::move(tracing_options)),
+      stream_logging_(components.find("rpc-streams") != components.end()) {
+  (void)stream_logging_;
+}
 
 StatusOr<google::cloud::secretmanager::v1::ListSecretsResponse>
 SecretManagerServiceLogging::ListSecrets(

@@ -22,8 +22,10 @@
 #include "google/cloud/compute/autoscalers/v1/autoscalers.pb.h"
 #include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/completion_queue.h"
+#include "google/cloud/future.h"
 #include "google/cloud/internal/rest_client.h"
 #include "google/cloud/internal/rest_context.h"
+#include "google/cloud/options.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
 #include <memory>

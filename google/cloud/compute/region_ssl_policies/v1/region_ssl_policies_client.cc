@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_ssl_policies/v1/region_ssl_policies.proto
 
 #include "google/cloud/compute/region_ssl_policies/v1/region_ssl_policies_client.h"
+#include "google/cloud/compute/region_ssl_policies/v1/region_ssl_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

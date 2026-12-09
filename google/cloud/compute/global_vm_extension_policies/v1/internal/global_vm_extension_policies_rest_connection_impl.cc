@@ -18,9 +18,9 @@
 // google/cloud/compute/global_vm_extension_policies/v1/global_vm_extension_policies.proto
 
 #include "google/cloud/compute/global_vm_extension_policies/v1/internal/global_vm_extension_policies_rest_connection_impl.h"
-#include "google/cloud/compute/global_vm_extension_policies/v1/internal/global_vm_extension_policies_rest_stub_factory.h"
+#include "google/cloud/compute/global_vm_extension_policies/v1/internal/global_vm_extension_policies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -95,7 +95,6 @@ GlobalVmExtensionPoliciesRestConnectionImpl::
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalVmExtensionPoliciesRestConnectionImpl::DeleteGlobalVmExtensionPolicy(
     google::cloud::cpp::compute::global_vm_extension_policies::v1::
@@ -144,14 +143,14 @@ GlobalVmExtensionPoliciesRestConnectionImpl::DeleteGlobalVmExtensionPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -171,7 +170,6 @@ GlobalVmExtensionPoliciesRestConnectionImpl::DeleteGlobalVmExtensionPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalVmExtensionPoliciesRestConnectionImpl::DeleteGlobalVmExtensionPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -210,18 +208,16 @@ GlobalVmExtensionPoliciesRestConnectionImpl::DeleteGlobalVmExtensionPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -241,7 +237,6 @@ GlobalVmExtensionPoliciesRestConnectionImpl::GetGlobalVmExtensionPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalVmExtensionPoliciesRestConnectionImpl::InsertGlobalVmExtensionPolicy(
     google::cloud::cpp::compute::global_vm_extension_policies::v1::
@@ -290,14 +285,14 @@ GlobalVmExtensionPoliciesRestConnectionImpl::InsertGlobalVmExtensionPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -317,7 +312,6 @@ GlobalVmExtensionPoliciesRestConnectionImpl::InsertGlobalVmExtensionPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalVmExtensionPoliciesRestConnectionImpl::InsertGlobalVmExtensionPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -356,18 +350,16 @@ GlobalVmExtensionPoliciesRestConnectionImpl::InsertGlobalVmExtensionPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -411,7 +403,6 @@ GlobalVmExtensionPoliciesRestConnectionImpl::ListGlobalVmExtensionPolicies(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalVmExtensionPoliciesRestConnectionImpl::UpdateGlobalVmExtensionPolicy(
     google::cloud::cpp::compute::global_vm_extension_policies::v1::
@@ -460,14 +451,14 @@ GlobalVmExtensionPoliciesRestConnectionImpl::UpdateGlobalVmExtensionPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -487,7 +478,6 @@ GlobalVmExtensionPoliciesRestConnectionImpl::UpdateGlobalVmExtensionPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalVmExtensionPoliciesRestConnectionImpl::UpdateGlobalVmExtensionPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -526,18 +516,16 @@ GlobalVmExtensionPoliciesRestConnectionImpl::UpdateGlobalVmExtensionPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 

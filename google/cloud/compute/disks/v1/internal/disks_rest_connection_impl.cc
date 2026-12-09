@@ -17,9 +17,9 @@
 // source: google/cloud/compute/disks/v1/disks.proto
 
 #include "google/cloud/compute/disks/v1/internal/disks_rest_connection_impl.h"
-#include "google/cloud/compute/disks/v1/internal/disks_rest_stub_factory.h"
+#include "google/cloud/compute/disks/v1/internal/disks_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -42,7 +42,6 @@ DisksRestConnectionImpl::DisksRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(std::move(options),
                                       DisksConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::AddResourcePolicies(
     google::cloud::cpp::compute::disks::v1::AddResourcePoliciesRequest const&
@@ -90,16 +89,16 @@ DisksRestConnectionImpl::AddResourcePolicies(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -119,7 +118,6 @@ DisksRestConnectionImpl::AddResourcePolicies(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::AddResourcePolicies(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -158,20 +156,18 @@ DisksRestConnectionImpl::AddResourcePolicies(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -212,7 +208,6 @@ DisksRestConnectionImpl::AggregatedListDisks(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::BulkInsert(
     google::cloud::cpp::compute::disks::v1::BulkInsertRequest const& request) {
@@ -260,16 +255,16 @@ DisksRestConnectionImpl::BulkInsert(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -288,7 +283,6 @@ DisksRestConnectionImpl::BulkInsert(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::BulkInsert(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -327,23 +321,20 @@ DisksRestConnectionImpl::BulkInsert(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::BulkSetLabels(
     google::cloud::cpp::compute::disks::v1::BulkSetLabelsRequest const&
@@ -392,16 +383,16 @@ DisksRestConnectionImpl::BulkSetLabels(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -421,7 +412,6 @@ DisksRestConnectionImpl::BulkSetLabels(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::BulkSetLabels(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -460,23 +450,20 @@ DisksRestConnectionImpl::BulkSetLabels(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::CreateSnapshot(
     google::cloud::cpp::compute::disks::v1::CreateSnapshotRequest const&
@@ -525,16 +512,16 @@ DisksRestConnectionImpl::CreateSnapshot(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -555,7 +542,6 @@ DisksRestConnectionImpl::CreateSnapshot(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::CreateSnapshot(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -594,23 +580,20 @@ DisksRestConnectionImpl::CreateSnapshot(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::DeleteDisk(
     google::cloud::cpp::compute::disks::v1::DeleteDiskRequest const& request) {
@@ -658,16 +641,16 @@ DisksRestConnectionImpl::DeleteDisk(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -686,7 +669,6 @@ DisksRestConnectionImpl::DeleteDisk(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::DeleteDisk(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -725,20 +707,18 @@ DisksRestConnectionImpl::DeleteDisk(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -772,7 +752,6 @@ DisksRestConnectionImpl::GetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::InsertDisk(
     google::cloud::cpp::compute::disks::v1::InsertDiskRequest const& request) {
@@ -820,16 +799,16 @@ DisksRestConnectionImpl::InsertDisk(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -848,7 +827,6 @@ DisksRestConnectionImpl::InsertDisk(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::InsertDisk(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -887,20 +865,18 @@ DisksRestConnectionImpl::InsertDisk(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -939,7 +915,6 @@ DisksRestConnectionImpl::ListDisks(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::RemoveResourcePolicies(
     google::cloud::cpp::compute::disks::v1::RemoveResourcePoliciesRequest const&
@@ -987,16 +962,16 @@ DisksRestConnectionImpl::RemoveResourcePolicies(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1016,7 +991,6 @@ DisksRestConnectionImpl::RemoveResourcePolicies(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::RemoveResourcePolicies(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1055,23 +1029,20 @@ DisksRestConnectionImpl::RemoveResourcePolicies(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::Resize(
     google::cloud::cpp::compute::disks::v1::ResizeRequest const& request) {
@@ -1119,16 +1090,16 @@ DisksRestConnectionImpl::Resize(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1147,7 +1118,6 @@ DisksRestConnectionImpl::Resize(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::Resize(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1186,20 +1156,18 @@ DisksRestConnectionImpl::Resize(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -1218,7 +1186,6 @@ DisksRestConnectionImpl::SetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::SetLabels(
     google::cloud::cpp::compute::disks::v1::SetLabelsRequest const& request) {
@@ -1266,16 +1233,16 @@ DisksRestConnectionImpl::SetLabels(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1294,7 +1261,6 @@ DisksRestConnectionImpl::SetLabels(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::SetLabels(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1333,23 +1299,20 @@ DisksRestConnectionImpl::SetLabels(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::StartAsyncReplication(
     google::cloud::cpp::compute::disks::v1::StartAsyncReplicationRequest const&
@@ -1397,16 +1360,16 @@ DisksRestConnectionImpl::StartAsyncReplication(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1426,7 +1389,6 @@ DisksRestConnectionImpl::StartAsyncReplication(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::StartAsyncReplication(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1465,23 +1427,20 @@ DisksRestConnectionImpl::StartAsyncReplication(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::StopAsyncReplication(
     google::cloud::cpp::compute::disks::v1::StopAsyncReplicationRequest const&
@@ -1529,16 +1488,16 @@ DisksRestConnectionImpl::StopAsyncReplication(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1558,7 +1517,6 @@ DisksRestConnectionImpl::StopAsyncReplication(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::StopAsyncReplication(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1597,23 +1555,20 @@ DisksRestConnectionImpl::StopAsyncReplication(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::StopGroupAsyncReplication(
     google::cloud::cpp::compute::disks::v1::
@@ -1661,16 +1616,16 @@ DisksRestConnectionImpl::StopGroupAsyncReplication(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1689,7 +1644,6 @@ DisksRestConnectionImpl::StopGroupAsyncReplication(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::StopGroupAsyncReplication(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1728,20 +1682,18 @@ DisksRestConnectionImpl::StopGroupAsyncReplication(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -1760,7 +1712,6 @@ DisksRestConnectionImpl::TestIamPermissions(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::UpdateDisk(
     google::cloud::cpp::compute::disks::v1::UpdateDiskRequest const& request) {
@@ -1808,16 +1759,16 @@ DisksRestConnectionImpl::UpdateDisk(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1836,7 +1787,6 @@ DisksRestConnectionImpl::UpdateDisk(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::UpdateDisk(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1875,23 +1825,20 @@ DisksRestConnectionImpl::UpdateDisk(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::UpdateKmsKey(
     google::cloud::cpp::compute::disks::v1::UpdateKmsKeyRequest const&
@@ -1940,16 +1887,16 @@ DisksRestConnectionImpl::UpdateKmsKey(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1969,7 +1916,6 @@ DisksRestConnectionImpl::UpdateKmsKey(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 DisksRestConnectionImpl::UpdateKmsKey(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -2008,20 +1954,18 @@ DisksRestConnectionImpl::UpdateKmsKey(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 

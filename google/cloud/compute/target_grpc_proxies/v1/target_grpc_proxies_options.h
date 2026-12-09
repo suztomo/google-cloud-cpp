@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct TargetGrpcProxiesRetryPolicyOption {
   using Type = std::shared_ptr<TargetGrpcProxiesRetryPolicy>;
@@ -42,8 +40,6 @@ struct TargetGrpcProxiesRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct TargetGrpcProxiesBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct TargetGrpcProxiesBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct TargetGrpcProxiesConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<TargetGrpcProxiesConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct TargetGrpcProxiesConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct TargetGrpcProxiesPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct TargetGrpcProxiesPollingPolicyOption {
 
 /**
  * The options applicable to TargetGrpcProxies.
- *
- * @ingroup google-cloud-compute-options
  */
 using TargetGrpcProxiesPolicyOptionList =
     OptionList<TargetGrpcProxiesRetryPolicyOption,

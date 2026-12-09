@@ -21,11 +21,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_COMPOSITE_HEALTH_CHECKS_V1_INTERNAL_REGION_COMPOSITE_HEALTH_CHECKS_REST_METADATA_DECORATOR_H
 
 #include "google/cloud/compute/region_composite_health_checks/v1/internal/region_composite_health_checks_rest_stub.h"
-#include "google/cloud/compute/region_composite_health_checks/v1/region_composite_health_checks.pb.h"
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

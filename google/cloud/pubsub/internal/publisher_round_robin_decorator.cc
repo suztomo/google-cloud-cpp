@@ -19,6 +19,7 @@
 #include "google/cloud/pubsub/internal/publisher_round_robin_decorator.h"
 #include <memory>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 // Must be included last.

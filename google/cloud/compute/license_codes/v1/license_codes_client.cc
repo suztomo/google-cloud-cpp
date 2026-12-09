@@ -17,7 +17,9 @@
 // source: google/cloud/compute/license_codes/v1/license_codes.proto
 
 #include "google/cloud/compute/license_codes/v1/license_codes_client.h"
+#include "google/cloud/compute/license_codes/v1/license_codes_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

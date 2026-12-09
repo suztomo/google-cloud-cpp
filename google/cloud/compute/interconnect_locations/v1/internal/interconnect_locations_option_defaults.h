@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_interconnect_locations_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options InterconnectLocationsDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

@@ -20,10 +20,13 @@
 #include "google/cloud/common_options.h"
 #include "google/cloud/internal/rest_stub_helpers.h"
 #include "google/cloud/status_or.h"
+#include "absl/strings/str_cat.h"
 #include "google/longrunning/operations.pb.h"
 #include "google/spanner/admin/database/v1/spanner_database_admin.pb.h"
 #include <memory>
+#include <thread>
 #include <utility>
+#include <vector>
 
 namespace google {
 namespace cloud {
@@ -50,8 +53,8 @@ DefaultDatabaseAdminRestStub::ListDatabases(
     Options const& options,
     google::spanner::admin::database::v1::ListDatabasesRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "databases");
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "databases");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"page_size", std::to_string(request.page_size())});
@@ -76,8 +79,7 @@ DefaultDatabaseAdminRestStub::AsyncCreateDatabase(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
             "databases");
         if (!path) {
           p.set_value(std::move(path).status());
@@ -106,8 +108,8 @@ DefaultDatabaseAdminRestStub::CreateDatabase(
     google::spanner::admin::database::v1::CreateDatabaseRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "databases");
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "databases");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Post<google::longrunning::Operation>(
@@ -121,8 +123,7 @@ DefaultDatabaseAdminRestStub::GetDatabase(
     Options const& options,
     google::spanner::admin::database::v1::GetDatabaseRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<google::spanner::admin::database::v1::Database>(
@@ -142,7 +143,7 @@ DefaultDatabaseAdminRestStub::AsyncUpdateDatabase(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
+            "v1",
             rest_internal::PathPiece::MultiSegment(request.database().name()));
         if (!path) {
           p.set_value(std::move(path).status());
@@ -171,8 +172,7 @@ DefaultDatabaseAdminRestStub::UpdateDatabase(
     google::spanner::admin::database::v1::UpdateDatabaseRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.database().name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.database().name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Patch<google::longrunning::Operation>(
@@ -192,8 +192,8 @@ DefaultDatabaseAdminRestStub::AsyncUpdateDatabaseDdl(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.database()), "ddl");
+            "v1", rest_internal::PathPiece::MultiSegment(request.database()),
+            "ddl");
         if (!path) {
           p.set_value(std::move(path).status());
           return;
@@ -221,8 +221,7 @@ DefaultDatabaseAdminRestStub::UpdateDatabaseDdl(
     google::spanner::admin::database::v1::UpdateDatabaseDdlRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.database()), "ddl");
+      "v1", rest_internal::PathPiece::MultiSegment(request.database()), "ddl");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Patch<google::longrunning::Operation>(
@@ -235,8 +234,7 @@ Status DefaultDatabaseAdminRestStub::DropDatabase(
     Options const& options,
     google::spanner::admin::database::v1::DropDatabaseRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.database()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.database()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Delete<google::cloud::rest_internal::EmptyResponseType>(
@@ -251,8 +249,7 @@ DefaultDatabaseAdminRestStub::GetDatabaseDdl(
     google::spanner::admin::database::v1::GetDatabaseDdlRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.database()), "ddl");
+      "v1", rest_internal::PathPiece::MultiSegment(request.database()), "ddl");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<
@@ -266,8 +263,7 @@ StatusOr<google::iam::v1::Policy> DefaultDatabaseAdminRestStub::SetIamPolicy(
     Options const& options,
     google::iam::v1::SetIamPolicyRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.resource()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.resource()),
       rest_internal::PathPiece::Verb("setIamPolicy"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -281,8 +277,7 @@ StatusOr<google::iam::v1::Policy> DefaultDatabaseAdminRestStub::GetIamPolicy(
     Options const& options,
     google::iam::v1::GetIamPolicyRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.resource()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.resource()),
       rest_internal::PathPiece::Verb("getIamPolicy"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -297,8 +292,7 @@ DefaultDatabaseAdminRestStub::TestIamPermissions(
     Options const& options,
     google::iam::v1::TestIamPermissionsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.resource()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.resource()),
       rest_internal::PathPiece::Verb("testIamPermissions"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -318,8 +312,7 @@ DefaultDatabaseAdminRestStub::AsyncCreateBackup(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
             "backups");
         if (!path) {
           p.set_value(std::move(path).status());
@@ -350,8 +343,8 @@ DefaultDatabaseAdminRestStub::CreateBackup(
     Options const& options,
     google::spanner::admin::database::v1::CreateBackupRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "backups");
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "backups");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"backup_id", request.backup_id()});
@@ -373,9 +366,8 @@ DefaultDatabaseAdminRestStub::AsyncCopyBackup(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()), "backups",
-            rest_internal::PathPiece::Verb("copy"));
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+            "backups", rest_internal::PathPiece::Verb("copy"));
         if (!path) {
           p.set_value(std::move(path).status());
           return;
@@ -402,8 +394,7 @@ DefaultDatabaseAdminRestStub::CopyBackup(
     Options const& options,
     google::spanner::admin::database::v1::CopyBackupRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "backups",
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()), "backups",
       rest_internal::PathPiece::Verb("copy"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -418,8 +409,7 @@ DefaultDatabaseAdminRestStub::GetBackup(
     Options const& options,
     google::spanner::admin::database::v1::GetBackupRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<google::spanner::admin::database::v1::Backup>(
@@ -433,8 +423,7 @@ DefaultDatabaseAdminRestStub::UpdateBackup(
     Options const& options,
     google::spanner::admin::database::v1::UpdateBackupRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.backup().name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.backup().name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Patch<google::spanner::admin::database::v1::Backup>(
@@ -447,8 +436,7 @@ Status DefaultDatabaseAdminRestStub::DeleteBackup(
     Options const& options,
     google::spanner::admin::database::v1::DeleteBackupRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Delete<google::cloud::rest_internal::EmptyResponseType>(
@@ -462,8 +450,8 @@ DefaultDatabaseAdminRestStub::ListBackups(
     Options const& options,
     google::spanner::admin::database::v1::ListBackupsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "backups");
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "backups");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"filter", request.filter()});
@@ -489,8 +477,7 @@ DefaultDatabaseAdminRestStub::AsyncRestoreDatabase(
   std::thread t{
       [](auto p, auto service, auto request, auto rest_context, auto options) {
         StatusOr<std::string> path = rest_internal::EncodePath(
-            rest_internal::DetermineApiVersion("v1", *options),
-            rest_internal::PathPiece::MultiSegment(request.parent()),
+            "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
             "databases", rest_internal::PathPiece::Verb("restore"));
         if (!path) {
           p.set_value(std::move(path).status());
@@ -519,9 +506,8 @@ DefaultDatabaseAdminRestStub::RestoreDatabase(
     google::spanner::admin::database::v1::RestoreDatabaseRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()), "databases",
-      rest_internal::PathPiece::Verb("restore"));
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
+      "databases", rest_internal::PathPiece::Verb("restore"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Post<google::longrunning::Operation>(
@@ -536,8 +522,7 @@ DefaultDatabaseAdminRestStub::ListDatabaseOperations(
     google::spanner::admin::database::v1::ListDatabaseOperationsRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "databaseOperations");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -559,8 +544,7 @@ DefaultDatabaseAdminRestStub::ListBackupOperations(
     google::spanner::admin::database::v1::ListBackupOperationsRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "backupOperations");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -582,8 +566,7 @@ DefaultDatabaseAdminRestStub::ListDatabaseRoles(
     google::spanner::admin::database::v1::ListDatabaseRolesRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "databaseRoles");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -604,8 +587,7 @@ DefaultDatabaseAdminRestStub::AddSplitPoints(
     google::spanner::admin::database::v1::AddSplitPointsRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.database()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.database()),
       rest_internal::PathPiece::Verb("addSplitPoints"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -622,8 +604,7 @@ DefaultDatabaseAdminRestStub::CreateBackupSchedule(
     google::spanner::admin::database::v1::CreateBackupScheduleRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "backupSchedules");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -643,8 +624,7 @@ DefaultDatabaseAdminRestStub::GetBackupSchedule(
     google::spanner::admin::database::v1::GetBackupScheduleRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<
@@ -660,7 +640,7 @@ DefaultDatabaseAdminRestStub::UpdateBackupSchedule(
     google::spanner::admin::database::v1::UpdateBackupScheduleRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
+      "v1",
       rest_internal::PathPiece::MultiSegment(request.backup_schedule().name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -676,8 +656,7 @@ Status DefaultDatabaseAdminRestStub::DeleteBackupSchedule(
     google::spanner::admin::database::v1::DeleteBackupScheduleRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Delete<google::cloud::rest_internal::EmptyResponseType>(
@@ -692,8 +671,7 @@ DefaultDatabaseAdminRestStub::ListBackupSchedules(
     google::spanner::admin::database::v1::ListBackupSchedulesRequest const&
         request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.parent()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.parent()),
       "backupSchedules");
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
@@ -713,13 +691,14 @@ DefaultDatabaseAdminRestStub::ListOperations(
     Options const& options,
     google::longrunning::ListOperationsRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   query_params.push_back({"filter", request.filter()});
   query_params.push_back({"page_size", std::to_string(request.page_size())});
   query_params.push_back({"page_token", request.page_token()});
+  query_params.push_back({"return_partial_success",
+                          (request.return_partial_success() ? "1" : "0")});
   query_params =
       rest_internal::TrimEmptyQueryParameters(std::move(query_params));
   return rest_internal::Get<google::longrunning::ListOperationsResponse>(
@@ -733,8 +712,7 @@ DefaultDatabaseAdminRestStub::GetOperation(
     Options const& options,
     google::longrunning::GetOperationRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Get<google::longrunning::Operation>(
@@ -747,8 +725,7 @@ Status DefaultDatabaseAdminRestStub::DeleteOperation(
     Options const& options,
     google::longrunning::DeleteOperationRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()));
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;
   return rest_internal::Delete<google::cloud::rest_internal::EmptyResponseType>(
@@ -761,8 +738,7 @@ Status DefaultDatabaseAdminRestStub::CancelOperation(
     Options const& options,
     google::longrunning::CancelOperationRequest const& request) {
   StatusOr<std::string> path = rest_internal::EncodePath(
-      rest_internal::DetermineApiVersion("v1", options),
-      rest_internal::PathPiece::MultiSegment(request.name()),
+      "v1", rest_internal::PathPiece::MultiSegment(request.name()),
       rest_internal::PathPiece::Verb("cancel"));
   if (!path) return std::move(path).status();
   std::vector<std::pair<std::string, std::string>> query_params;

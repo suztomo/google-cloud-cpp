@@ -17,7 +17,9 @@
 // source: google/cloud/compute/networks/v1/networks.proto
 
 #include "google/cloud/compute/networks/v1/networks_client.h"
+#include "google/cloud/compute/networks/v1/networks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

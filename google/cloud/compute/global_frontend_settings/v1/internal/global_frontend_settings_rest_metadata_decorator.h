@@ -20,11 +20,9 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_GLOBAL_FRONTEND_SETTINGS_V1_INTERNAL_GLOBAL_FRONTEND_SETTINGS_REST_METADATA_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_GLOBAL_FRONTEND_SETTINGS_V1_INTERNAL_GLOBAL_FRONTEND_SETTINGS_REST_METADATA_DECORATOR_H
 
-#include "google/cloud/compute/global_frontend_settings/v1/global_frontend_settings.pb.h"
 #include "google/cloud/compute/global_frontend_settings/v1/internal/global_frontend_settings_rest_stub.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

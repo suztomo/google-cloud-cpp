@@ -21,10 +21,6 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS_V1_INTERNAL_REGION_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS_REST_LOGGING_DECORATOR_H
 
 #include "google/cloud/compute/region_instance_group_manager_resize_requests/v1/internal/region_instance_group_manager_resize_requests_rest_stub.h"
-#include "google/cloud/compute/region_instance_group_manager_resize_requests/v1/region_instance_group_manager_resize_requests.pb.h"
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

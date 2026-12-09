@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_CROSS_SITE_NETWORKS_V1_MOCKS_MOCK_CROSS_SITE_NETWORKS_CONNECTION_H
 
 #include "google/cloud/compute/cross_site_networks/v1/cross_site_networks_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,45 +29,18 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `CrossSiteNetworksConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `CrossSiteNetworksClient`. To do so,
- * construct an object of type `CrossSiteNetworksClient` with an instance of
- * this class. Then use the Google Test framework functions to program the
- * behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockCrossSiteNetworksConnection
     : public compute_cross_site_networks_v1::CrossSiteNetworksConnection {
  public:
   MOCK_METHOD(Options, options, (), (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteCrossSiteNetwork(Matcher<google::cloud::cpp::compute::cross_site_networks::v1::DeleteCrossSiteNetworkRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteCrossSiteNetwork,
               (google::cloud::cpp::compute::cross_site_networks::v1::
                    DeleteCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteCrossSiteNetwork(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteCrossSiteNetwork,
               (NoAwaitTag,
@@ -75,15 +48,6 @@ class MockCrossSiteNetworksConnection
                    DeleteCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteCrossSiteNetwork(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteCrossSiteNetwork,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -95,27 +59,12 @@ class MockCrossSiteNetworksConnection
                    GetCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertCrossSiteNetwork(Matcher<google::cloud::cpp::compute::cross_site_networks::v1::InsertCrossSiteNetworkRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertCrossSiteNetwork,
               (google::cloud::cpp::compute::cross_site_networks::v1::
                    InsertCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertCrossSiteNetwork(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertCrossSiteNetwork,
               (NoAwaitTag,
@@ -123,15 +72,6 @@ class MockCrossSiteNetworksConnection
                    InsertCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertCrossSiteNetwork(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertCrossSiteNetwork,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -143,42 +83,18 @@ class MockCrossSiteNetworksConnection
                    ListCrossSiteNetworksRequest request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchCrossSiteNetwork(Matcher<google::cloud::cpp::compute::cross_site_networks::v1::PatchCrossSiteNetworkRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchCrossSiteNetwork,
               (google::cloud::cpp::compute::cross_site_networks::v1::
                    PatchCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchCrossSiteNetwork(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchCrossSiteNetwork,
               (NoAwaitTag, google::cloud::cpp::compute::cross_site_networks::
                                v1::PatchCrossSiteNetworkRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchCrossSiteNetwork(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchCrossSiteNetwork,
               (google::cloud::cpp::compute::v1::Operation const& operation),

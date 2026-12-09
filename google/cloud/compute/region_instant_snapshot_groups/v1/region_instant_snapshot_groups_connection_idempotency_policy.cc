@@ -82,7 +82,7 @@ Idempotency
 RegionInstantSnapshotGroupsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_instant_snapshot_groups::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionInstantSnapshotGroupsConnectionIdempotencyPolicy>

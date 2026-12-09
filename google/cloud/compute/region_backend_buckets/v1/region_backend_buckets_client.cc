@@ -18,7 +18,9 @@
 // google/cloud/compute/region_backend_buckets/v1/region_backend_buckets.proto
 
 #include "google/cloud/compute/region_backend_buckets/v1/region_backend_buckets_client.h"
+#include "google/cloud/compute/region_backend_buckets/v1/region_backend_buckets_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

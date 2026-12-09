@@ -27,7 +27,6 @@
 #include "google/cloud/log.h"
 #include "google/cloud/options.h"
 #include "google/cloud/rest_options.h"
-#include "absl/strings/match.h"
 #include <memory>
 #include <utility>
 

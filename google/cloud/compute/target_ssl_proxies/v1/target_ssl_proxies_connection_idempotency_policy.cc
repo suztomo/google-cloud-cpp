@@ -91,7 +91,7 @@ Idempotency TargetSslProxiesConnectionIdempotencyPolicy::SetSslPolicy(
 Idempotency TargetSslProxiesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::target_ssl_proxies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<TargetSslProxiesConnectionIdempotencyPolicy>

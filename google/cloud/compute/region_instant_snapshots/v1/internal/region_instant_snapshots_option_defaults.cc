@@ -22,6 +22,9 @@
 #include "google/cloud/compute/region_instant_snapshots/v1/region_instant_snapshots_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -33,20 +36,18 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options RegionInstantSnapshotsDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_REGION_INSTANT_SNAPSHOTS_ENDPOINT",
       "", "GOOGLE_CLOUD_CPP_REGION_INSTANT_SNAPSHOTS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_region_instant_snapshots_v1::
                        RegionInstantSnapshotsRetryPolicyOption>()) {
     options.set<compute_region_instant_snapshots_v1::
                     RegionInstantSnapshotsRetryPolicyOption>(
         compute_region_instant_snapshots_v1::
             RegionInstantSnapshotsLimitedTimeRetryPolicy(
-                std::chrono::minutes(10))
+                std::chrono::minutes(30))
                 .clone());
   }
   if (!options.has<compute_region_instant_snapshots_v1::

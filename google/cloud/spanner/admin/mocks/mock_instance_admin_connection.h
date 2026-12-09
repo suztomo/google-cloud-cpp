@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_SPANNER_ADMIN_MOCKS_MOCK_INSTANCE_ADMIN_CONNECTION_H
 
 #include "google/cloud/spanner/admin/instance_admin_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `InstanceAdminConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `InstanceAdminClient`. To do so,
- * construct an object of type `InstanceAdminClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockInstanceAdminConnection
     : public spanner_admin::InstanceAdminConnection {
@@ -61,15 +49,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateInstanceConfig(Matcher<google::spanner::admin::instance::v1::CreateInstanceConfigRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>,
       CreateInstanceConfig,
@@ -77,12 +56,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, CreateInstanceConfig(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, CreateInstanceConfig,
       (NoAwaitTag,
@@ -90,28 +63,11 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateInstanceConfig(Matcher<google::longrunning::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>,
       CreateInstanceConfig, (google::longrunning::Operation const& operation),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateInstanceConfig(Matcher<google::spanner::admin::instance::v1::UpdateInstanceConfigRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>,
       UpdateInstanceConfig,
@@ -119,12 +75,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateInstanceConfig(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, UpdateInstanceConfig,
       (NoAwaitTag,
@@ -132,14 +82,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateInstanceConfig(Matcher<google::longrunning::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstanceConfig>>,
       UpdateInstanceConfig, (google::longrunning::Operation const& operation),
@@ -176,15 +118,6 @@ class MockInstanceAdminConnection
       (google::spanner::admin::instance::v1::GetInstanceRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateInstance(Matcher<google::spanner::admin::instance::v1::CreateInstanceRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::Instance>>,
       CreateInstance,
@@ -192,12 +125,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, CreateInstance(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, CreateInstance,
       (NoAwaitTag,
@@ -205,27 +132,10 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, CreateInstance(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::instance::v1::Instance>>,
               CreateInstance, (google::longrunning::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateInstance(Matcher<google::spanner::admin::instance::v1::UpdateInstanceRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::Instance>>,
       UpdateInstance,
@@ -233,12 +143,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateInstance(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, UpdateInstance,
       (NoAwaitTag,
@@ -246,14 +150,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, UpdateInstance(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::instance::v1::Instance>>,
               UpdateInstance, (google::longrunning::Operation const& operation),
               (override));
@@ -284,15 +180,6 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateInstancePartition(Matcher<google::spanner::admin::instance::v1::CreateInstancePartitionRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>,
       CreateInstancePartition,
@@ -300,26 +187,11 @@ class MockInstanceAdminConnection
            CreateInstancePartitionRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, CreateInstancePartition(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::longrunning::Operation>, CreateInstancePartition,
               (NoAwaitTag, google::spanner::admin::instance::v1::
                                CreateInstancePartitionRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateInstancePartition(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>,
       CreateInstancePartition,
@@ -330,15 +202,6 @@ class MockInstanceAdminConnection
                    DeleteInstancePartitionRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateInstancePartition(Matcher<google::spanner::admin::instance::v1::UpdateInstancePartitionRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>,
       UpdateInstancePartition,
@@ -346,26 +209,11 @@ class MockInstanceAdminConnection
            UpdateInstancePartitionRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateInstancePartition(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::longrunning::Operation>, UpdateInstancePartition,
               (NoAwaitTag, google::spanner::admin::instance::v1::
                                UpdateInstancePartitionRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateInstancePartition(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::instance::v1::InstancePartition>>,
       UpdateInstancePartition,
@@ -377,15 +225,6 @@ class MockInstanceAdminConnection
                    ListInstancePartitionOperationsRequest request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// MoveInstance(Matcher<google::spanner::admin::instance::v1::MoveInstanceRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<
           StatusOr<google::spanner::admin::instance::v1::MoveInstanceResponse>>,
@@ -394,26 +233,12 @@ class MockInstanceAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, MoveInstance(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::longrunning::Operation>, MoveInstance,
               (NoAwaitTag,
                google::spanner::admin::instance::v1::MoveInstanceRequest const&
                    request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, MoveInstance(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<
           StatusOr<google::spanner::admin::instance::v1::MoveInstanceResponse>>,

@@ -17,9 +17,9 @@
 // source: google/cloud/compute/target_instances/v1/target_instances.proto
 
 #include "google/cloud/compute/target_instances/v1/internal/target_instances_rest_connection_impl.h"
-#include "google/cloud/compute/target_instances/v1/internal/target_instances_rest_stub_factory.h"
+#include "google/cloud/compute/target_instances/v1/internal/target_instances_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -87,7 +87,6 @@ TargetInstancesRestConnectionImpl::AggregatedListTargetInstances(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 TargetInstancesRestConnectionImpl::DeleteTargetInstance(
     google::cloud::cpp::compute::target_instances::v1::
@@ -135,16 +134,16 @@ TargetInstancesRestConnectionImpl::DeleteTargetInstance(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -163,7 +162,6 @@ TargetInstancesRestConnectionImpl::DeleteTargetInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 TargetInstancesRestConnectionImpl::DeleteTargetInstance(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -202,20 +200,18 @@ TargetInstancesRestConnectionImpl::DeleteTargetInstance(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -234,7 +230,6 @@ TargetInstancesRestConnectionImpl::GetTargetInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 TargetInstancesRestConnectionImpl::InsertTargetInstance(
     google::cloud::cpp::compute::target_instances::v1::
@@ -282,16 +277,16 @@ TargetInstancesRestConnectionImpl::InsertTargetInstance(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -310,7 +305,6 @@ TargetInstancesRestConnectionImpl::InsertTargetInstance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 TargetInstancesRestConnectionImpl::InsertTargetInstance(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -349,20 +343,18 @@ TargetInstancesRestConnectionImpl::InsertTargetInstance(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -403,7 +395,6 @@ TargetInstancesRestConnectionImpl::ListTargetInstances(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 TargetInstancesRestConnectionImpl::SetSecurityPolicy(
     google::cloud::cpp::compute::target_instances::v1::
@@ -451,16 +442,16 @@ TargetInstancesRestConnectionImpl::SetSecurityPolicy(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -479,7 +470,6 @@ TargetInstancesRestConnectionImpl::SetSecurityPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 TargetInstancesRestConnectionImpl::SetSecurityPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -518,20 +508,18 @@ TargetInstancesRestConnectionImpl::SetSecurityPolicy(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 

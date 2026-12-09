@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_SPANNER_ADMIN_MOCKS_MOCK_DATABASE_ADMIN_CONNECTION_H
 
 #include "google/cloud/spanner/admin/database_admin_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `DatabaseAdminConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `DatabaseAdminClient`. To do so,
- * construct an object of type `DatabaseAdminClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockDatabaseAdminConnection
     : public spanner_admin::DatabaseAdminConnection {
@@ -53,15 +41,6 @@ class MockDatabaseAdminConnection
       (google::spanner::admin::database::v1::ListDatabasesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateDatabase(Matcher<google::spanner::admin::database::v1::CreateDatabaseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::database::v1::Database>>,
       CreateDatabase,
@@ -69,12 +48,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, CreateDatabase(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, CreateDatabase,
       (NoAwaitTag,
@@ -82,14 +55,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, CreateDatabase(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::database::v1::Database>>,
               CreateDatabase, (google::longrunning::Operation const& operation),
               (override));
@@ -99,15 +64,6 @@ class MockDatabaseAdminConnection
       (google::spanner::admin::database::v1::GetDatabaseRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateDatabase(Matcher<google::spanner::admin::database::v1::UpdateDatabaseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::database::v1::Database>>,
       UpdateDatabase,
@@ -115,12 +71,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateDatabase(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, UpdateDatabase,
       (NoAwaitTag,
@@ -128,27 +78,10 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, UpdateDatabase(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::database::v1::Database>>,
               UpdateDatabase, (google::longrunning::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateDatabaseDdl(Matcher<google::spanner::admin::database::v1::UpdateDatabaseDdlRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<
           google::spanner::admin::database::v1::UpdateDatabaseDdlMetadata>>,
@@ -157,12 +90,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateDatabaseDdl(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, UpdateDatabaseDdl,
       (NoAwaitTag,
@@ -170,14 +97,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateDatabaseDdl(Matcher<google::longrunning::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<
           google::spanner::admin::database::v1::UpdateDatabaseDdlMetadata>>,
@@ -209,80 +128,34 @@ class MockDatabaseAdminConnection
               (google::iam::v1::TestIamPermissionsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CreateBackup(Matcher<google::spanner::admin::database::v1::CreateBackupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::database::v1::Backup>>,
               CreateBackup,
               (google::spanner::admin::database::v1::CreateBackupRequest const&
                    request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, CreateBackup(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::longrunning::Operation>, CreateBackup,
               (NoAwaitTag,
                google::spanner::admin::database::v1::CreateBackupRequest const&
                    request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, CreateBackup(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::database::v1::Backup>>,
               CreateBackup, (google::longrunning::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// CopyBackup(Matcher<google::spanner::admin::database::v1::CopyBackupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::database::v1::Backup>>,
       CopyBackup,
       (google::spanner::admin::database::v1::CopyBackupRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, CopyBackup(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, CopyBackup,
       (NoAwaitTag,
        google::spanner::admin::database::v1::CopyBackupRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, CopyBackup(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::database::v1::Backup>>,
               CopyBackup, (google::longrunning::Operation const& operation),
               (override));
@@ -308,15 +181,6 @@ class MockDatabaseAdminConnection
       (google::spanner::admin::database::v1::ListBackupsRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// RestoreDatabase(Matcher<google::spanner::admin::database::v1::RestoreDatabaseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::spanner::admin::database::v1::Database>>,
       RestoreDatabase,
@@ -324,12 +188,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, RestoreDatabase(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::longrunning::Operation>, RestoreDatabase,
       (NoAwaitTag,
@@ -337,14 +195,6 @@ class MockDatabaseAdminConnection
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock, RestoreDatabase(Matcher<google::longrunning::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::spanner::admin::database::v1::Database>>,
               RestoreDatabase,
               (google::longrunning::Operation const& operation), (override));

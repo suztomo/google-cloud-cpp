@@ -21,6 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_EXTERNAL_VPN_GATEWAYS_V1_EXTERNAL_VPN_GATEWAYS_CONNECTION_IDEMPOTENCY_POLICY_H
 
 #include "google/cloud/compute/external_vpn_gateways/v1/external_vpn_gateways.pb.h"
+#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/idempotency.h"
 #include "google/cloud/version.h"
 #include <memory>

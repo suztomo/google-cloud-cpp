@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_region_instant_snapshots_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options RegionInstantSnapshotsDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

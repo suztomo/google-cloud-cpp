@@ -17,9 +17,9 @@
 // source: google/cloud/compute/global_addresses/v1/global_addresses.proto
 
 #include "google/cloud/compute/global_addresses/v1/internal/global_addresses_rest_connection_impl.h"
-#include "google/cloud/compute/global_addresses/v1/internal/global_addresses_rest_stub_factory.h"
+#include "google/cloud/compute/global_addresses/v1/internal/global_addresses_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -44,7 +44,6 @@ GlobalAddressesRestConnectionImpl::GlobalAddressesRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(std::move(options),
                                       GlobalAddressesConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::DeleteAddress(
     google::cloud::cpp::compute::global_addresses::v1::
@@ -92,14 +91,14 @@ GlobalAddressesRestConnectionImpl::DeleteAddress(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -118,7 +117,6 @@ GlobalAddressesRestConnectionImpl::DeleteAddress(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::DeleteAddress(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -157,18 +155,16 @@ GlobalAddressesRestConnectionImpl::DeleteAddress(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -187,7 +183,6 @@ GlobalAddressesRestConnectionImpl::GetAddress(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::InsertAddress(
     google::cloud::cpp::compute::global_addresses::v1::
@@ -235,14 +230,14 @@ GlobalAddressesRestConnectionImpl::InsertAddress(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -261,7 +256,6 @@ GlobalAddressesRestConnectionImpl::InsertAddress(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::InsertAddress(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -300,18 +294,16 @@ GlobalAddressesRestConnectionImpl::InsertAddress(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -352,7 +344,6 @@ GlobalAddressesRestConnectionImpl::ListGlobalAddresses(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::Move(
     google::cloud::cpp::compute::global_addresses::v1::MoveRequest const&
@@ -401,14 +392,14 @@ GlobalAddressesRestConnectionImpl::Move(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -427,7 +418,6 @@ GlobalAddressesRestConnectionImpl::Move(
               request) { return stub_->Move(rest_context, options, request); },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::Move(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -466,21 +456,18 @@ GlobalAddressesRestConnectionImpl::Move(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::SetLabels(
     google::cloud::cpp::compute::global_addresses::v1::SetLabelsRequest const&
@@ -528,14 +515,14 @@ GlobalAddressesRestConnectionImpl::SetLabels(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -555,7 +542,6 @@ GlobalAddressesRestConnectionImpl::SetLabels(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 GlobalAddressesRestConnectionImpl::SetLabels(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -594,18 +580,16 @@ GlobalAddressesRestConnectionImpl::SetLabels(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 

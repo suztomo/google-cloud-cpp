@@ -17,7 +17,9 @@
 // source: google/cloud/compute/hosts/v1/hosts.proto
 
 #include "google/cloud/compute/hosts/v1/hosts_client.h"
+#include "google/cloud/compute/hosts/v1/hosts_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

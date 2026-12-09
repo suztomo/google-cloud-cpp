@@ -17,7 +17,9 @@
 // source: google/cloud/compute/global_addresses/v1/global_addresses.proto
 
 #include "google/cloud/compute/global_addresses/v1/global_addresses_client.h"
+#include "google/cloud/compute/global_addresses/v1/global_addresses_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

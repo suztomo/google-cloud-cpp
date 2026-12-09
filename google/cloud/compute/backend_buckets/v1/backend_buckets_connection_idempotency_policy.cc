@@ -110,7 +110,7 @@ Idempotency BackendBucketsConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency BackendBucketsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::backend_buckets::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency BackendBucketsConnectionIdempotencyPolicy::UpdateBackendBucket(

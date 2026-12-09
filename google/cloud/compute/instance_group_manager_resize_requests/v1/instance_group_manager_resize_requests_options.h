@@ -34,8 +34,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct InstanceGroupManagerResizeRequestsRetryPolicyOption {
   using Type = std::shared_ptr<InstanceGroupManagerResizeRequestsRetryPolicy>;
@@ -43,8 +41,6 @@ struct InstanceGroupManagerResizeRequestsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct InstanceGroupManagerResizeRequestsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -52,8 +48,6 @@ struct InstanceGroupManagerResizeRequestsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct InstanceGroupManagerResizeRequestsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<
@@ -63,8 +57,6 @@ struct InstanceGroupManagerResizeRequestsConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct InstanceGroupManagerResizeRequestsPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -72,8 +64,6 @@ struct InstanceGroupManagerResizeRequestsPollingPolicyOption {
 
 /**
  * The options applicable to InstanceGroupManagerResizeRequests.
- *
- * @ingroup google-cloud-compute-options
  */
 using InstanceGroupManagerResizeRequestsPolicyOptionList = OptionList<
     InstanceGroupManagerResizeRequestsRetryPolicyOption,

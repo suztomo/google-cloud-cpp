@@ -19,7 +19,6 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROLLOUT_PLANS_V1_INTERNAL_ROLLOUT_PLANS_REST_CONNECTION_IMPL_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROLLOUT_PLANS_V1_INTERNAL_ROLLOUT_PLANS_REST_CONNECTION_IMPL_H
 
-#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/compute/rollout_plans/v1/internal/rollout_plans_rest_stub.h"
 #include "google/cloud/compute/rollout_plans/v1/internal/rollout_plans_retry_traits.h"
 #include "google/cloud/compute/rollout_plans/v1/rollout_plans_connection.h"

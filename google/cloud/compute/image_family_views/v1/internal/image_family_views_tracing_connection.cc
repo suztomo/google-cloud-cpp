@@ -18,6 +18,7 @@
 
 #include "google/cloud/compute/image_family_views/v1/internal/image_family_views_tracing_connection.h"
 #include "google/cloud/internal/opentelemetry.h"
+#include "google/cloud/internal/traced_stream_range.h"
 #include <memory>
 #include <utility>
 

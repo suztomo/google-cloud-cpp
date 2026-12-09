@@ -17,7 +17,9 @@
 // source: google/cloud/compute/https_health_checks/v1/https_health_checks.proto
 
 #include "google/cloud/compute/https_health_checks/v1/https_health_checks_client.h"
+#include "google/cloud/compute/https_health_checks/v1/https_health_checks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

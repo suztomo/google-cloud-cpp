@@ -20,12 +20,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_SPANNER_ADMIN_INTERNAL_DATABASE_ADMIN_REST_LOGGING_DECORATOR_H
 
 #include "google/cloud/spanner/admin/internal/database_admin_rest_stub.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
-#include "google/longrunning/operations.pb.h"
-#include "google/spanner/admin/database/v1/spanner_database_admin.pb.h"
 #include <memory>
 #include <set>
 #include <string>

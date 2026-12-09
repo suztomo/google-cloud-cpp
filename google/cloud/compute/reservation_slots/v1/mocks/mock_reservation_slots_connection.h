@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_RESERVATION_SLOTS_V1_MOCKS_MOCK_RESERVATION_SLOTS_CONNECTION_H
 
 #include "google/cloud/compute/reservation_slots/v1/reservation_slots_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `ReservationSlotsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `ReservationSlotsClient`. To do so,
- * construct an object of type `ReservationSlotsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockReservationSlotsConnection
     : public compute_reservation_slots_v1::ReservationSlotsConnection {
@@ -54,79 +42,33 @@ class MockReservationSlotsConnection
            GetReservationSlotsGetResponseRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// GetHealth(Matcher<google::cloud::cpp::compute::reservation_slots::v1::GetHealthRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               GetHealth,
               (google::cloud::cpp::compute::reservation_slots::v1::
                    GetHealthRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, GetHealth(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>, GetHealth,
               (NoAwaitTag, google::cloud::cpp::compute::reservation_slots::v1::
                                GetHealthRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// GetHealth(Matcher<google::cloud::cpp::compute::v1::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               GetHealth,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// GetVersion(Matcher<google::cloud::cpp::compute::reservation_slots::v1::GetVersionRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               GetVersion,
               (google::cloud::cpp::compute::reservation_slots::v1::
                    GetVersionRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, GetVersion(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>, GetVersion,
               (NoAwaitTag, google::cloud::cpp::compute::reservation_slots::v1::
                                GetVersionRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// GetVersion(Matcher<google::cloud::cpp::compute::v1::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               GetVersion,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -138,27 +80,12 @@ class MockReservationSlotsConnection
                    ListReservationSlotsRequest request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateReservationSlotsGetResponse(Matcher<google::cloud::cpp::compute::reservation_slots::v1::UpdateReservationSlotsGetResponseRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateReservationSlotsGetResponse,
               (google::cloud::cpp::compute::reservation_slots::v1::
                    UpdateReservationSlotsGetResponseRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateReservationSlotsGetResponse(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               UpdateReservationSlotsGetResponse,
               (NoAwaitTag,
@@ -166,15 +93,6 @@ class MockReservationSlotsConnection
                    UpdateReservationSlotsGetResponseRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateReservationSlotsGetResponse(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateReservationSlotsGetResponse,
               (google::cloud::cpp::compute::v1::Operation const& operation),

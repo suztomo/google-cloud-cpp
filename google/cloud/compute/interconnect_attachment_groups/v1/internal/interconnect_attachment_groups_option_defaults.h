@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_interconnect_attachment_groups_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options InterconnectAttachmentGroupsDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

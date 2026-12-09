@@ -39,12 +39,6 @@ void SetClientEndpoint(std::vector<std::string> const& argv) {
     throw google::cloud::testing_util::Usage{"set-client-endpoint"};
   }
   //! [set-client-endpoint]
-  // This service supports specifying a regional or locational endpoint prefix
-  // when creating the TopicAdminConnection.
-  // For example, to connect to "europe-central2-pubsub.googleapis.com":
-  auto client = google::cloud::pubsub_admin::TopicAdminClient(
-      google::cloud::pubsub_admin::MakeTopicAdminConnection("europe-central2"));
-
   // This configuration is common with Private Google Access:
   //     https://cloud.google.com/vpc/docs/private-google-access
   auto options = google::cloud::Options{}.set<google::cloud::EndpointOption>(
@@ -60,13 +54,7 @@ void SetClientUniverseDomain(std::vector<std::string> const& argv) {
   }
   //! [set-client-universe-domain]
   google::cloud::Options options;
-
-  // AddUniverseDomainOption interrogates the UnifiedCredentialsOption, if set,
-  // in the provided Options for the Universe Domain associated with the
-  // credentials and adds it to the set of Options.
-  // If no UnifiedCredentialsOption is set, GoogleDefaultCredentials are used.
   auto ud_options = google::cloud::AddUniverseDomainOption(std::move(options));
-
   if (!ud_options.ok()) throw std::move(ud_options).status();
   auto ud_client = google::cloud::pubsub_admin::TopicAdminClient(
       google::cloud::pubsub_admin::MakeTopicAdminConnection(*ud_options));
@@ -109,13 +97,8 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
                   .clone());
   auto connection =
       google::cloud::pubsub_admin::MakeTopicAdminConnection(options);
-
-  // c1 and c2 share the same retry policies
   auto c1 = google::cloud::pubsub_admin::TopicAdminClient(connection);
   auto c2 = google::cloud::pubsub_admin::TopicAdminClient(connection);
-
-  // You can override any of the policies in a new client. This new client
-  // will share the policies from c1 (or c2) *except* for the retry policy.
   auto c3 = google::cloud::pubsub_admin::TopicAdminClient(
       connection,
       google::cloud::Options{}
@@ -123,11 +106,6 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
               google::cloud::pubsub_admin::TopicAdminLimitedTimeRetryPolicy(
                   std::chrono::minutes(5))
                   .clone()));
-
-  // You can also override the policies in a single call:
-  // c3.SomeRpc(..., google::cloud::Options{}
-  //     .set<google::cloud::pubsub_admin::TopicAdminRetryPolicyOption>(
-  //       google::cloud::pubsub_admin::TopicAdminLimitedErrorCountRetryPolicy(10).clone()));
   //! [set-retry-policy]
 }
 
@@ -138,7 +116,7 @@ void WithServiceAccount(std::vector<std::string> const& argv) {
   //! [with-service-account]
   [](std::string const& keyfile) {
     auto is = std::ifstream(keyfile);
-    is.exceptions(std::ios::badbit);  // Minimal error handling in examples
+    is.exceptions(std::ios::badbit);
     auto contents = std::string(std::istreambuf_iterator<char>(is.rdbuf()), {});
     auto options =
         google::cloud::Options{}.set<google::cloud::UnifiedCredentialsOption>(

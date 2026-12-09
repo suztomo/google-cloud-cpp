@@ -17,7 +17,9 @@
 // source: google/cloud/compute/snapshot_settings/v1/snapshot_settings.proto
 
 #include "google/cloud/compute/snapshot_settings/v1/snapshot_settings_client.h"
+#include "google/cloud/compute/snapshot_settings/v1/snapshot_settings_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

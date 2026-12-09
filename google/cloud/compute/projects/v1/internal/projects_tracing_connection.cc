@@ -177,14 +177,16 @@ ProjectsTracingConnection::GetXpnHost(
   return internal::EndSpan(*span, child_->GetXpnHost(request));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::ProjectsGetXpnResources>
+StreamRange<google::cloud::cpp::compute::v1::XpnResourceId>
 ProjectsTracingConnection::GetXpnResources(
-    google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest const&
-        request) {
+    google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest request) {
   auto span = internal::MakeSpan(
       "compute_projects_v1::ProjectsConnection::GetXpnResources");
-  auto scope = opentelemetry::trace::Scope(span);
-  return internal::EndSpan(*span, child_->GetXpnResources(request));
+  internal::OTelScope scope(span);
+  auto sr = child_->GetXpnResources(std::move(request));
+  return internal::MakeTracedStreamRange<
+      google::cloud::cpp::compute::v1::XpnResourceId>(std::move(span),
+                                                      std::move(sr));
 }
 
 StreamRange<google::cloud::cpp::compute::v1::Project>

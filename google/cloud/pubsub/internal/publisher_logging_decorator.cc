@@ -17,7 +17,12 @@
 // source: google/pubsub/v1/pubsub.proto
 
 #include "google/cloud/pubsub/internal/publisher_logging_decorator.h"
+#include "google/cloud/internal/async_read_write_stream_logging.h"
+#include "google/cloud/internal/async_streaming_read_rpc_logging.h"
+#include "google/cloud/internal/async_streaming_write_rpc_logging.h"
 #include "google/cloud/internal/log_wrapper.h"
+#include "google/cloud/internal/streaming_read_rpc_logging.h"
+#include "google/cloud/internal/streaming_write_rpc_logging.h"
 #include "google/cloud/status_or.h"
 #include "google/pubsub/v1/pubsub.grpc.pb.h"
 #include <memory>
@@ -35,8 +40,12 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 PublisherLogging::PublisherLogging(std::shared_ptr<PublisherStub> child,
                                    TracingOptions tracing_options,
-                                   std::set<std::string> const&)
-    : child_(std::move(child)), tracing_options_(std::move(tracing_options)) {}
+                                   std::set<std::string> const& components)
+    : child_(std::move(child)),
+      tracing_options_(std::move(tracing_options)),
+      stream_logging_(components.find("rpc-streams") != components.end()) {
+  (void)stream_logging_;
+}
 
 StatusOr<google::pubsub::v1::Topic> PublisherLogging::CreateTopic(
     grpc::ClientContext& context, Options const& options,
@@ -184,7 +193,7 @@ PublisherLogging::AsyncPublish(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::pubsub::v1::PublishRequest const& request) {
+             google::pubsub::v1::PublishRequest const& request) mutable {
         return child_->AsyncPublish(cq, std::move(context), std::move(options),
                                     request);
       },

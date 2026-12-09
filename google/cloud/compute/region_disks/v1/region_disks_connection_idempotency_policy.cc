@@ -119,7 +119,7 @@ Idempotency RegionDisksConnectionIdempotencyPolicy::StopGroupAsyncReplication(
 Idempotency RegionDisksConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_disks::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency RegionDisksConnectionIdempotencyPolicy::UpdateDisk(

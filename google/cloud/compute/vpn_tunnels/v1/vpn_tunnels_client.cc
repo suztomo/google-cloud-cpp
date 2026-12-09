@@ -17,7 +17,9 @@
 // source: google/cloud/compute/vpn_tunnels/v1/vpn_tunnels.proto
 
 #include "google/cloud/compute/vpn_tunnels/v1/vpn_tunnels_client.h"
+#include "google/cloud/compute/vpn_tunnels/v1/vpn_tunnels_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

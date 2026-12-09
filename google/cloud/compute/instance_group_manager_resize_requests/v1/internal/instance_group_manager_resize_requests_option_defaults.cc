@@ -22,6 +22,9 @@
 #include "google/cloud/compute/instance_group_manager_resize_requests/v1/instance_group_manager_resize_requests_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -33,21 +36,19 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options InstanceGroupManagerResizeRequestsDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options),
       "GOOGLE_CLOUD_CPP_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_instance_group_manager_resize_requests_v1::
                        InstanceGroupManagerResizeRequestsRetryPolicyOption>()) {
     options.set<compute_instance_group_manager_resize_requests_v1::
                     InstanceGroupManagerResizeRequestsRetryPolicyOption>(
         compute_instance_group_manager_resize_requests_v1::
             InstanceGroupManagerResizeRequestsLimitedTimeRetryPolicy(
-                std::chrono::minutes(10))
+                std::chrono::minutes(30))
                 .clone());
   }
   if (!options

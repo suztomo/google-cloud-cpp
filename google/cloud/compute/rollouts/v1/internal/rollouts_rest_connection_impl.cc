@@ -17,9 +17,9 @@
 // source: google/cloud/compute/rollouts/v1/rollouts.proto
 
 #include "google/cloud/compute/rollouts/v1/internal/rollouts_rest_connection_impl.h"
-#include "google/cloud/compute/rollouts/v1/internal/rollouts_rest_stub_factory.h"
+#include "google/cloud/compute/rollouts/v1/internal/rollouts_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -42,7 +42,6 @@ RolloutsRestConnectionImpl::RolloutsRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(std::move(options),
                                       RolloutsConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Advance(
     google::cloud::cpp::compute::rollouts::v1::AdvanceRequest const& request) {
@@ -90,14 +89,14 @@ RolloutsRestConnectionImpl::Advance(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -116,7 +115,6 @@ RolloutsRestConnectionImpl::Advance(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Advance(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -155,21 +153,18 @@ RolloutsRestConnectionImpl::Advance(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Cancel(
     google::cloud::cpp::compute::rollouts::v1::CancelRequest const& request) {
@@ -217,14 +212,14 @@ RolloutsRestConnectionImpl::Cancel(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -243,7 +238,6 @@ RolloutsRestConnectionImpl::Cancel(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Cancel(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -282,21 +276,18 @@ RolloutsRestConnectionImpl::Cancel(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::DeleteRollout(
     google::cloud::cpp::compute::rollouts::v1::DeleteRolloutRequest const&
@@ -345,14 +336,14 @@ RolloutsRestConnectionImpl::DeleteRollout(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -373,7 +364,6 @@ RolloutsRestConnectionImpl::DeleteRollout(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::DeleteRollout(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -412,18 +402,16 @@ RolloutsRestConnectionImpl::DeleteRollout(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -478,7 +466,6 @@ RolloutsRestConnectionImpl::ListRollouts(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Pause(
     google::cloud::cpp::compute::rollouts::v1::PauseRequest const& request) {
@@ -526,14 +513,14 @@ RolloutsRestConnectionImpl::Pause(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -552,7 +539,6 @@ RolloutsRestConnectionImpl::Pause(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Pause(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -591,21 +577,18 @@ RolloutsRestConnectionImpl::Pause(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Resume(
     google::cloud::cpp::compute::rollouts::v1::ResumeRequest const& request) {
@@ -653,14 +636,14 @@ RolloutsRestConnectionImpl::Resume(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -679,7 +662,6 @@ RolloutsRestConnectionImpl::Resume(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RolloutsRestConnectionImpl::Resume(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -718,18 +700,16 @@ RolloutsRestConnectionImpl::Resume(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 

@@ -80,7 +80,7 @@ Idempotency NodeTemplatesConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency NodeTemplatesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::node_templates::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<NodeTemplatesConnectionIdempotencyPolicy>

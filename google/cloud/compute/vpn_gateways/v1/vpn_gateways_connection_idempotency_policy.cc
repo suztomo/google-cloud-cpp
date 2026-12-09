@@ -77,7 +77,7 @@ Idempotency VpnGatewaysConnectionIdempotencyPolicy::SetLabels(
 Idempotency VpnGatewaysConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::vpn_gateways::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<VpnGatewaysConnectionIdempotencyPolicy>

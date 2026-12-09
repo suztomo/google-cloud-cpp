@@ -17,7 +17,6 @@
 // source: google/cloud/secretmanager/v1/service.proto
 
 #include "google/cloud/secretmanager/v1/internal/secret_manager_stub_factory.h"
-#include "google/cloud/location/locations.grpc.pb.h"
 #include "google/cloud/secretmanager/v1/internal/secret_manager_auth_decorator.h"
 #include "google/cloud/secretmanager/v1/internal/secret_manager_logging_decorator.h"
 #include "google/cloud/secretmanager/v1/internal/secret_manager_metadata_decorator.h"

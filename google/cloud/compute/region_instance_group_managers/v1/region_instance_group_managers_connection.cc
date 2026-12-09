@@ -236,12 +236,12 @@ RegionInstanceGroupManagersConnection::ListErrors(
       google::cloud::cpp::compute::v1::InstanceManagedByIgmError>>();
 }
 
-StatusOr<google::cloud::cpp::compute::v1::
-             RegionInstanceGroupManagersListInstancesResponse>
+StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
 RegionInstanceGroupManagersConnection::ListManagedInstances(
     google::cloud::cpp::compute::region_instance_group_managers::v1::
-        ListManagedInstancesRequest const&) {
-  return Status(StatusCode::kUnimplemented, "not implemented");
+        ListManagedInstancesRequest) {  // NOLINT(performance-unnecessary-value-param)
+  return google::cloud::internal::MakeUnimplementedPaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>>();
 }
 
 StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>

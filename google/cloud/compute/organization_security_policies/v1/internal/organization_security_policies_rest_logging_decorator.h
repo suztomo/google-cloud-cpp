@@ -20,11 +20,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ORGANIZATION_SECURITY_POLICIES_V1_INTERNAL_ORGANIZATION_SECURITY_POLICIES_REST_LOGGING_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ORGANIZATION_SECURITY_POLICIES_V1_INTERNAL_ORGANIZATION_SECURITY_POLICIES_REST_LOGGING_DECORATOR_H
 
-#include "google/cloud/compute/global_organization_operations/v1/global_organization_operations.pb.h"
 #include "google/cloud/compute/organization_security_policies/v1/internal/organization_security_policies_rest_stub.h"
-#include "google/cloud/compute/organization_security_policies/v1/organization_security_policies.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

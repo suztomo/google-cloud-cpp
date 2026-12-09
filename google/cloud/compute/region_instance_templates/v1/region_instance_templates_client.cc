@@ -18,7 +18,9 @@
 // google/cloud/compute/region_instance_templates/v1/region_instance_templates.proto
 
 #include "google/cloud/compute/region_instance_templates/v1/region_instance_templates_client.h"
+#include "google/cloud/compute/region_instance_templates/v1/region_instance_templates_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -18,9 +18,9 @@
 // google/cloud/compute/instance_group_managers/v1/instance_group_managers.proto
 
 #include "google/cloud/compute/instance_group_managers/v1/internal/instance_group_managers_rest_connection_impl.h"
-#include "google/cloud/compute/instance_group_managers/v1/internal/instance_group_managers_rest_stub_factory.h"
+#include "google/cloud/compute/instance_group_managers/v1/internal/instance_group_managers_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -46,7 +46,6 @@ InstanceGroupManagersRestConnectionImpl::
       stub_(std::move(stub)),
       options_(internal::MergeOptions(
           std::move(options), InstanceGroupManagersConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::AbandonInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -94,16 +93,16 @@ InstanceGroupManagersRestConnectionImpl::AbandonInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -122,7 +121,6 @@ InstanceGroupManagersRestConnectionImpl::AbandonInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::AbandonInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -161,20 +159,18 @@ InstanceGroupManagersRestConnectionImpl::AbandonInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -224,7 +220,6 @@ InstanceGroupManagersRestConnectionImpl::AggregatedListInstanceGroupManagers(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::ApplyUpdatesToInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -272,16 +267,16 @@ InstanceGroupManagersRestConnectionImpl::ApplyUpdatesToInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -300,7 +295,6 @@ InstanceGroupManagersRestConnectionImpl::ApplyUpdatesToInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::ApplyUpdatesToInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -339,23 +333,20 @@ InstanceGroupManagersRestConnectionImpl::ApplyUpdatesToInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::CreateInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -403,16 +394,16 @@ InstanceGroupManagersRestConnectionImpl::CreateInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -431,7 +422,6 @@ InstanceGroupManagersRestConnectionImpl::CreateInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::CreateInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -470,23 +460,20 @@ InstanceGroupManagersRestConnectionImpl::CreateInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::DeleteInstanceGroupManager(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -534,16 +521,16 @@ InstanceGroupManagersRestConnectionImpl::DeleteInstanceGroupManager(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -563,7 +550,6 @@ InstanceGroupManagersRestConnectionImpl::DeleteInstanceGroupManager(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::DeleteInstanceGroupManager(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -602,23 +588,20 @@ InstanceGroupManagersRestConnectionImpl::DeleteInstanceGroupManager(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::DeleteInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -666,16 +649,16 @@ InstanceGroupManagersRestConnectionImpl::DeleteInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -694,7 +677,6 @@ InstanceGroupManagersRestConnectionImpl::DeleteInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::DeleteInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -733,23 +715,20 @@ InstanceGroupManagersRestConnectionImpl::DeleteInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::DeletePerInstanceConfigs(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -797,16 +776,16 @@ InstanceGroupManagersRestConnectionImpl::DeletePerInstanceConfigs(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -825,7 +804,6 @@ InstanceGroupManagersRestConnectionImpl::DeletePerInstanceConfigs(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::DeletePerInstanceConfigs(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -864,20 +842,18 @@ InstanceGroupManagersRestConnectionImpl::DeletePerInstanceConfigs(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -896,7 +872,6 @@ InstanceGroupManagersRestConnectionImpl::GetInstanceGroupManager(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::InsertInstanceGroupManager(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -944,16 +919,16 @@ InstanceGroupManagersRestConnectionImpl::InsertInstanceGroupManager(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -973,7 +948,6 @@ InstanceGroupManagersRestConnectionImpl::InsertInstanceGroupManager(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::InsertInstanceGroupManager(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1012,20 +986,18 @@ InstanceGroupManagersRestConnectionImpl::InsertInstanceGroupManager(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -1108,21 +1080,44 @@ InstanceGroupManagersRestConnectionImpl::ListErrors(
       });
 }
 
-StatusOr<google::cloud::cpp::compute::v1::
-             InstanceGroupManagersListManagedInstancesResponse>
+StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
 InstanceGroupManagersRestConnectionImpl::ListManagedInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
-        ListManagedInstancesRequest const& request) {
+        ListManagedInstancesRequest request) {
+  request.clear_page_token();
   auto current = google::cloud::internal::SaveCurrentOptions();
-  return google::cloud::rest_internal::RestRetryLoop(
-      retry_policy(*current), backoff_policy(*current),
-      idempotency_policy(*current)->ListManagedInstances(request),
-      [this](rest_internal::RestContext& rest_context, Options const& options,
-             google::cloud::cpp::compute::instance_group_managers::v1::
-                 ListManagedInstancesRequest const& request) {
-        return stub_->ListManagedInstances(rest_context, options, request);
+  auto idempotency =
+      idempotency_policy(*current)->ListManagedInstances(request);
+  char const* function_name = __func__;
+  return google::cloud::internal::MakePaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>>(
+      current, std::move(request),
+      [idempotency, function_name, stub = stub_,
+       retry = std::shared_ptr<compute_instance_group_managers_v1::
+                                   InstanceGroupManagersRetryPolicy>(
+           retry_policy(*current)),
+       backoff = std::shared_ptr<BackoffPolicy>(backoff_policy(*current))](
+          Options const& options,
+          google::cloud::cpp::compute::instance_group_managers::v1::
+              ListManagedInstancesRequest const& r) {
+        return google::cloud::rest_internal::RestRetryLoop(
+            retry->clone(), backoff->clone(), idempotency,
+            [stub](rest_internal::RestContext& rest_context,
+                   Options const& options,
+                   google::cloud::cpp::compute::instance_group_managers::v1::
+                       ListManagedInstancesRequest const& request) {
+              return stub->ListManagedInstances(rest_context, options, request);
+            },
+            options, r, function_name);
       },
-      *current, request, __func__);
+      [](google::cloud::cpp::compute::v1::
+             InstanceGroupManagersListManagedInstancesResponse r) {
+        std::vector<google::cloud::cpp::compute::v1::ManagedInstance> result(
+            r.managed_instances().size());
+        auto& messages = *r.mutable_managed_instances();
+        std::move(messages.begin(), messages.end(), result.begin());
+        return result;
+      });
 }
 
 StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
@@ -1165,7 +1160,6 @@ InstanceGroupManagersRestConnectionImpl::ListPerInstanceConfigs(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::PatchInstanceGroupManager(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1213,16 +1207,16 @@ InstanceGroupManagersRestConnectionImpl::PatchInstanceGroupManager(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1241,7 +1235,6 @@ InstanceGroupManagersRestConnectionImpl::PatchInstanceGroupManager(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::PatchInstanceGroupManager(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1280,23 +1273,20 @@ InstanceGroupManagersRestConnectionImpl::PatchInstanceGroupManager(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::PatchPerInstanceConfigs(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1344,16 +1334,16 @@ InstanceGroupManagersRestConnectionImpl::PatchPerInstanceConfigs(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1372,7 +1362,6 @@ InstanceGroupManagersRestConnectionImpl::PatchPerInstanceConfigs(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::PatchPerInstanceConfigs(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1411,23 +1400,20 @@ InstanceGroupManagersRestConnectionImpl::PatchPerInstanceConfigs(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::RecreateInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1475,16 +1461,16 @@ InstanceGroupManagersRestConnectionImpl::RecreateInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1503,7 +1489,6 @@ InstanceGroupManagersRestConnectionImpl::RecreateInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::RecreateInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1542,23 +1527,20 @@ InstanceGroupManagersRestConnectionImpl::RecreateInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::Resize(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1606,16 +1588,16 @@ InstanceGroupManagersRestConnectionImpl::Resize(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1634,7 +1616,6 @@ InstanceGroupManagersRestConnectionImpl::Resize(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::Resize(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1673,23 +1654,20 @@ InstanceGroupManagersRestConnectionImpl::Resize(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::ResumeInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1737,16 +1715,16 @@ InstanceGroupManagersRestConnectionImpl::ResumeInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1765,7 +1743,6 @@ InstanceGroupManagersRestConnectionImpl::ResumeInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::ResumeInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1804,23 +1781,20 @@ InstanceGroupManagersRestConnectionImpl::ResumeInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::SetInstanceTemplate(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1868,16 +1842,16 @@ InstanceGroupManagersRestConnectionImpl::SetInstanceTemplate(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -1896,7 +1870,6 @@ InstanceGroupManagersRestConnectionImpl::SetInstanceTemplate(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::SetInstanceTemplate(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1935,23 +1908,20 @@ InstanceGroupManagersRestConnectionImpl::SetInstanceTemplate(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::SetTargetPools(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -1999,16 +1969,16 @@ InstanceGroupManagersRestConnectionImpl::SetTargetPools(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -2027,7 +1997,6 @@ InstanceGroupManagersRestConnectionImpl::SetTargetPools(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::SetTargetPools(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -2066,23 +2035,20 @@ InstanceGroupManagersRestConnectionImpl::SetTargetPools(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::StartInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -2130,16 +2096,16 @@ InstanceGroupManagersRestConnectionImpl::StartInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -2158,7 +2124,6 @@ InstanceGroupManagersRestConnectionImpl::StartInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::StartInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -2197,23 +2162,20 @@ InstanceGroupManagersRestConnectionImpl::StartInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::StopInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -2261,16 +2223,16 @@ InstanceGroupManagersRestConnectionImpl::StopInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -2289,7 +2251,6 @@ InstanceGroupManagersRestConnectionImpl::StopInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::StopInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -2328,23 +2289,20 @@ InstanceGroupManagersRestConnectionImpl::StopInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::SuspendInstances(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -2392,16 +2350,16 @@ InstanceGroupManagersRestConnectionImpl::SuspendInstances(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -2420,7 +2378,6 @@ InstanceGroupManagersRestConnectionImpl::SuspendInstances(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::SuspendInstances(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -2459,23 +2416,20 @@ InstanceGroupManagersRestConnectionImpl::SuspendInstances(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::UpdatePerInstanceConfigs(
     google::cloud::cpp::compute::instance_group_managers::v1::
@@ -2523,16 +2477,16 @@ InstanceGroupManagersRestConnectionImpl::UpdatePerInstanceConfigs(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -2551,7 +2505,6 @@ InstanceGroupManagersRestConnectionImpl::UpdatePerInstanceConfigs(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 InstanceGroupManagersRestConnectionImpl::UpdatePerInstanceConfigs(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -2590,20 +2543,18 @@ InstanceGroupManagersRestConnectionImpl::UpdatePerInstanceConfigs(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 

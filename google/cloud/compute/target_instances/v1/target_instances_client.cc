@@ -17,7 +17,9 @@
 // source: google/cloud/compute/target_instances/v1/target_instances.proto
 
 #include "google/cloud/compute/target_instances/v1/target_instances_client.h"
+#include "google/cloud/compute/target_instances/v1/target_instances_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

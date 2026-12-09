@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_url_maps/v1/region_url_maps.proto
 
 #include "google/cloud/compute/region_url_maps/v1/region_url_maps_client.h"
+#include "google/cloud/compute/region_url_maps/v1/region_url_maps_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

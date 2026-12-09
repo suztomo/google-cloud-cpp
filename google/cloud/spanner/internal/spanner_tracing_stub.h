@@ -43,7 +43,7 @@ class SpannerTracingStub : public SpannerStub {
       std::shared_ptr<SpannerStub> child,
       std::function<void(opentelemetry::trace::Span&,
                          spanner_internal::OperationContext const&)>
-          op_ctx_fn);
+          op_ctx_fn = nullptr);
 
   StatusOr<google::spanner::v1::Session> CreateSession(
       grpc::ClientContext& context, Options const& options,
@@ -181,7 +181,6 @@ std::shared_ptr<SpannerStub> MakeSpannerTracingStub(
     std::function<void(opentelemetry::trace::Span&,
                        spanner_internal::OperationContext const&)>
         op_ctx_fn);
-
 std::shared_ptr<SpannerStub> MakeSpannerTracingStub(
     std::shared_ptr<SpannerStub> stub);
 

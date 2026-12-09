@@ -82,7 +82,7 @@ Idempotency
 RegionHealthAggregationPoliciesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_health_aggregation_policies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionHealthAggregationPoliciesConnectionIdempotencyPolicy>

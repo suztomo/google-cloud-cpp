@@ -25,7 +25,6 @@
 #include "google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers_connection.h"
 #include "google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers_connection_idempotency_policy.h"
 #include "google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers_options.h"
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"
@@ -159,11 +158,10 @@ class RegionInstanceGroupManagersRestConnectionImpl
   ListErrors(google::cloud::cpp::compute::region_instance_group_managers::v1::
                  ListErrorsRequest request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::
-               RegionInstanceGroupManagersListInstancesResponse>
+  StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
   ListManagedInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
-          ListManagedInstancesRequest const& request) override;
+          ListManagedInstancesRequest request) override;
 
   StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
   ListPerInstanceConfigs(

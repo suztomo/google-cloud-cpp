@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct LicenseCodesRetryPolicyOption {
   using Type = std::shared_ptr<LicenseCodesRetryPolicy>;
@@ -42,8 +40,6 @@ struct LicenseCodesRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct LicenseCodesBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct LicenseCodesBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct LicenseCodesConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<LicenseCodesConnectionIdempotencyPolicy>;
@@ -60,8 +54,6 @@ struct LicenseCodesConnectionIdempotencyPolicyOption {
 
 /**
  * The options applicable to LicenseCodes.
- *
- * @ingroup google-cloud-compute-options
  */
 using LicenseCodesPolicyOptionList =
     OptionList<LicenseCodesRetryPolicyOption, LicenseCodesBackoffPolicyOption,

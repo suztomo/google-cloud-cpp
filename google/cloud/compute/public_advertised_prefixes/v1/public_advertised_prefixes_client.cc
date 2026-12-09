@@ -18,7 +18,9 @@
 // google/cloud/compute/public_advertised_prefixes/v1/public_advertised_prefixes.proto
 
 #include "google/cloud/compute/public_advertised_prefixes/v1/public_advertised_prefixes_client.h"
+#include "google/cloud/compute/public_advertised_prefixes/v1/public_advertised_prefixes_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

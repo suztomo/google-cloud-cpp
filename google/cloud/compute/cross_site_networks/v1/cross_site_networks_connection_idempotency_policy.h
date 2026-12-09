@@ -20,6 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_CROSS_SITE_NETWORKS_V1_CROSS_SITE_NETWORKS_CONNECTION_IDEMPOTENCY_POLICY_H
 
 #include "google/cloud/compute/cross_site_networks/v1/cross_site_networks.pb.h"
+#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/idempotency.h"
 #include "google/cloud/version.h"
 #include <memory>

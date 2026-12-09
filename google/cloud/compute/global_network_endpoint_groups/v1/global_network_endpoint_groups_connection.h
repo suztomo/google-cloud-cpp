@@ -23,6 +23,7 @@
 #include "google/cloud/compute/global_network_endpoint_groups/v1/global_network_endpoint_groups.pb.h"
 #include "google/cloud/compute/global_network_endpoint_groups/v1/global_network_endpoint_groups_connection_idempotency_policy.h"
 #include "google/cloud/compute/global_network_endpoint_groups/v1/internal/global_network_endpoint_groups_retry_traits.h"
+#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/future.h"
 #include "google/cloud/internal/retry_policy_impl.h"
@@ -55,20 +56,10 @@ class GlobalNetworkEndpointGroupsRetryPolicy
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - More than a prescribed number of transient failures is detected.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class GlobalNetworkEndpointGroupsLimitedErrorCountRetryPolicy
     : public GlobalNetworkEndpointGroupsRetryPolicy {
  public:
-  /**
-   * Create an instance that tolerates up to @p maximum_failures transient
-   * errors.
-   *
-   * @note Disable the retry loop by providing an instance of this policy with
-   *     @p maximum_failures == 0.
-   */
   explicit GlobalNetworkEndpointGroupsLimitedErrorCountRetryPolicy(
       int maximum_failures)
       : impl_(maximum_failures) {}
@@ -116,33 +107,10 @@ class GlobalNetworkEndpointGroupsLimitedErrorCountRetryPolicy
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - The elapsed time in the retry loop exceeds a prescribed duration.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class GlobalNetworkEndpointGroupsLimitedTimeRetryPolicy
     : public GlobalNetworkEndpointGroupsRetryPolicy {
  public:
-  /**
-   * Constructor given a `std::chrono::duration<>` object.
-   *
-   * @tparam DurationRep a placeholder to match the `Rep` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the underlying
-   *     arithmetic type used to store the number of ticks. For our purposes it
-   *     is simply a formal parameter.
-   * @tparam DurationPeriod a placeholder to match the `Period` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the length of the
-   *     tick in seconds, expressed as a `std::ratio<>`. For our purposes it is
-   *     simply a formal parameter.
-   * @param maximum_duration the maximum time allowed before the policy expires.
-   *     While the application can express this time in any units they desire,
-   *     the class truncates to milliseconds.
-   *
-   * @see https://en.cppreference.com/w/cpp/chrono/duration for more information
-   *     about `std::chrono::duration`.
-   */
   template <typename DurationRep, typename DurationPeriod>
   explicit GlobalNetworkEndpointGroupsLimitedTimeRetryPolicy(
       std::chrono::duration<DurationRep, DurationPeriod> maximum_duration)
@@ -187,17 +155,6 @@ class GlobalNetworkEndpointGroupsLimitedTimeRetryPolicy
 /**
  * The `GlobalNetworkEndpointGroupsConnection` object for
  * `GlobalNetworkEndpointGroupsClient`.
- *
- * This interface defines virtual methods for each of the user-facing overload
- * sets in `GlobalNetworkEndpointGroupsClient`. This allows users to inject
- * custom behavior (e.g., with a Google Mock object) when writing tests that use
- * objects of type `GlobalNetworkEndpointGroupsClient`.
- *
- * To create a concrete instance, see
- * `MakeGlobalNetworkEndpointGroupsConnection()`.
- *
- * For mocking, see
- * `compute_global_network_endpoint_groups_v1_mocks::MockGlobalNetworkEndpointGroupsConnection`.
  */
 class GlobalNetworkEndpointGroupsConnection {
  public:

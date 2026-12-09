@@ -22,7 +22,6 @@
 #include "google/cloud/spanner/admin/internal/instance_admin_stub.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
-#include "google/longrunning/operations.grpc.pb.h"
 #include <memory>
 #include <set>
 #include <string>
@@ -233,6 +232,7 @@ class InstanceAdminLogging : public InstanceAdminStub {
  private:
   std::shared_ptr<InstanceAdminStub> child_;
   TracingOptions tracing_options_;
+  bool stream_logging_;
 };  // InstanceAdminLogging
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

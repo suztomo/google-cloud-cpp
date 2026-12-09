@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_region_health_check_services_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options RegionHealthCheckServicesDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

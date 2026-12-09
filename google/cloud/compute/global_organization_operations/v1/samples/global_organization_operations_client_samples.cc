@@ -57,13 +57,7 @@ void SetClientUniverseDomain(std::vector<std::string> const& argv) {
   }
   //! [set-client-universe-domain]
   google::cloud::Options options;
-
-  // AddUniverseDomainOption interrogates the UnifiedCredentialsOption, if set,
-  // in the provided Options for the Universe Domain associated with the
-  // credentials and adds it to the set of Options.
-  // If no UnifiedCredentialsOption is set, GoogleDefaultCredentials are used.
   auto ud_options = google::cloud::AddUniverseDomainOption(std::move(options));
-
   if (!ud_options.ok()) throw std::move(ud_options).status();
   auto ud_client = google::cloud::compute_global_organization_operations_v1::
       GlobalOrganizationOperationsClient(
@@ -112,15 +106,10 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
                   .clone());
   auto connection = google::cloud::compute_global_organization_operations_v1::
       MakeGlobalOrganizationOperationsConnectionRest(options);
-
-  // c1 and c2 share the same retry policies
   auto c1 = google::cloud::compute_global_organization_operations_v1::
       GlobalOrganizationOperationsClient(connection);
   auto c2 = google::cloud::compute_global_organization_operations_v1::
       GlobalOrganizationOperationsClient(connection);
-
-  // You can override any of the policies in a new client. This new client
-  // will share the policies from c1 (or c2) *except* for the retry policy.
   auto c3 = google::cloud::compute_global_organization_operations_v1::
       GlobalOrganizationOperationsClient(
           connection,
@@ -131,11 +120,6 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
                       GlobalOrganizationOperationsLimitedTimeRetryPolicy(
                           std::chrono::minutes(5))
                           .clone()));
-
-  // You can also override the policies in a single call:
-  // c3.SomeRpc(..., google::cloud::Options{}
-  //     .set<google::cloud::compute_global_organization_operations_v1::GlobalOrganizationOperationsRetryPolicyOption>(
-  //       google::cloud::compute_global_organization_operations_v1::GlobalOrganizationOperationsLimitedErrorCountRetryPolicy(10).clone()));
   //! [set-retry-policy]
 }
 
@@ -146,7 +130,7 @@ void WithServiceAccount(std::vector<std::string> const& argv) {
   //! [with-service-account]
   [](std::string const& keyfile) {
     auto is = std::ifstream(keyfile);
-    is.exceptions(std::ios::badbit);  // Minimal error handling in examples
+    is.exceptions(std::ios::badbit);
     auto contents = std::string(std::istreambuf_iterator<char>(is.rdbuf()), {});
     auto options =
         google::cloud::Options{}.set<google::cloud::UnifiedCredentialsOption>(

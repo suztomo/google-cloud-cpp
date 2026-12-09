@@ -67,7 +67,7 @@ Idempotency LicensesConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency LicensesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::licenses::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency LicensesConnectionIdempotencyPolicy::UpdateLicense(

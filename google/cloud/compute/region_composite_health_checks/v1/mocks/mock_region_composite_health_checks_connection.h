@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_COMPOSITE_HEALTH_CHECKS_V1_MOCKS_MOCK_REGION_COMPOSITE_HEALTH_CHECKS_CONNECTION_H
 
 #include "google/cloud/compute/region_composite_health_checks/v1/region_composite_health_checks_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,18 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `RegionCompositeHealthChecksConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `RegionCompositeHealthChecksClient`.
- * To do so, construct an object of type `RegionCompositeHealthChecksClient`
- * with an instance of this class. Then use the Google Test framework functions
- * to program the behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockRegionCompositeHealthChecksConnection
     : public compute_region_composite_health_checks_v1::
@@ -58,27 +46,12 @@ class MockRegionCompositeHealthChecksConnection
            AggregatedListRegionCompositeHealthChecksRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteCompositeHealthCheck(Matcher<google::cloud::cpp::compute::region_composite_health_checks::v1::DeleteCompositeHealthCheckRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteCompositeHealthCheck,
               (google::cloud::cpp::compute::region_composite_health_checks::v1::
                    DeleteCompositeHealthCheckRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteCompositeHealthCheck(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteCompositeHealthCheck,
               (NoAwaitTag,
@@ -86,15 +59,6 @@ class MockRegionCompositeHealthChecksConnection
                    DeleteCompositeHealthCheckRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteCompositeHealthCheck(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteCompositeHealthCheck,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -113,27 +77,12 @@ class MockRegionCompositeHealthChecksConnection
            GetHealthRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertCompositeHealthCheck(Matcher<google::cloud::cpp::compute::region_composite_health_checks::v1::InsertCompositeHealthCheckRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertCompositeHealthCheck,
               (google::cloud::cpp::compute::region_composite_health_checks::v1::
                    InsertCompositeHealthCheckRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertCompositeHealthCheck(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertCompositeHealthCheck,
               (NoAwaitTag,
@@ -141,15 +90,6 @@ class MockRegionCompositeHealthChecksConnection
                    InsertCompositeHealthCheckRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertCompositeHealthCheck(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertCompositeHealthCheck,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -162,27 +102,12 @@ class MockRegionCompositeHealthChecksConnection
            ListRegionCompositeHealthChecksRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchCompositeHealthCheck(Matcher<google::cloud::cpp::compute::region_composite_health_checks::v1::PatchCompositeHealthCheckRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchCompositeHealthCheck,
               (google::cloud::cpp::compute::region_composite_health_checks::v1::
                    PatchCompositeHealthCheckRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchCompositeHealthCheck(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchCompositeHealthCheck,
               (NoAwaitTag,
@@ -190,15 +115,6 @@ class MockRegionCompositeHealthChecksConnection
                    PatchCompositeHealthCheckRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchCompositeHealthCheck(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchCompositeHealthCheck,
               (google::cloud::cpp::compute::v1::Operation const& operation),

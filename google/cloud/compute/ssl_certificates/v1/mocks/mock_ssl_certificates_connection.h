@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_SSL_CERTIFICATES_V1_MOCKS_MOCK_SSL_CERTIFICATES_CONNECTION_H
 
 #include "google/cloud/compute/ssl_certificates/v1/ssl_certificates_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `SslCertificatesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `SslCertificatesClient`. To do so,
- * construct an object of type `SslCertificatesClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockSslCertificatesConnection
     : public compute_ssl_certificates_v1::SslCertificatesConnection {
@@ -55,42 +43,18 @@ class MockSslCertificatesConnection
            AggregatedListSslCertificatesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteSslCertificate(Matcher<google::cloud::cpp::compute::ssl_certificates::v1::DeleteSslCertificateRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteSslCertificate,
               (google::cloud::cpp::compute::ssl_certificates::v1::
                    DeleteSslCertificateRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteSslCertificate(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteSslCertificate,
               (NoAwaitTag, google::cloud::cpp::compute::ssl_certificates::v1::
                                DeleteSslCertificateRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteSslCertificate(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteSslCertificate,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -102,42 +66,18 @@ class MockSslCertificatesConnection
                    GetSslCertificateRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertSslCertificate(Matcher<google::cloud::cpp::compute::ssl_certificates::v1::InsertSslCertificateRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertSslCertificate,
               (google::cloud::cpp::compute::ssl_certificates::v1::
                    InsertSslCertificateRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertSslCertificate(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertSslCertificate,
               (NoAwaitTag, google::cloud::cpp::compute::ssl_certificates::v1::
                                InsertSslCertificateRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertSslCertificate(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertSslCertificate,
               (google::cloud::cpp::compute::v1::Operation const& operation),

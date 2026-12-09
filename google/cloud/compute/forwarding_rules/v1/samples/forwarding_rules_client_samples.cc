@@ -22,7 +22,6 @@
 #include "google/cloud/common_options.h"
 #include "google/cloud/credentials.h"
 #include "google/cloud/internal/getenv.h"
-#include "google/cloud/polling_policy.h"
 #include "google/cloud/testing_util/example_driver.h"
 #include "google/cloud/universe_domain.h"
 #include <fstream>
@@ -32,7 +31,6 @@
 
 // clang-format off
 // main-dox-marker: compute_forwarding_rules_v1::ForwardingRulesClient
-// lro-marker: true
 // clang-format on
 namespace {
 
@@ -58,13 +56,7 @@ void SetClientUniverseDomain(std::vector<std::string> const& argv) {
   }
   //! [set-client-universe-domain]
   google::cloud::Options options;
-
-  // AddUniverseDomainOption interrogates the UnifiedCredentialsOption, if set,
-  // in the provided Options for the Universe Domain associated with the
-  // credentials and adds it to the set of Options.
-  // If no UnifiedCredentialsOption is set, GoogleDefaultCredentials are used.
   auto ud_options = google::cloud::AddUniverseDomainOption(std::move(options));
-
   if (!ud_options.ok()) throw std::move(ud_options).status();
   auto ud_client =
       google::cloud::compute_forwarding_rules_v1::ForwardingRulesClient(
@@ -111,15 +103,10 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
                              .clone());
   auto connection = google::cloud::compute_forwarding_rules_v1::
       MakeForwardingRulesConnectionRest(options);
-
-  // c1 and c2 share the same retry policies
   auto c1 = google::cloud::compute_forwarding_rules_v1::ForwardingRulesClient(
       connection);
   auto c2 = google::cloud::compute_forwarding_rules_v1::ForwardingRulesClient(
       connection);
-
-  // You can override any of the policies in a new client. This new client
-  // will share the policies from c1 (or c2) *except* for the retry policy.
   auto c3 = google::cloud::compute_forwarding_rules_v1::ForwardingRulesClient(
       connection,
       google::cloud::Options{}
@@ -128,55 +115,7 @@ void SetRetryPolicy(std::vector<std::string> const& argv) {
               google::cloud::compute_forwarding_rules_v1::
                   ForwardingRulesLimitedTimeRetryPolicy(std::chrono::minutes(5))
                       .clone()));
-
-  // You can also override the policies in a single call:
-  // c3.SomeRpc(..., google::cloud::Options{}
-  //     .set<google::cloud::compute_forwarding_rules_v1::ForwardingRulesRetryPolicyOption>(
-  //       google::cloud::compute_forwarding_rules_v1::ForwardingRulesLimitedErrorCountRetryPolicy(10).clone()));
   //! [set-retry-policy]
-}
-
-void SetPollingPolicy(std::vector<std::string> const& argv) {
-  if (!argv.empty()) {
-    throw google::cloud::testing_util::Usage{"set-client-policy-policy"};
-  }
-  //! [set-polling-policy]
-
-  // The polling policy controls how the client waits for long-running
-  // operations. `GenericPollingPolicy<>` combines existing policies.
-  // In this case, keep polling until the operation completes (with success
-  // or error) or 45 minutes, whichever happens first. Initially pause for
-  // 10 seconds between polling requests, increasing the pause by a factor
-  // of 4 until it becomes 2 minutes.
-  auto options =
-      google::cloud::Options{}
-          .set<google::cloud::compute_forwarding_rules_v1::
-                   ForwardingRulesPollingPolicyOption>(
-              google::cloud::GenericPollingPolicy<
-                  google::cloud::compute_forwarding_rules_v1::
-                      ForwardingRulesRetryPolicyOption::Type,
-                  google::cloud::compute_forwarding_rules_v1::
-                      ForwardingRulesBackoffPolicyOption::Type>(
-                  google::cloud::compute_forwarding_rules_v1::
-                      ForwardingRulesLimitedTimeRetryPolicy(
-                          /*maximum_duration=*/std::chrono::minutes(45))
-                          .clone(),
-                  google::cloud::ExponentialBackoffPolicy(
-                      /*initial_delay=*/std::chrono::seconds(10),
-                      /*maximum_delay=*/std::chrono::minutes(2),
-                      /*scaling=*/4.0)
-                      .clone())
-                  .clone());
-
-  auto connection = google::cloud::compute_forwarding_rules_v1::
-      MakeForwardingRulesConnectionRest(options);
-
-  // c1 and c2 share the same polling policies.
-  auto c1 = google::cloud::compute_forwarding_rules_v1::ForwardingRulesClient(
-      connection);
-  auto c2 = google::cloud::compute_forwarding_rules_v1::ForwardingRulesClient(
-      connection);
-  //! [set-polling-policy]
 }
 
 void WithServiceAccount(std::vector<std::string> const& argv) {
@@ -186,7 +125,7 @@ void WithServiceAccount(std::vector<std::string> const& argv) {
   //! [with-service-account]
   [](std::string const& keyfile) {
     auto is = std::ifstream(keyfile);
-    is.exceptions(std::ios::badbit);  // Minimal error handling in examples
+    is.exceptions(std::ios::badbit);
     auto contents = std::string(std::istreambuf_iterator<char>(is.rdbuf()), {});
     auto options =
         google::cloud::Options{}.set<google::cloud::UnifiedCredentialsOption>(
@@ -214,9 +153,6 @@ void AutoRun(std::vector<std::string> const& argv) {
   std::cout << "\nRunning SetRetryPolicy() example" << std::endl;
   SetRetryPolicy({});
 
-  std::cout << "\nRunning SetPollingPolicy() example" << std::endl;
-  SetPollingPolicy({});
-
   std::cout << "\nRunning WithServiceAccount() example" << std::endl;
   WithServiceAccount({keyfile});
 
@@ -230,7 +166,6 @@ int main(int argc, char* argv[]) {  // NOLINT(bugprone-exception-escape)
   google::cloud::testing_util::Example example({
       {"set-client-endpoint", SetClientEndpoint},
       {"set-retry-policy", SetRetryPolicy},
-      {"set-polling-policy", SetPollingPolicy},
       {"with-service-account", WithServiceAccount},
       {"set-client-universe-domain", SetClientUniverseDomain},
       {"auto", AutoRun},

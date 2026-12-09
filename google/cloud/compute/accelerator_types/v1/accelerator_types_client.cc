@@ -17,7 +17,9 @@
 // source: google/cloud/compute/accelerator_types/v1/accelerator_types.proto
 
 #include "google/cloud/compute/accelerator_types/v1/accelerator_types_client.h"
+#include "google/cloud/compute/accelerator_types/v1/accelerator_types_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

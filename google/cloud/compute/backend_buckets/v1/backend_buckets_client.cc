@@ -17,7 +17,9 @@
 // source: google/cloud/compute/backend_buckets/v1/backend_buckets.proto
 
 #include "google/cloud/compute/backend_buckets/v1/backend_buckets_client.h"
+#include "google/cloud/compute/backend_buckets/v1/backend_buckets_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -43,7 +43,9 @@ StorageLogging::StorageLogging(std::shared_ptr<StorageStub> child,
                                std::set<std::string> const& components)
     : child_(std::move(child)),
       tracing_options_(std::move(tracing_options)),
-      stream_logging_(components.find("rpc-streams") != components.end()) {}
+      stream_logging_(components.find("rpc-streams") != components.end()) {
+  (void)stream_logging_;
+}
 
 Status StorageLogging::DeleteBucket(
     grpc::ClientContext& context, Options const& options,
@@ -210,7 +212,7 @@ StorageLogging::ReadObject(
   return google::cloud::internal::LogWrapper(
       [this](std::shared_ptr<grpc::ClientContext> context,
              Options const& options,
-             google::storage::v2::ReadObjectRequest const& request)
+             google::storage::v2::ReadObjectRequest const& request) mutable
           -> std::unique_ptr<google::cloud::internal::StreamingReadRpc<
               google::storage::v2::ReadObjectResponse>> {
         auto stream = child_->ReadObject(std::move(context), options, request);
@@ -237,7 +239,6 @@ StorageLogging::AsyncBidiReadObject(
       ::google::cloud::internal::AsyncStreamingReadWriteRpcLogging<
           google::storage::v2::BidiReadObjectRequest,
           google::storage::v2::BidiReadObjectResponse>;
-
   auto request_id = google::cloud::internal::RequestIdForLogging();
   GCP_LOG(DEBUG) << __func__ << "(" << request_id << ")";
   auto stream =
@@ -268,7 +269,6 @@ StorageLogging::WriteObject(std::shared_ptr<grpc::ClientContext> context,
   using LoggingStream = ::google::cloud::internal::StreamingWriteRpcLogging<
       google::storage::v2::WriteObjectRequest,
       google::storage::v2::WriteObjectResponse>;
-
   auto request_id = google::cloud::internal::RequestIdForLogging();
   GCP_LOG(DEBUG) << __func__ << "(" << request_id << ")";
   auto stream = child_->WriteObject(std::move(context), options);
@@ -290,7 +290,6 @@ StorageLogging::AsyncBidiWriteObject(
       ::google::cloud::internal::AsyncStreamingReadWriteRpcLogging<
           google::storage::v2::BidiWriteObjectRequest,
           google::storage::v2::BidiWriteObjectResponse>;
-
   auto request_id = google::cloud::internal::RequestIdForLogging();
   GCP_LOG(DEBUG) << __func__ << "(" << request_id << ")";
   auto stream =
@@ -368,7 +367,7 @@ future<StatusOr<google::storage::v2::Bucket>> StorageLogging::AsyncGetBucket(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::storage::v2::GetBucketRequest const& request) {
+             google::storage::v2::GetBucketRequest const& request) mutable {
         return child_->AsyncGetBucket(cq, std::move(context),
                                       std::move(options), request);
       },
@@ -386,7 +385,7 @@ StorageLogging::AsyncComposeObject(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::storage::v2::ComposeObjectRequest const& request) {
+             google::storage::v2::ComposeObjectRequest const& request) mutable {
         return child_->AsyncComposeObject(cq, std::move(context),
                                           std::move(options), request);
       },
@@ -403,7 +402,7 @@ future<Status> StorageLogging::AsyncDeleteObject(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::storage::v2::DeleteObjectRequest const& request) {
+             google::storage::v2::DeleteObjectRequest const& request) mutable {
         return child_->AsyncDeleteObject(cq, std::move(context),
                                          std::move(options), request);
       },
@@ -420,11 +419,8 @@ StorageLogging::AsyncReadObject(
     google::storage::v2::ReadObjectRequest const& request) {
   using LoggingStream = ::google::cloud::internal::AsyncStreamingReadRpcLogging<
       google::storage::v2::ReadObjectResponse>;
-
   auto request_id = google::cloud::internal::RequestIdForLogging();
-  google::cloud::internal::LogRequest(
-      __func__, request_id,
-      google::cloud::internal::DebugString(request, tracing_options_));
+  GCP_LOG(DEBUG) << __func__ << "(" << request_id << ")";
   auto stream = child_->AsyncReadObject(cq, std::move(context),
                                         std::move(options), request);
   if (stream_logging_) {
@@ -445,7 +441,6 @@ StorageLogging::AsyncWriteObject(
       ::google::cloud::internal::AsyncStreamingWriteRpcLogging<
           google::storage::v2::WriteObjectRequest,
           google::storage::v2::WriteObjectResponse>;
-
   auto request_id = google::cloud::internal::RequestIdForLogging();
   GCP_LOG(DEBUG) << __func__ << "(" << request_id << ")";
   auto stream =
@@ -467,7 +462,7 @@ StorageLogging::AsyncRewriteObject(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::storage::v2::RewriteObjectRequest const& request) {
+             google::storage::v2::RewriteObjectRequest const& request) mutable {
         return child_->AsyncRewriteObject(cq, std::move(context),
                                           std::move(options), request);
       },
@@ -485,7 +480,8 @@ StorageLogging::AsyncStartResumableWrite(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::storage::v2::StartResumableWriteRequest const& request) {
+             google::storage::v2::StartResumableWriteRequest const&
+                 request) mutable {
         return child_->AsyncStartResumableWrite(cq, std::move(context),
                                                 std::move(options), request);
       },
@@ -500,10 +496,11 @@ StorageLogging::AsyncQueryWriteStatus(
     google::cloud::internal::ImmutableOptions options,
     google::storage::v2::QueryWriteStatusRequest const& request) {
   return google::cloud::internal::LogWrapper(
-      [this](google::cloud::CompletionQueue& cq,
-             std::shared_ptr<grpc::ClientContext> context,
-             google::cloud::internal::ImmutableOptions options,
-             google::storage::v2::QueryWriteStatusRequest const& request) {
+      [this](
+          google::cloud::CompletionQueue& cq,
+          std::shared_ptr<grpc::ClientContext> context,
+          google::cloud::internal::ImmutableOptions options,
+          google::storage::v2::QueryWriteStatusRequest const& request) mutable {
         return child_->AsyncQueryWriteStatus(cq, std::move(context),
                                              std::move(options), request);
       },

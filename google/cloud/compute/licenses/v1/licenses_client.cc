@@ -17,7 +17,9 @@
 // source: google/cloud/compute/licenses/v1/licenses.proto
 
 #include "google/cloud/compute/licenses/v1/licenses_client.h"
+#include "google/cloud/compute/licenses/v1/licenses_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

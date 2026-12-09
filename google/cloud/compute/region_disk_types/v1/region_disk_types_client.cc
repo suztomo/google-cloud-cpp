@@ -17,7 +17,9 @@
 // source: google/cloud/compute/region_disk_types/v1/region_disk_types.proto
 
 #include "google/cloud/compute/region_disk_types/v1/region_disk_types_client.h"
+#include "google/cloud/compute/region_disk_types/v1/region_disk_types_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

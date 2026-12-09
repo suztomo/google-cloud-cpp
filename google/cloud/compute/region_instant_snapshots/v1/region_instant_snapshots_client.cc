@@ -18,7 +18,9 @@
 // google/cloud/compute/region_instant_snapshots/v1/region_instant_snapshots.proto
 
 #include "google/cloud/compute/region_instant_snapshots/v1/region_instant_snapshots_client.h"
+#include "google/cloud/compute/region_instant_snapshots/v1/region_instant_snapshots_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

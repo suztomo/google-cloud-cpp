@@ -75,7 +75,7 @@ Idempotency
 RegionNotificationEndpointsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_notification_endpoints::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionNotificationEndpointsConnectionIdempotencyPolicy>

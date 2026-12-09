@@ -22,6 +22,9 @@
 #include "google/cloud/compute/region_health_aggregation_policies/v1/region_health_aggregation_policies_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -33,21 +36,19 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options RegionHealthAggregationPoliciesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options),
       "GOOGLE_CLOUD_CPP_REGION_HEALTH_AGGREGATION_POLICIES_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_REGION_HEALTH_AGGREGATION_POLICIES_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_region_health_aggregation_policies_v1::
                        RegionHealthAggregationPoliciesRetryPolicyOption>()) {
     options.set<compute_region_health_aggregation_policies_v1::
                     RegionHealthAggregationPoliciesRetryPolicyOption>(
         compute_region_health_aggregation_policies_v1::
             RegionHealthAggregationPoliciesLimitedTimeRetryPolicy(
-                std::chrono::minutes(10))
+                std::chrono::minutes(30))
                 .clone());
   }
   if (!options.has<compute_region_health_aggregation_policies_v1::

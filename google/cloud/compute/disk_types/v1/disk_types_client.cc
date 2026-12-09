@@ -17,7 +17,9 @@
 // source: google/cloud/compute/disk_types/v1/disk_types.proto
 
 #include "google/cloud/compute/disk_types/v1/disk_types_client.h"
+#include "google/cloud/compute/disk_types/v1/disk_types_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

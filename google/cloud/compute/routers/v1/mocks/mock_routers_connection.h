@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROUTERS_V1_MOCKS_MOCK_ROUTERS_CONNECTION_H
 
 #include "google/cloud/compute/routers/v1/routers_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `RoutersConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `RoutersClient`. To do so,
- * construct an object of type `RoutersClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
  public:
@@ -54,15 +42,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteRouter(Matcher<google::cloud::cpp::compute::routers::v1::DeleteRouterRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       DeleteRouter,
@@ -70,12 +49,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteRouter(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, DeleteRouter,
       (NoAwaitTag,
@@ -83,29 +56,11 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteRouter(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteRouter,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteNamedSet(Matcher<google::cloud::cpp::compute::routers::v1::DeleteNamedSetRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       DeleteNamedSet,
@@ -113,12 +68,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteNamedSet(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, DeleteNamedSet,
       (NoAwaitTag,
@@ -126,29 +75,11 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteNamedSet(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteNamedSet,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteRoutePolicy(Matcher<google::cloud::cpp::compute::routers::v1::DeleteRoutePolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       DeleteRoutePolicy,
@@ -156,12 +87,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteRoutePolicy(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, DeleteRoutePolicy,
       (NoAwaitTag,
@@ -169,15 +94,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteRoutePolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteRoutePolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -203,9 +119,9 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
       (override));
 
   MOCK_METHOD(
-      StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>,
+      (StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>),
       GetNatMappingInfo,
-      (google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
+      (google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest
            request),
       (override));
 
@@ -223,15 +139,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertRouter(Matcher<google::cloud::cpp::compute::routers::v1::InsertRouterRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       InsertRouter,
@@ -239,12 +146,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertRouter(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, InsertRouter,
       (NoAwaitTag,
@@ -252,15 +153,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertRouter(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertRouter,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -272,47 +164,28 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
       (override));
 
   MOCK_METHOD(
-      StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes>,
-      ListBgpRoutes,
-      (google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-           request),
+      (StreamRange<google::cloud::cpp::compute::v1::BgpRoute>), ListBgpRoutes,
+      (google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request),
       (override));
 
   MOCK_METHOD(
-      StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets>,
-      ListNamedSets,
-      (google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-           request),
+      (StreamRange<google::cloud::cpp::compute::v1::NamedSet>), ListNamedSets,
+      (google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request),
       (override));
 
   MOCK_METHOD(
-      StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>,
+      (StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>),
       ListRoutePolicies,
-      (google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
+      (google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchRouter(Matcher<google::cloud::cpp::compute::routers::v1::PatchRouterRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>, PatchRouter,
       (google::cloud::cpp::compute::routers::v1::PatchRouterRequest const&
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchRouter(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, PatchRouter,
       (NoAwaitTag,
@@ -320,29 +193,11 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchRouter(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchRouter,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchNamedSet(Matcher<google::cloud::cpp::compute::routers::v1::PatchNamedSetRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       PatchNamedSet,
@@ -350,12 +205,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchNamedSet(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, PatchNamedSet,
       (NoAwaitTag,
@@ -363,29 +212,11 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchNamedSet(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchNamedSet,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchRoutePolicy(Matcher<google::cloud::cpp::compute::routers::v1::PatchRoutePolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       PatchRoutePolicy,
@@ -393,12 +224,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchRoutePolicy(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, PatchRoutePolicy,
       (NoAwaitTag,
@@ -406,15 +231,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchRoutePolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchRoutePolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -426,15 +242,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
       (google::cloud::cpp::compute::routers::v1::PreviewRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateRouter(Matcher<google::cloud::cpp::compute::routers::v1::UpdateRouterRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       UpdateRouter,
@@ -442,12 +249,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateRouter(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, UpdateRouter,
       (NoAwaitTag,
@@ -455,29 +256,11 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateRouter(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateRouter,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateNamedSet(Matcher<google::cloud::cpp::compute::routers::v1::UpdateNamedSetRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       UpdateNamedSet,
@@ -485,12 +268,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateNamedSet(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, UpdateNamedSet,
       (NoAwaitTag,
@@ -498,29 +275,11 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateNamedSet(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateNamedSet,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateRoutePolicy(Matcher<google::cloud::cpp::compute::routers::v1::UpdateRoutePolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       UpdateRoutePolicy,
@@ -528,12 +287,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateRoutePolicy(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, UpdateRoutePolicy,
       (NoAwaitTag,
@@ -541,15 +294,6 @@ class MockRoutersConnection : public compute_routers_v1::RoutersConnection {
            request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateRoutePolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateRoutePolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),

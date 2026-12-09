@@ -17,9 +17,9 @@
 // source: google/cloud/compute/routers/v1/routers.proto
 
 #include "google/cloud/compute/routers/v1/internal/routers_rest_connection_impl.h"
-#include "google/cloud/compute/routers/v1/internal/routers_rest_stub_factory.h"
+#include "google/cloud/compute/routers/v1/internal/routers_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -82,7 +82,6 @@ RoutersRestConnectionImpl::AggregatedListRouters(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::DeleteRouter(
     google::cloud::cpp::compute::routers::v1::DeleteRouterRequest const&
@@ -131,16 +130,16 @@ RoutersRestConnectionImpl::DeleteRouter(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -161,7 +160,6 @@ RoutersRestConnectionImpl::DeleteRouter(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::DeleteRouter(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -200,23 +198,20 @@ RoutersRestConnectionImpl::DeleteRouter(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::DeleteNamedSet(
     google::cloud::cpp::compute::routers::v1::DeleteNamedSetRequest const&
@@ -265,16 +260,16 @@ RoutersRestConnectionImpl::DeleteNamedSet(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -295,7 +290,6 @@ RoutersRestConnectionImpl::DeleteNamedSet(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::DeleteNamedSet(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -334,23 +328,20 @@ RoutersRestConnectionImpl::DeleteNamedSet(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::DeleteRoutePolicy(
     google::cloud::cpp::compute::routers::v1::DeleteRoutePolicyRequest const&
@@ -398,16 +389,16 @@ RoutersRestConnectionImpl::DeleteRoutePolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -427,7 +418,6 @@ RoutersRestConnectionImpl::DeleteRoutePolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::DeleteRoutePolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -466,20 +456,18 @@ RoutersRestConnectionImpl::DeleteRoutePolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -531,20 +519,40 @@ RoutersRestConnectionImpl::GetNatIpInfo(
       *current, request, __func__);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
 RoutersRestConnectionImpl::GetNatMappingInfo(
-    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
+    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest
         request) {
+  request.clear_page_token();
   auto current = google::cloud::internal::SaveCurrentOptions();
-  return google::cloud::rest_internal::RestRetryLoop(
-      retry_policy(*current), backoff_policy(*current),
-      idempotency_policy(*current)->GetNatMappingInfo(request),
-      [this](rest_internal::RestContext& rest_context, Options const& options,
-             google::cloud::cpp::compute::routers::v1::
-                 GetNatMappingInfoRequest const& request) {
-        return stub_->GetNatMappingInfo(rest_context, options, request);
+  auto idempotency = idempotency_policy(*current)->GetNatMappingInfo(request);
+  char const* function_name = __func__;
+  return google::cloud::internal::MakePaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>>(
+      current, std::move(request),
+      [idempotency, function_name, stub = stub_,
+       retry = std::shared_ptr<compute_routers_v1::RoutersRetryPolicy>(
+           retry_policy(*current)),
+       backoff = std::shared_ptr<BackoffPolicy>(backoff_policy(*current))](
+          Options const& options, google::cloud::cpp::compute::routers::v1::
+                                      GetNatMappingInfoRequest const& r) {
+        return google::cloud::rest_internal::RestRetryLoop(
+            retry->clone(), backoff->clone(), idempotency,
+            [stub](rest_internal::RestContext& rest_context,
+                   Options const& options,
+                   google::cloud::cpp::compute::routers::v1::
+                       GetNatMappingInfoRequest const& request) {
+              return stub->GetNatMappingInfo(rest_context, options, request);
+            },
+            options, r, function_name);
       },
-      *current, request, __func__);
+      [](google::cloud::cpp::compute::v1::VmEndpointNatMappingsList r) {
+        std::vector<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
+            result(r.result().size());
+        auto& messages = *r.mutable_result();
+        std::move(messages.begin(), messages.end(), result.begin());
+        return result;
+      });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::RoutersGetRoutePolicyResponse>
@@ -579,7 +587,6 @@ RoutersRestConnectionImpl::GetRouterStatus(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::InsertRouter(
     google::cloud::cpp::compute::routers::v1::InsertRouterRequest const&
@@ -628,16 +635,16 @@ RoutersRestConnectionImpl::InsertRouter(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -658,7 +665,6 @@ RoutersRestConnectionImpl::InsertRouter(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::InsertRouter(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -697,20 +703,18 @@ RoutersRestConnectionImpl::InsertRouter(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -750,56 +754,113 @@ RoutersRestConnectionImpl::ListRouters(
       });
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes>
+StreamRange<google::cloud::cpp::compute::v1::BgpRoute>
 RoutersRestConnectionImpl::ListBgpRoutes(
-    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-        request) {
+    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request) {
+  request.clear_page_token();
   auto current = google::cloud::internal::SaveCurrentOptions();
-  return google::cloud::rest_internal::RestRetryLoop(
-      retry_policy(*current), backoff_policy(*current),
-      idempotency_policy(*current)->ListBgpRoutes(request),
-      [this](
-          rest_internal::RestContext& rest_context, Options const& options,
+  auto idempotency = idempotency_policy(*current)->ListBgpRoutes(request);
+  char const* function_name = __func__;
+  return google::cloud::internal::MakePaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::BgpRoute>>(
+      current, std::move(request),
+      [idempotency, function_name, stub = stub_,
+       retry = std::shared_ptr<compute_routers_v1::RoutersRetryPolicy>(
+           retry_policy(*current)),
+       backoff = std::shared_ptr<BackoffPolicy>(backoff_policy(*current))](
+          Options const& options,
           google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-              request) {
-        return stub_->ListBgpRoutes(rest_context, options, request);
+              r) {
+        return google::cloud::rest_internal::RestRetryLoop(
+            retry->clone(), backoff->clone(), idempotency,
+            [stub](rest_internal::RestContext& rest_context,
+                   Options const& options,
+                   google::cloud::cpp::compute::routers::v1::
+                       ListBgpRoutesRequest const& request) {
+              return stub->ListBgpRoutes(rest_context, options, request);
+            },
+            options, r, function_name);
       },
-      *current, request, __func__);
+      [](google::cloud::cpp::compute::v1::RoutersListBgpRoutes r) {
+        std::vector<google::cloud::cpp::compute::v1::BgpRoute> result(
+            r.result().size());
+        auto& messages = *r.mutable_result();
+        std::move(messages.begin(), messages.end(), result.begin());
+        return result;
+      });
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets>
+StreamRange<google::cloud::cpp::compute::v1::NamedSet>
 RoutersRestConnectionImpl::ListNamedSets(
-    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-        request) {
+    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request) {
+  request.clear_page_token();
   auto current = google::cloud::internal::SaveCurrentOptions();
-  return google::cloud::rest_internal::RestRetryLoop(
-      retry_policy(*current), backoff_policy(*current),
-      idempotency_policy(*current)->ListNamedSets(request),
-      [this](
-          rest_internal::RestContext& rest_context, Options const& options,
+  auto idempotency = idempotency_policy(*current)->ListNamedSets(request);
+  char const* function_name = __func__;
+  return google::cloud::internal::MakePaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::NamedSet>>(
+      current, std::move(request),
+      [idempotency, function_name, stub = stub_,
+       retry = std::shared_ptr<compute_routers_v1::RoutersRetryPolicy>(
+           retry_policy(*current)),
+       backoff = std::shared_ptr<BackoffPolicy>(backoff_policy(*current))](
+          Options const& options,
           google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-              request) {
-        return stub_->ListNamedSets(rest_context, options, request);
+              r) {
+        return google::cloud::rest_internal::RestRetryLoop(
+            retry->clone(), backoff->clone(), idempotency,
+            [stub](rest_internal::RestContext& rest_context,
+                   Options const& options,
+                   google::cloud::cpp::compute::routers::v1::
+                       ListNamedSetsRequest const& request) {
+              return stub->ListNamedSets(rest_context, options, request);
+            },
+            options, r, function_name);
       },
-      *current, request, __func__);
+      [](google::cloud::cpp::compute::v1::RoutersListNamedSets r) {
+        std::vector<google::cloud::cpp::compute::v1::NamedSet> result(
+            r.result().size());
+        auto& messages = *r.mutable_result();
+        std::move(messages.begin(), messages.end(), result.begin());
+        return result;
+      });
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
+StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>
 RoutersRestConnectionImpl::ListRoutePolicies(
-    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
+    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest
         request) {
+  request.clear_page_token();
   auto current = google::cloud::internal::SaveCurrentOptions();
-  return google::cloud::rest_internal::RestRetryLoop(
-      retry_policy(*current), backoff_policy(*current),
-      idempotency_policy(*current)->ListRoutePolicies(request),
-      [this](rest_internal::RestContext& rest_context, Options const& options,
-             google::cloud::cpp::compute::routers::v1::
-                 ListRoutePoliciesRequest const& request) {
-        return stub_->ListRoutePolicies(rest_context, options, request);
+  auto idempotency = idempotency_policy(*current)->ListRoutePolicies(request);
+  char const* function_name = __func__;
+  return google::cloud::internal::MakePaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>>(
+      current, std::move(request),
+      [idempotency, function_name, stub = stub_,
+       retry = std::shared_ptr<compute_routers_v1::RoutersRetryPolicy>(
+           retry_policy(*current)),
+       backoff = std::shared_ptr<BackoffPolicy>(backoff_policy(*current))](
+          Options const& options, google::cloud::cpp::compute::routers::v1::
+                                      ListRoutePoliciesRequest const& r) {
+        return google::cloud::rest_internal::RestRetryLoop(
+            retry->clone(), backoff->clone(), idempotency,
+            [stub](rest_internal::RestContext& rest_context,
+                   Options const& options,
+                   google::cloud::cpp::compute::routers::v1::
+                       ListRoutePoliciesRequest const& request) {
+              return stub->ListRoutePolicies(rest_context, options, request);
+            },
+            options, r, function_name);
       },
-      *current, request, __func__);
+      [](google::cloud::cpp::compute::v1::RoutersListRoutePolicies r) {
+        std::vector<google::cloud::cpp::compute::v1::RoutePolicy> result(
+            r.result().size());
+        auto& messages = *r.mutable_result();
+        std::move(messages.begin(), messages.end(), result.begin());
+        return result;
+      });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::PatchRouter(
     google::cloud::cpp::compute::routers::v1::PatchRouterRequest const&
@@ -848,16 +909,16 @@ RoutersRestConnectionImpl::PatchRouter(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -877,7 +938,6 @@ RoutersRestConnectionImpl::PatchRouter(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::PatchRouter(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -916,23 +976,20 @@ RoutersRestConnectionImpl::PatchRouter(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::PatchNamedSet(
     google::cloud::cpp::compute::routers::v1::PatchNamedSetRequest const&
@@ -981,16 +1038,16 @@ RoutersRestConnectionImpl::PatchNamedSet(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1011,7 +1068,6 @@ RoutersRestConnectionImpl::PatchNamedSet(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::PatchNamedSet(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1050,23 +1106,20 @@ RoutersRestConnectionImpl::PatchNamedSet(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::PatchRoutePolicy(
     google::cloud::cpp::compute::routers::v1::PatchRoutePolicyRequest const&
@@ -1114,16 +1167,16 @@ RoutersRestConnectionImpl::PatchRoutePolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1143,7 +1196,6 @@ RoutersRestConnectionImpl::PatchRoutePolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::PatchRoutePolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1182,20 +1234,18 @@ RoutersRestConnectionImpl::PatchRoutePolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -1213,7 +1263,6 @@ RoutersRestConnectionImpl::Preview(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::UpdateRouter(
     google::cloud::cpp::compute::routers::v1::UpdateRouterRequest const&
@@ -1262,16 +1311,16 @@ RoutersRestConnectionImpl::UpdateRouter(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1292,7 +1341,6 @@ RoutersRestConnectionImpl::UpdateRouter(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::UpdateRouter(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1331,23 +1379,20 @@ RoutersRestConnectionImpl::UpdateRouter(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::UpdateNamedSet(
     google::cloud::cpp::compute::routers::v1::UpdateNamedSetRequest const&
@@ -1396,16 +1441,16 @@ RoutersRestConnectionImpl::UpdateNamedSet(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1426,7 +1471,6 @@ RoutersRestConnectionImpl::UpdateNamedSet(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::UpdateNamedSet(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1465,23 +1509,20 @@ RoutersRestConnectionImpl::UpdateNamedSet(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::UpdateRoutePolicy(
     google::cloud::cpp::compute::routers::v1::UpdateRoutePolicyRequest const&
@@ -1529,16 +1570,16 @@ RoutersRestConnectionImpl::UpdateRoutePolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -1558,7 +1599,6 @@ RoutersRestConnectionImpl::UpdateRoutePolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RoutersRestConnectionImpl::UpdateRoutePolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1597,20 +1637,18 @@ RoutersRestConnectionImpl::UpdateRoutePolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

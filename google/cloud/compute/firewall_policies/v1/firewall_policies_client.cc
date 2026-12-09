@@ -17,7 +17,9 @@
 // source: google/cloud/compute/firewall_policies/v1/firewall_policies.proto
 
 #include "google/cloud/compute/firewall_policies/v1/firewall_policies_client.h"
+#include "google/cloud/compute/firewall_policies/v1/firewall_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

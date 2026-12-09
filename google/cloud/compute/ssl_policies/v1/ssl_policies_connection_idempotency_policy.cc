@@ -88,7 +88,7 @@ Idempotency SslPoliciesConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency SslPoliciesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::ssl_policies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<SslPoliciesConnectionIdempotencyPolicy>

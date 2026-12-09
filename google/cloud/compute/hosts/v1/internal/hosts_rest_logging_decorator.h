@@ -19,11 +19,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_HOSTS_V1_INTERNAL_HOSTS_REST_LOGGING_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_HOSTS_V1_INTERNAL_HOSTS_REST_LOGGING_DECORATOR_H
 
-#include "google/cloud/compute/hosts/v1/hosts.pb.h"
 #include "google/cloud/compute/hosts/v1/internal/hosts_rest_stub.h"
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

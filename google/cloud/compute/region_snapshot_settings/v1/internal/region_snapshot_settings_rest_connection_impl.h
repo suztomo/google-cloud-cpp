@@ -20,7 +20,6 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_SNAPSHOT_SETTINGS_V1_INTERNAL_REGION_SNAPSHOT_SETTINGS_REST_CONNECTION_IMPL_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_REGION_SNAPSHOT_SETTINGS_V1_INTERNAL_REGION_SNAPSHOT_SETTINGS_REST_CONNECTION_IMPL_H
 
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/compute/region_snapshot_settings/v1/internal/region_snapshot_settings_rest_stub.h"
 #include "google/cloud/compute/region_snapshot_settings/v1/internal/region_snapshot_settings_retry_traits.h"
 #include "google/cloud/compute/region_snapshot_settings/v1/region_snapshot_settings_connection.h"
@@ -30,6 +29,7 @@
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"
 #include "google/cloud/status_or.h"
+#include "google/cloud/stream_range.h"
 #include "google/cloud/version.h"
 #include <memory>
 

@@ -56,7 +56,7 @@ Idempotency RoutesConnectionIdempotencyPolicy::ListRoutes(
 
 Idempotency RoutesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::routes::v1::TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RoutesConnectionIdempotencyPolicy>

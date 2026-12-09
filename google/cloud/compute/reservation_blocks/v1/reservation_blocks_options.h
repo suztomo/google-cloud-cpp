@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ReservationBlocksRetryPolicyOption {
   using Type = std::shared_ptr<ReservationBlocksRetryPolicy>;
@@ -42,8 +40,6 @@ struct ReservationBlocksRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ReservationBlocksBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct ReservationBlocksBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ReservationBlocksConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<ReservationBlocksConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct ReservationBlocksConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ReservationBlocksPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct ReservationBlocksPollingPolicyOption {
 
 /**
  * The options applicable to ReservationBlocks.
- *
- * @ingroup google-cloud-compute-options
  */
 using ReservationBlocksPolicyOptionList =
     OptionList<ReservationBlocksRetryPolicyOption,

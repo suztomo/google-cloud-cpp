@@ -20,9 +20,6 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PROJECT_VIEWS_V1_INTERNAL_PROJECT_VIEWS_REST_LOGGING_DECORATOR_H
 
 #include "google/cloud/compute/project_views/v1/internal/project_views_rest_stub.h"
-#include "google/cloud/compute/project_views/v1/project_views.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

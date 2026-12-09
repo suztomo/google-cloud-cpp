@@ -72,7 +72,7 @@ Idempotency AutoscalersConnectionIdempotencyPolicy::PatchAutoscaler(
 Idempotency AutoscalersConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::autoscalers::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency AutoscalersConnectionIdempotencyPolicy::UpdateAutoscaler(

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/node_templates/v1/node_templates.proto
 
 #include "google/cloud/compute/node_templates/v1/node_templates_client.h"
+#include "google/cloud/compute/node_templates/v1/node_templates_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

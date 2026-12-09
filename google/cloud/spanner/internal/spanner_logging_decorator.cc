@@ -17,8 +17,12 @@
 // source: google/spanner/v1/spanner.proto
 
 #include "google/cloud/spanner/internal/spanner_logging_decorator.h"
+#include "google/cloud/internal/async_read_write_stream_logging.h"
+#include "google/cloud/internal/async_streaming_read_rpc_logging.h"
+#include "google/cloud/internal/async_streaming_write_rpc_logging.h"
 #include "google/cloud/internal/log_wrapper.h"
 #include "google/cloud/internal/streaming_read_rpc_logging.h"
+#include "google/cloud/internal/streaming_write_rpc_logging.h"
 #include "google/cloud/status_or.h"
 #include "google/spanner/v1/spanner.grpc.pb.h"
 #include <memory>
@@ -39,7 +43,9 @@ SpannerLogging::SpannerLogging(std::shared_ptr<SpannerStub> child,
                                std::set<std::string> const& components)
     : child_(std::move(child)),
       tracing_options_(std::move(tracing_options)),
-      stream_logging_(components.find("rpc-streams") != components.end()) {}
+      stream_logging_(components.find("rpc-streams") != components.end()) {
+  (void)stream_logging_;
+}
 
 StatusOr<google::spanner::v1::Session> SpannerLogging::CreateSession(
     grpc::ClientContext& context, Options const& options,
@@ -106,7 +112,7 @@ SpannerLogging::ExecuteStreamingSql(
   return google::cloud::internal::LogWrapper(
       [this, operation_context = std::move(operation_context)](
           std::shared_ptr<grpc::ClientContext> context, Options const& options,
-          google::spanner::v1::ExecuteSqlRequest const& request)
+          google::spanner::v1::ExecuteSqlRequest const& request) mutable
           -> std::unique_ptr<google::cloud::internal::StreamingReadRpc<
               google::spanner::v1::PartialResultSet>> {
         auto stream = child_->ExecuteStreamingSql(
@@ -147,7 +153,7 @@ SpannerLogging::StreamingRead(
   return google::cloud::internal::LogWrapper(
       [this, operation_context = std::move(operation_context)](
           std::shared_ptr<grpc::ClientContext> context, Options const& options,
-          google::spanner::v1::ReadRequest const& request)
+          google::spanner::v1::ReadRequest const& request) mutable
           -> std::unique_ptr<google::cloud::internal::StreamingReadRpc<
               google::spanner::v1::PartialResultSet>> {
         auto stream = child_->StreamingRead(
@@ -241,7 +247,7 @@ SpannerLogging::BatchWrite(
   return google::cloud::internal::LogWrapper(
       [this, operation_context = std::move(operation_context)](
           std::shared_ptr<grpc::ClientContext> context, Options const& options,
-          google::spanner::v1::BatchWriteRequest const& request)
+          google::spanner::v1::BatchWriteRequest const& request) mutable
           -> std::unique_ptr<google::cloud::internal::StreamingReadRpc<
               google::spanner::v1::BatchWriteResponse>> {
         auto stream = child_->BatchWrite(std::move(context), options, request,
@@ -267,7 +273,7 @@ SpannerLogging::FetchCacheUpdate(
   return google::cloud::internal::LogWrapper(
       [this, operation_context = std::move(operation_context)](
           std::shared_ptr<grpc::ClientContext> context, Options const& options,
-          google::spanner::v1::FetchCacheUpdateRequest const& request)
+          google::spanner::v1::FetchCacheUpdateRequest const& request) mutable
           -> std::unique_ptr<google::cloud::internal::StreamingReadRpc<
               google::spanner::v1::CacheUpdate>> {
         auto stream = child_->FetchCacheUpdate(
@@ -296,7 +302,7 @@ SpannerLogging::AsyncCreateSession(
           google::cloud::CompletionQueue& cq,
           std::shared_ptr<grpc::ClientContext> context,
           google::cloud::internal::ImmutableOptions options,
-          google::spanner::v1::CreateSessionRequest const& request) {
+          google::spanner::v1::CreateSessionRequest const& request) mutable {
         return child_->AsyncCreateSession(cq, std::move(context),
                                           std::move(options), request,
                                           std::move(operation_context));
@@ -317,7 +323,8 @@ SpannerLogging::AsyncBatchCreateSessions(
           google::cloud::CompletionQueue& cq,
           std::shared_ptr<grpc::ClientContext> context,
           google::cloud::internal::ImmutableOptions options,
-          google::spanner::v1::BatchCreateSessionsRequest const& request) {
+          google::spanner::v1::BatchCreateSessionsRequest const&
+              request) mutable {
         return child_->AsyncBatchCreateSessions(cq, std::move(context),
                                                 std::move(options), request,
                                                 std::move(operation_context));
@@ -337,7 +344,7 @@ future<Status> SpannerLogging::AsyncDeleteSession(
           google::cloud::CompletionQueue& cq,
           std::shared_ptr<grpc::ClientContext> context,
           google::cloud::internal::ImmutableOptions options,
-          google::spanner::v1::DeleteSessionRequest const& request) {
+          google::spanner::v1::DeleteSessionRequest const& request) mutable {
         return child_->AsyncDeleteSession(cq, std::move(context),
                                           std::move(options), request,
                                           std::move(operation_context));
@@ -358,7 +365,7 @@ SpannerLogging::AsyncExecuteSql(
           google::cloud::CompletionQueue& cq,
           std::shared_ptr<grpc::ClientContext> context,
           google::cloud::internal::ImmutableOptions options,
-          google::spanner::v1::ExecuteSqlRequest const& request) {
+          google::spanner::v1::ExecuteSqlRequest const& request) mutable {
         return child_->AsyncExecuteSql(cq, std::move(context),
                                        std::move(options), request,
                                        std::move(operation_context));

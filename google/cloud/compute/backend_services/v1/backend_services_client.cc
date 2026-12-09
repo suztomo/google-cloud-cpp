@@ -17,7 +17,9 @@
 // source: google/cloud/compute/backend_services/v1/backend_services.proto
 
 #include "google/cloud/compute/backend_services/v1/backend_services_client.h"
+#include "google/cloud/compute/backend_services/v1/backend_services_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

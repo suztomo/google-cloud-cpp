@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_region_ssl_certificates_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options RegionSslCertificatesDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

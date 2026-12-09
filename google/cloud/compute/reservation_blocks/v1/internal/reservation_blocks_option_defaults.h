@@ -26,7 +26,6 @@ namespace google {
 namespace cloud {
 namespace compute_reservation_blocks_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options ReservationBlocksDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

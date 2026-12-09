@@ -17,7 +17,9 @@
 // source: google/cloud/compute/preview_features/v1/preview_features.proto
 
 #include "google/cloud/compute/preview_features/v1/preview_features_client.h"
+#include "google/cloud/compute/preview_features/v1/preview_features_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

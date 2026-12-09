@@ -22,6 +22,9 @@
 #include "google/cloud/compute/public_delegated_prefixes/v1/public_delegated_prefixes_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -33,20 +36,18 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options PublicDelegatedPrefixesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_PUBLIC_DELEGATED_PREFIXES_ENDPOINT",
       "", "GOOGLE_CLOUD_CPP_PUBLIC_DELEGATED_PREFIXES_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_public_delegated_prefixes_v1::
                        PublicDelegatedPrefixesRetryPolicyOption>()) {
     options.set<compute_public_delegated_prefixes_v1::
                     PublicDelegatedPrefixesRetryPolicyOption>(
         compute_public_delegated_prefixes_v1::
             PublicDelegatedPrefixesLimitedTimeRetryPolicy(
-                std::chrono::minutes(10))
+                std::chrono::minutes(30))
                 .clone());
   }
   if (!options.has<compute_public_delegated_prefixes_v1::

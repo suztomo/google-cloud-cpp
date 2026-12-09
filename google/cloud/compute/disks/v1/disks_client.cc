@@ -17,7 +17,9 @@
 // source: google/cloud/compute/disks/v1/disks.proto
 
 #include "google/cloud/compute/disks/v1/disks_client.h"
+#include "google/cloud/compute/disks/v1/disks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -18,9 +18,9 @@
 // google/cloud/compute/region_health_check_services/v1/region_health_check_services.proto
 
 #include "google/cloud/compute/region_health_check_services/v1/internal/region_health_check_services_rest_connection_impl.h"
-#include "google/cloud/compute/region_health_check_services/v1/internal/region_health_check_services_rest_stub_factory.h"
+#include "google/cloud/compute/region_health_check_services/v1/internal/region_health_check_services_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -94,7 +94,6 @@ RegionHealthCheckServicesRestConnectionImpl::
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionHealthCheckServicesRestConnectionImpl::DeleteHealthCheckService(
     google::cloud::cpp::compute::region_health_check_services::v1::
@@ -142,16 +141,16 @@ RegionHealthCheckServicesRestConnectionImpl::DeleteHealthCheckService(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -170,7 +169,6 @@ RegionHealthCheckServicesRestConnectionImpl::DeleteHealthCheckService(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionHealthCheckServicesRestConnectionImpl::DeleteHealthCheckService(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -209,20 +207,18 @@ RegionHealthCheckServicesRestConnectionImpl::DeleteHealthCheckService(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -241,7 +237,6 @@ RegionHealthCheckServicesRestConnectionImpl::GetHealthCheckService(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionHealthCheckServicesRestConnectionImpl::InsertHealthCheckService(
     google::cloud::cpp::compute::region_health_check_services::v1::
@@ -289,16 +284,16 @@ RegionHealthCheckServicesRestConnectionImpl::InsertHealthCheckService(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -317,7 +312,6 @@ RegionHealthCheckServicesRestConnectionImpl::InsertHealthCheckService(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionHealthCheckServicesRestConnectionImpl::InsertHealthCheckService(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -356,20 +350,18 @@ RegionHealthCheckServicesRestConnectionImpl::InsertHealthCheckService(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -413,7 +405,6 @@ RegionHealthCheckServicesRestConnectionImpl::ListRegionHealthCheckServices(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionHealthCheckServicesRestConnectionImpl::PatchHealthCheckService(
     google::cloud::cpp::compute::region_health_check_services::v1::
@@ -461,16 +452,16 @@ RegionHealthCheckServicesRestConnectionImpl::PatchHealthCheckService(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -489,7 +480,6 @@ RegionHealthCheckServicesRestConnectionImpl::PatchHealthCheckService(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionHealthCheckServicesRestConnectionImpl::PatchHealthCheckService(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -528,20 +518,18 @@ RegionHealthCheckServicesRestConnectionImpl::PatchHealthCheckService(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

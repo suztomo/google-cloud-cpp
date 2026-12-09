@@ -71,7 +71,8 @@ Idempotency RoutersConnectionIdempotencyPolicy::GetNatIpInfo(
 }
 
 Idempotency RoutersConnectionIdempotencyPolicy::GetNatMappingInfo(
-    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&) {
+    google::cloud::cpp::compute::routers::v1::
+        GetNatMappingInfoRequest) {  // NOLINT
   return Idempotency::kIdempotent;
 }
 
@@ -96,17 +97,18 @@ Idempotency RoutersConnectionIdempotencyPolicy::ListRouters(
 }
 
 Idempotency RoutersConnectionIdempotencyPolicy::ListBgpRoutes(
-    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&) {
+    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest) {  // NOLINT
   return Idempotency::kIdempotent;
 }
 
 Idempotency RoutersConnectionIdempotencyPolicy::ListNamedSets(
-    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&) {
+    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest) {  // NOLINT
   return Idempotency::kIdempotent;
 }
 
 Idempotency RoutersConnectionIdempotencyPolicy::ListRoutePolicies(
-    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&) {
+    google::cloud::cpp::compute::routers::v1::
+        ListRoutePoliciesRequest) {  // NOLINT
   return Idempotency::kIdempotent;
 }
 

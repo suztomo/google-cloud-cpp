@@ -21,6 +21,9 @@
 #include "google/cloud/compute/accelerator_types/v1/accelerator_types_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,18 +35,16 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options AcceleratorTypesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_ACCELERATOR_TYPES_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_ACCELERATOR_TYPES_AUTHORITY", "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<
           compute_accelerator_types_v1::AcceleratorTypesRetryPolicyOption>()) {
     options.set<
         compute_accelerator_types_v1::AcceleratorTypesRetryPolicyOption>(
         compute_accelerator_types_v1::AcceleratorTypesLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_accelerator_types_v1::

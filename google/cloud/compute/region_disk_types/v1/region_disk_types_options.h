@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionDiskTypesRetryPolicyOption {
   using Type = std::shared_ptr<RegionDiskTypesRetryPolicy>;
@@ -42,8 +40,6 @@ struct RegionDiskTypesRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionDiskTypesBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct RegionDiskTypesBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RegionDiskTypesConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<RegionDiskTypesConnectionIdempotencyPolicy>;
@@ -60,8 +54,6 @@ struct RegionDiskTypesConnectionIdempotencyPolicyOption {
 
 /**
  * The options applicable to RegionDiskTypes.
- *
- * @ingroup google-cloud-compute-options
  */
 using RegionDiskTypesPolicyOptionList =
     OptionList<RegionDiskTypesRetryPolicyOption,

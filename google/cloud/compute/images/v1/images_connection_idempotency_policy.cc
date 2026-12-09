@@ -86,7 +86,7 @@ Idempotency ImagesConnectionIdempotencyPolicy::SetLabels(
 
 Idempotency ImagesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::images::v1::TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<ImagesConnectionIdempotencyPolicy>

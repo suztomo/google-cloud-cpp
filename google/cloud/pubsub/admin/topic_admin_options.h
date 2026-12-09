@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-pubsub-options
  */
 struct TopicAdminRetryPolicyOption {
   using Type = std::shared_ptr<TopicAdminRetryPolicy>;
@@ -42,8 +40,6 @@ struct TopicAdminRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-pubsub-options
  */
 struct TopicAdminBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct TopicAdminBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-pubsub-options
  */
 struct TopicAdminConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<TopicAdminConnectionIdempotencyPolicy>;
@@ -60,8 +54,6 @@ struct TopicAdminConnectionIdempotencyPolicyOption {
 
 /**
  * The options applicable to TopicAdmin.
- *
- * @ingroup google-cloud-pubsub-options
  */
 using TopicAdminPolicyOptionList =
     OptionList<TopicAdminRetryPolicyOption, TopicAdminBackoffPolicyOption,

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/reservations/v1/reservations.proto
 
 #include "google/cloud/compute/reservations/v1/reservations_client.h"
+#include "google/cloud/compute/reservations/v1/reservations_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -18,7 +18,9 @@
 // google/cloud/compute/global_frontend_settings/v1/global_frontend_settings.proto
 
 #include "google/cloud/compute/global_frontend_settings/v1/global_frontend_settings_client.h"
+#include "google/cloud/compute/global_frontend_settings/v1/global_frontend_settings_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

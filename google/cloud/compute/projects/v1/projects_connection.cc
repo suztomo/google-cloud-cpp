@@ -145,10 +145,12 @@ ProjectsConnection::GetXpnHost(
   return Status(StatusCode::kUnimplemented, "not implemented");
 }
 
-StatusOr<google::cloud::cpp::compute::v1::ProjectsGetXpnResources>
+StreamRange<google::cloud::cpp::compute::v1::XpnResourceId>
 ProjectsConnection::GetXpnResources(
-    google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest const&) {
-  return Status(StatusCode::kUnimplemented, "not implemented");
+    google::cloud::cpp::compute::projects::v1::
+        GetXpnResourcesRequest) {  // NOLINT(performance-unnecessary-value-param)
+  return google::cloud::internal::MakeUnimplementedPaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::XpnResourceId>>();
 }
 
 StreamRange<google::cloud::cpp::compute::v1::Project>

@@ -18,7 +18,9 @@
 // google/cloud/compute/instant_snapshot_groups/v1/instant_snapshot_groups.proto
 
 #include "google/cloud/compute/instant_snapshot_groups/v1/instant_snapshot_groups_client.h"
+#include "google/cloud/compute/instant_snapshot_groups/v1/instant_snapshot_groups_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

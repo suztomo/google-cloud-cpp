@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_region_backend_buckets_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options RegionBackendBucketsDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

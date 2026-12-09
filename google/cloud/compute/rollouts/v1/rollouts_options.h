@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RolloutsRetryPolicyOption {
   using Type = std::shared_ptr<RolloutsRetryPolicy>;
@@ -42,8 +40,6 @@ struct RolloutsRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RolloutsBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct RolloutsBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RolloutsConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<RolloutsConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct RolloutsConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct RolloutsPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct RolloutsPollingPolicyOption {
 
 /**
  * The options applicable to Rollouts.
- *
- * @ingroup google-cloud-compute-options
  */
 using RolloutsPolicyOptionList =
     OptionList<RolloutsRetryPolicyOption, RolloutsBackoffPolicyOption,

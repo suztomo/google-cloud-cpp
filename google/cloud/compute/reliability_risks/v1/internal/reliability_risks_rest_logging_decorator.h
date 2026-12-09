@@ -20,9 +20,6 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_RELIABILITY_RISKS_V1_INTERNAL_RELIABILITY_RISKS_REST_LOGGING_DECORATOR_H
 
 #include "google/cloud/compute/reliability_risks/v1/internal/reliability_risks_rest_stub.h"
-#include "google/cloud/compute/reliability_risks/v1/reliability_risks.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

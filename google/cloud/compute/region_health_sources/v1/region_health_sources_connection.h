@@ -23,6 +23,7 @@
 #include "google/cloud/compute/region_health_sources/v1/internal/region_health_sources_retry_traits.h"
 #include "google/cloud/compute/region_health_sources/v1/region_health_sources.pb.h"
 #include "google/cloud/compute/region_health_sources/v1/region_health_sources_connection_idempotency_policy.h"
+#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/future.h"
 #include "google/cloud/internal/retry_policy_impl.h"
@@ -52,20 +53,10 @@ class RegionHealthSourcesRetryPolicy : public ::google::cloud::RetryPolicy {
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - More than a prescribed number of transient failures is detected.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class RegionHealthSourcesLimitedErrorCountRetryPolicy
     : public RegionHealthSourcesRetryPolicy {
  public:
-  /**
-   * Create an instance that tolerates up to @p maximum_failures transient
-   * errors.
-   *
-   * @note Disable the retry loop by providing an instance of this policy with
-   *     @p maximum_failures == 0.
-   */
   explicit RegionHealthSourcesLimitedErrorCountRetryPolicy(int maximum_failures)
       : impl_(maximum_failures) {}
 
@@ -107,33 +98,10 @@ class RegionHealthSourcesLimitedErrorCountRetryPolicy
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - The elapsed time in the retry loop exceeds a prescribed duration.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class RegionHealthSourcesLimitedTimeRetryPolicy
     : public RegionHealthSourcesRetryPolicy {
  public:
-  /**
-   * Constructor given a `std::chrono::duration<>` object.
-   *
-   * @tparam DurationRep a placeholder to match the `Rep` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the underlying
-   *     arithmetic type used to store the number of ticks. For our purposes it
-   *     is simply a formal parameter.
-   * @tparam DurationPeriod a placeholder to match the `Period` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the length of the
-   *     tick in seconds, expressed as a `std::ratio<>`. For our purposes it is
-   *     simply a formal parameter.
-   * @param maximum_duration the maximum time allowed before the policy expires.
-   *     While the application can express this time in any units they desire,
-   *     the class truncates to milliseconds.
-   *
-   * @see https://en.cppreference.com/w/cpp/chrono/duration for more information
-   *     about `std::chrono::duration`.
-   */
   template <typename DurationRep, typename DurationPeriod>
   explicit RegionHealthSourcesLimitedTimeRetryPolicy(
       std::chrono::duration<DurationRep, DurationPeriod> maximum_duration)
@@ -173,16 +141,6 @@ class RegionHealthSourcesLimitedTimeRetryPolicy
 
 /**
  * The `RegionHealthSourcesConnection` object for `RegionHealthSourcesClient`.
- *
- * This interface defines virtual methods for each of the user-facing overload
- * sets in `RegionHealthSourcesClient`. This allows users to inject custom
- * behavior (e.g., with a Google Mock object) when writing tests that use
- * objects of type `RegionHealthSourcesClient`.
- *
- * To create a concrete instance, see `MakeRegionHealthSourcesConnection()`.
- *
- * For mocking, see
- * `compute_region_health_sources_v1_mocks::MockRegionHealthSourcesConnection`.
  */
 class RegionHealthSourcesConnection {
  public:

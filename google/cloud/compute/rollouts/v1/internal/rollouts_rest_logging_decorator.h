@@ -19,11 +19,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROLLOUTS_V1_INTERNAL_ROLLOUTS_REST_LOGGING_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ROLLOUTS_V1_INTERNAL_ROLLOUTS_REST_LOGGING_DECORATOR_H
 
-#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/compute/rollouts/v1/internal/rollouts_rest_stub.h"
-#include "google/cloud/compute/rollouts/v1/rollouts.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

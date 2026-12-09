@@ -25,7 +25,6 @@
 #include "google/cloud/compute/region_instance_group_manager_resize_requests/v1/region_instance_group_manager_resize_requests_connection.h"
 #include "google/cloud/compute/region_instance_group_manager_resize_requests/v1/region_instance_group_manager_resize_requests_connection_idempotency_policy.h"
 #include "google/cloud/compute/region_instance_group_manager_resize_requests/v1/region_instance_group_manager_resize_requests_options.h"
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"

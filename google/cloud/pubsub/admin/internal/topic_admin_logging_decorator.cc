@@ -17,7 +17,12 @@
 // source: google/pubsub/v1/pubsub.proto
 
 #include "google/cloud/pubsub/admin/internal/topic_admin_logging_decorator.h"
+#include "google/cloud/internal/async_read_write_stream_logging.h"
+#include "google/cloud/internal/async_streaming_read_rpc_logging.h"
+#include "google/cloud/internal/async_streaming_write_rpc_logging.h"
 #include "google/cloud/internal/log_wrapper.h"
+#include "google/cloud/internal/streaming_read_rpc_logging.h"
+#include "google/cloud/internal/streaming_write_rpc_logging.h"
 #include "google/cloud/status_or.h"
 #include "google/pubsub/v1/pubsub.grpc.pb.h"
 #include <memory>
@@ -35,8 +40,12 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 TopicAdminLogging::TopicAdminLogging(std::shared_ptr<TopicAdminStub> child,
                                      TracingOptions tracing_options,
-                                     std::set<std::string> const&)
-    : child_(std::move(child)), tracing_options_(std::move(tracing_options)) {}
+                                     std::set<std::string> const& components)
+    : child_(std::move(child)),
+      tracing_options_(std::move(tracing_options)),
+      stream_logging_(components.find("rpc-streams") != components.end()) {
+  (void)stream_logging_;
+}
 
 StatusOr<google::pubsub::v1::Topic> TopicAdminLogging::CreateTopic(
     grpc::ClientContext& context, Options const& options,

@@ -17,9 +17,9 @@
 // source: google/cloud/compute/region_ssl_policies/v1/region_ssl_policies.proto
 
 #include "google/cloud/compute/region_ssl_policies/v1/internal/region_ssl_policies_rest_connection_impl.h"
-#include "google/cloud/compute/region_ssl_policies/v1/internal/region_ssl_policies_rest_stub_factory.h"
+#include "google/cloud/compute/region_ssl_policies/v1/internal/region_ssl_policies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -44,7 +44,6 @@ RegionSslPoliciesRestConnectionImpl::RegionSslPoliciesRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(
           std::move(options), RegionSslPoliciesConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionSslPoliciesRestConnectionImpl::DeleteSslPolicy(
     google::cloud::cpp::compute::region_ssl_policies::v1::
@@ -92,16 +91,16 @@ RegionSslPoliciesRestConnectionImpl::DeleteSslPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -120,7 +119,6 @@ RegionSslPoliciesRestConnectionImpl::DeleteSslPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionSslPoliciesRestConnectionImpl::DeleteSslPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -159,20 +157,18 @@ RegionSslPoliciesRestConnectionImpl::DeleteSslPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -207,7 +203,6 @@ RegionSslPoliciesRestConnectionImpl::GetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionSslPoliciesRestConnectionImpl::InsertSslPolicy(
     google::cloud::cpp::compute::region_ssl_policies::v1::
@@ -255,16 +250,16 @@ RegionSslPoliciesRestConnectionImpl::InsertSslPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -283,7 +278,6 @@ RegionSslPoliciesRestConnectionImpl::InsertSslPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionSslPoliciesRestConnectionImpl::InsertSslPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -322,20 +316,18 @@ RegionSslPoliciesRestConnectionImpl::InsertSslPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -395,7 +387,6 @@ RegionSslPoliciesRestConnectionImpl::ListAvailableFeatures(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionSslPoliciesRestConnectionImpl::PatchSslPolicy(
     google::cloud::cpp::compute::region_ssl_policies::v1::
@@ -443,16 +434,16 @@ RegionSslPoliciesRestConnectionImpl::PatchSslPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -471,7 +462,6 @@ RegionSslPoliciesRestConnectionImpl::PatchSslPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 RegionSslPoliciesRestConnectionImpl::PatchSslPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -510,20 +500,18 @@ RegionSslPoliciesRestConnectionImpl::PatchSslPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

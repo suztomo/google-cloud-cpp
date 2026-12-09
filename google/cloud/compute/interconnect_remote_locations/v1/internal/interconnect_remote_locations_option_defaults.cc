@@ -22,6 +22,9 @@
 #include "google/cloud/compute/interconnect_remote_locations/v1/interconnect_remote_locations_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -33,21 +36,19 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options InterconnectRemoteLocationsDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options),
       "GOOGLE_CLOUD_CPP_INTERCONNECT_REMOTE_LOCATIONS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_INTERCONNECT_REMOTE_LOCATIONS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_interconnect_remote_locations_v1::
                        InterconnectRemoteLocationsRetryPolicyOption>()) {
     options.set<compute_interconnect_remote_locations_v1::
                     InterconnectRemoteLocationsRetryPolicyOption>(
         compute_interconnect_remote_locations_v1::
             InterconnectRemoteLocationsLimitedTimeRetryPolicy(
-                std::chrono::minutes(10))
+                std::chrono::minutes(30))
                 .clone());
   }
   if (!options.has<compute_interconnect_remote_locations_v1::

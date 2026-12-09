@@ -17,7 +17,9 @@
 // source: google/cloud/compute/machine_types/v1/machine_types.proto
 
 #include "google/cloud/compute/machine_types/v1/machine_types_client.h"
+#include "google/cloud/compute/machine_types/v1/machine_types_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

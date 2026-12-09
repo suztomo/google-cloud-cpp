@@ -17,9 +17,9 @@
 // source: google/cloud/compute/reservation_slots/v1/reservation_slots.proto
 
 #include "google/cloud/compute/reservation_slots/v1/internal/reservation_slots_rest_connection_impl.h"
-#include "google/cloud/compute/reservation_slots/v1/internal/reservation_slots_rest_stub_factory.h"
+#include "google/cloud/compute/reservation_slots/v1/internal/reservation_slots_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -61,7 +61,6 @@ ReservationSlotsRestConnectionImpl::GetReservationSlotsGetResponse(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ReservationSlotsRestConnectionImpl::GetHealth(
     google::cloud::cpp::compute::reservation_slots::v1::GetHealthRequest const&
@@ -109,16 +108,16 @@ ReservationSlotsRestConnectionImpl::GetHealth(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -138,7 +137,6 @@ ReservationSlotsRestConnectionImpl::GetHealth(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ReservationSlotsRestConnectionImpl::GetHealth(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -177,23 +175,20 @@ ReservationSlotsRestConnectionImpl::GetHealth(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ReservationSlotsRestConnectionImpl::GetVersion(
     google::cloud::cpp::compute::reservation_slots::v1::GetVersionRequest const&
@@ -241,16 +236,16 @@ ReservationSlotsRestConnectionImpl::GetVersion(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -270,7 +265,6 @@ ReservationSlotsRestConnectionImpl::GetVersion(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ReservationSlotsRestConnectionImpl::GetVersion(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -309,20 +303,18 @@ ReservationSlotsRestConnectionImpl::GetVersion(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 
@@ -364,7 +356,6 @@ ReservationSlotsRestConnectionImpl::ListReservationSlots(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ReservationSlotsRestConnectionImpl::UpdateReservationSlotsGetResponse(
     google::cloud::cpp::compute::reservation_slots::v1::
@@ -413,16 +404,16 @@ ReservationSlotsRestConnectionImpl::UpdateReservationSlotsGetResponse(
           std::string const& op,
           google::cloud::cpp::compute::zone_operations::v1::GetOperationRequest&
               r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::zone_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_zone(request.zone());
-        r.set_operation(op);
       });
 }
 
@@ -442,7 +433,6 @@ ReservationSlotsRestConnectionImpl::UpdateReservationSlotsGetResponse(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ReservationSlotsRestConnectionImpl::UpdateReservationSlotsGetResponse(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -481,20 +471,18 @@ ReservationSlotsRestConnectionImpl::UpdateReservationSlotsGetResponse(
               r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::zone_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_zone(info.zone);
-        r.set_operation(info.operation);
       });
 }
 

@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_INTERCONNECT_ATTACHMENT_GROUPS_V1_MOCKS_MOCK_INTERCONNECT_ATTACHMENT_GROUPS_CONNECTION_H
 
 #include "google/cloud/compute/interconnect_attachment_groups/v1/interconnect_attachment_groups_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,18 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `InterconnectAttachmentGroupsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type
- * `InterconnectAttachmentGroupsClient`. To do so, construct an object of type
- * `InterconnectAttachmentGroupsClient` with an instance of this class. Then use
- * the Google Test framework functions to program the behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockInterconnectAttachmentGroupsConnection
     : public compute_interconnect_attachment_groups_v1::
@@ -49,27 +37,12 @@ class MockInterconnectAttachmentGroupsConnection
  public:
   MOCK_METHOD(Options, options, (), (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteInterconnectAttachmentGroup(Matcher<google::cloud::cpp::compute::interconnect_attachment_groups::v1::DeleteInterconnectAttachmentGroupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteInterconnectAttachmentGroup,
               (google::cloud::cpp::compute::interconnect_attachment_groups::v1::
                    DeleteInterconnectAttachmentGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteInterconnectAttachmentGroup(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteInterconnectAttachmentGroup,
               (NoAwaitTag,
@@ -77,15 +50,6 @@ class MockInterconnectAttachmentGroupsConnection
                    DeleteInterconnectAttachmentGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteInterconnectAttachmentGroup(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteInterconnectAttachmentGroup,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -111,27 +75,12 @@ class MockInterconnectAttachmentGroupsConnection
            GetOperationalStatusRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertInterconnectAttachmentGroup(Matcher<google::cloud::cpp::compute::interconnect_attachment_groups::v1::InsertInterconnectAttachmentGroupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertInterconnectAttachmentGroup,
               (google::cloud::cpp::compute::interconnect_attachment_groups::v1::
                    InsertInterconnectAttachmentGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertInterconnectAttachmentGroup(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertInterconnectAttachmentGroup,
               (NoAwaitTag,
@@ -139,15 +88,6 @@ class MockInterconnectAttachmentGroupsConnection
                    InsertInterconnectAttachmentGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertInterconnectAttachmentGroup(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertInterconnectAttachmentGroup,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -161,27 +101,12 @@ class MockInterconnectAttachmentGroupsConnection
            ListInterconnectAttachmentGroupsRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchInterconnectAttachmentGroup(Matcher<google::cloud::cpp::compute::interconnect_attachment_groups::v1::PatchInterconnectAttachmentGroupRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchInterconnectAttachmentGroup,
               (google::cloud::cpp::compute::interconnect_attachment_groups::v1::
                    PatchInterconnectAttachmentGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchInterconnectAttachmentGroup(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchInterconnectAttachmentGroup,
               (NoAwaitTag,
@@ -189,15 +114,6 @@ class MockInterconnectAttachmentGroupsConnection
                    PatchInterconnectAttachmentGroupRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchInterconnectAttachmentGroup(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchInterconnectAttachmentGroup,
               (google::cloud::cpp::compute::v1::Operation const& operation),

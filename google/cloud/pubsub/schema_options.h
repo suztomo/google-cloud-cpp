@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-pubsub-options
  */
 struct SchemaServiceRetryPolicyOption {
   using Type = std::shared_ptr<SchemaServiceRetryPolicy>;
@@ -42,8 +40,6 @@ struct SchemaServiceRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-pubsub-options
  */
 struct SchemaServiceBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct SchemaServiceBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-pubsub-options
  */
 struct SchemaServiceConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<SchemaServiceConnectionIdempotencyPolicy>;
@@ -60,8 +54,6 @@ struct SchemaServiceConnectionIdempotencyPolicyOption {
 
 /**
  * The options applicable to SchemaService.
- *
- * @ingroup google-cloud-pubsub-options
  */
 using SchemaServicePolicyOptionList =
     OptionList<SchemaServiceRetryPolicyOption, SchemaServiceBackoffPolicyOption,

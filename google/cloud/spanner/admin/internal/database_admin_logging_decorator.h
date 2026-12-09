@@ -22,7 +22,6 @@
 #include "google/cloud/spanner/admin/internal/database_admin_stub.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
-#include "google/longrunning/operations.grpc.pb.h"
 #include <memory>
 #include <set>
 #include <string>
@@ -252,6 +251,7 @@ class DatabaseAdminLogging : public DatabaseAdminStub {
  private:
   std::shared_ptr<DatabaseAdminStub> child_;
   TracingOptions tracing_options_;
+  bool stream_logging_;
 };  // DatabaseAdminLogging
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

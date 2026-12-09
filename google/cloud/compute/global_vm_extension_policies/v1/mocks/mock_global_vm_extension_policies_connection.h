@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_GLOBAL_VM_EXTENSION_POLICIES_V1_MOCKS_MOCK_GLOBAL_VM_EXTENSION_POLICIES_CONNECTION_H
 
 #include "google/cloud/compute/global_vm_extension_policies/v1/global_vm_extension_policies_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,18 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `GlobalVmExtensionPoliciesConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `GlobalVmExtensionPoliciesClient`.
- * To do so, construct an object of type `GlobalVmExtensionPoliciesClient` with
- * an instance of this class. Then use the Google Test framework functions to
- * program the behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockGlobalVmExtensionPoliciesConnection
     : public compute_global_vm_extension_policies_v1::
@@ -57,27 +45,12 @@ class MockGlobalVmExtensionPoliciesConnection
            AggregatedListGlobalVmExtensionPoliciesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteGlobalVmExtensionPolicy(Matcher<google::cloud::cpp::compute::global_vm_extension_policies::v1::DeleteGlobalVmExtensionPolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteGlobalVmExtensionPolicy,
               (google::cloud::cpp::compute::global_vm_extension_policies::v1::
                    DeleteGlobalVmExtensionPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteGlobalVmExtensionPolicy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeleteGlobalVmExtensionPolicy,
               (NoAwaitTag,
@@ -85,15 +58,6 @@ class MockGlobalVmExtensionPoliciesConnection
                    DeleteGlobalVmExtensionPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteGlobalVmExtensionPolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteGlobalVmExtensionPolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -106,27 +70,12 @@ class MockGlobalVmExtensionPoliciesConnection
            GetGlobalVmExtensionPolicyRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertGlobalVmExtensionPolicy(Matcher<google::cloud::cpp::compute::global_vm_extension_policies::v1::InsertGlobalVmExtensionPolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertGlobalVmExtensionPolicy,
               (google::cloud::cpp::compute::global_vm_extension_policies::v1::
                    InsertGlobalVmExtensionPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertGlobalVmExtensionPolicy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertGlobalVmExtensionPolicy,
               (NoAwaitTag,
@@ -134,15 +83,6 @@ class MockGlobalVmExtensionPoliciesConnection
                    InsertGlobalVmExtensionPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertGlobalVmExtensionPolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertGlobalVmExtensionPolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -155,27 +95,12 @@ class MockGlobalVmExtensionPoliciesConnection
            ListGlobalVmExtensionPoliciesRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateGlobalVmExtensionPolicy(Matcher<google::cloud::cpp::compute::global_vm_extension_policies::v1::UpdateGlobalVmExtensionPolicyRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateGlobalVmExtensionPolicy,
               (google::cloud::cpp::compute::global_vm_extension_policies::v1::
                    UpdateGlobalVmExtensionPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, UpdateGlobalVmExtensionPolicy(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               UpdateGlobalVmExtensionPolicy,
               (NoAwaitTag,
@@ -183,15 +108,6 @@ class MockGlobalVmExtensionPoliciesConnection
                    UpdateGlobalVmExtensionPolicyRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// UpdateGlobalVmExtensionPolicy(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               UpdateGlobalVmExtensionPolicy,
               (google::cloud::cpp::compute::v1::Operation const& operation),

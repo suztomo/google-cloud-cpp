@@ -17,7 +17,9 @@
 // source: google/cloud/compute/image_family_views/v1/image_family_views.proto
 
 #include "google/cloud/compute/image_family_views/v1/image_family_views_client.h"
+#include "google/cloud/compute/image_family_views/v1/image_family_views_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

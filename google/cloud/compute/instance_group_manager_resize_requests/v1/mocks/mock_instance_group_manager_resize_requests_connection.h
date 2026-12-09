@@ -21,7 +21,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS_V1_MOCKS_MOCK_INSTANCE_GROUP_MANAGER_RESIZE_REQUESTS_CONNECTION_H
 
 #include "google/cloud/compute/instance_group_manager_resize_requests/v1/instance_group_manager_resize_requests_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -30,19 +30,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `InstanceGroupManagerResizeRequestsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type
- * `InstanceGroupManagerResizeRequestsClient`. To do so, construct an object of
- * type `InstanceGroupManagerResizeRequestsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockInstanceGroupManagerResizeRequestsConnection
     : public compute_instance_group_manager_resize_requests_v1::
@@ -50,27 +37,12 @@ class MockInstanceGroupManagerResizeRequestsConnection
  public:
   MOCK_METHOD(Options, options, (), (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// Cancel(Matcher<google::cloud::cpp::compute::instance_group_manager_resize_requests::v1::CancelRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>, Cancel,
       (google::cloud::cpp::compute::instance_group_manager_resize_requests::v1::
            CancelRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, Cancel(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>, Cancel,
       (NoAwaitTag,
@@ -78,28 +50,11 @@ class MockInstanceGroupManagerResizeRequestsConnection
            CancelRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// Cancel(Matcher<google::cloud::cpp::compute::v1::Operation const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               Cancel,
               (google::cloud::cpp::compute::v1::Operation const& operation),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteInstanceGroupManagerResizeRequest(Matcher<google::cloud::cpp::compute::instance_group_manager_resize_requests::v1::DeleteInstanceGroupManagerResizeRequestRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       DeleteInstanceGroupManagerResizeRequest,
@@ -107,12 +62,6 @@ class MockInstanceGroupManagerResizeRequestsConnection
            DeleteInstanceGroupManagerResizeRequestRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeleteInstanceGroupManagerResizeRequest(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>,
       DeleteInstanceGroupManagerResizeRequest,
@@ -121,15 +70,6 @@ class MockInstanceGroupManagerResizeRequestsConnection
            DeleteInstanceGroupManagerResizeRequestRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeleteInstanceGroupManagerResizeRequest(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeleteInstanceGroupManagerResizeRequest,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -143,15 +83,6 @@ class MockInstanceGroupManagerResizeRequestsConnection
            GetInstanceGroupManagerResizeRequestRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertInstanceGroupManagerResizeRequest(Matcher<google::cloud::cpp::compute::instance_group_manager_resize_requests::v1::InsertInstanceGroupManagerResizeRequestRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(
       future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
       InsertInstanceGroupManagerResizeRequest,
@@ -159,12 +90,6 @@ class MockInstanceGroupManagerResizeRequestsConnection
            InsertInstanceGroupManagerResizeRequestRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertInstanceGroupManagerResizeRequest(_, _))
-  /// @endcode
   MOCK_METHOD(
       StatusOr<google::cloud::cpp::compute::v1::Operation>,
       InsertInstanceGroupManagerResizeRequest,
@@ -173,15 +98,6 @@ class MockInstanceGroupManagerResizeRequestsConnection
            InsertInstanceGroupManagerResizeRequestRequest const& request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertInstanceGroupManagerResizeRequest(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertInstanceGroupManagerResizeRequest,
               (google::cloud::cpp::compute::v1::Operation const& operation),

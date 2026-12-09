@@ -17,7 +17,9 @@
 // source: google/cloud/compute/projects/v1/projects.proto
 
 #include "google/cloud/compute/projects/v1/projects_client.h"
+#include "google/cloud/compute/projects/v1/projects_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {
@@ -256,7 +258,7 @@ StatusOr<google::cloud::cpp::compute::v1::Project> ProjectsClient::GetXpnHost(
   return connection_->GetXpnHost(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::ProjectsGetXpnResources>
+StreamRange<google::cloud::cpp::compute::v1::XpnResourceId>
 ProjectsClient::GetXpnResources(std::string const& project, Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
   google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest request;
@@ -264,13 +266,12 @@ ProjectsClient::GetXpnResources(std::string const& project, Options opts) {
   return connection_->GetXpnResources(request);
 }
 
-StatusOr<google::cloud::cpp::compute::v1::ProjectsGetXpnResources>
+StreamRange<google::cloud::cpp::compute::v1::XpnResourceId>
 ProjectsClient::GetXpnResources(
-    google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest const&
-        request,
+    google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest request,
     Options opts) {
   internal::OptionsSpan span(internal::MergeOptions(std::move(opts), options_));
-  return connection_->GetXpnResources(request);
+  return connection_->GetXpnResources(std::move(request));
 }
 
 StreamRange<google::cloud::cpp::compute::v1::Project>

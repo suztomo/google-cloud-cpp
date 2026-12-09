@@ -18,7 +18,9 @@
 // google/cloud/compute/global_organization_operations/v1/global_organization_operations.proto
 
 #include "google/cloud/compute/global_organization_operations/v1/global_organization_operations_client.h"
+#include "google/cloud/compute/global_organization_operations/v1/global_organization_operations_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

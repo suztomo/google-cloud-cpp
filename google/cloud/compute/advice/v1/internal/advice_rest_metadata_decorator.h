@@ -19,11 +19,9 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ADVICE_V1_INTERNAL_ADVICE_REST_METADATA_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_ADVICE_V1_INTERNAL_ADVICE_REST_METADATA_DECORATOR_H
 
-#include "google/cloud/compute/advice/v1/advice.pb.h"
 #include "google/cloud/compute/advice/v1/internal/advice_rest_stub.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

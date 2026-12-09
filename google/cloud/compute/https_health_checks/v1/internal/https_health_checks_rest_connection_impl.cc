@@ -17,9 +17,9 @@
 // source: google/cloud/compute/https_health_checks/v1/https_health_checks.proto
 
 #include "google/cloud/compute/https_health_checks/v1/internal/https_health_checks_rest_connection_impl.h"
-#include "google/cloud/compute/https_health_checks/v1/internal/https_health_checks_rest_stub_factory.h"
+#include "google/cloud/compute/https_health_checks/v1/internal/https_health_checks_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -44,7 +44,6 @@ HttpsHealthChecksRestConnectionImpl::HttpsHealthChecksRestConnectionImpl(
       stub_(std::move(stub)),
       options_(internal::MergeOptions(
           std::move(options), HttpsHealthChecksConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::DeleteHttpsHealthCheck(
     google::cloud::cpp::compute::https_health_checks::v1::
@@ -92,14 +91,14 @@ HttpsHealthChecksRestConnectionImpl::DeleteHttpsHealthCheck(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -118,7 +117,6 @@ HttpsHealthChecksRestConnectionImpl::DeleteHttpsHealthCheck(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::DeleteHttpsHealthCheck(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -157,18 +155,16 @@ HttpsHealthChecksRestConnectionImpl::DeleteHttpsHealthCheck(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -187,7 +183,6 @@ HttpsHealthChecksRestConnectionImpl::GetHttpsHealthCheck(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::InsertHttpsHealthCheck(
     google::cloud::cpp::compute::https_health_checks::v1::
@@ -235,14 +230,14 @@ HttpsHealthChecksRestConnectionImpl::InsertHttpsHealthCheck(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -261,7 +256,6 @@ HttpsHealthChecksRestConnectionImpl::InsertHttpsHealthCheck(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::InsertHttpsHealthCheck(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -300,18 +294,16 @@ HttpsHealthChecksRestConnectionImpl::InsertHttpsHealthCheck(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -354,7 +346,6 @@ HttpsHealthChecksRestConnectionImpl::ListHttpsHealthChecks(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::PatchHttpsHealthCheck(
     google::cloud::cpp::compute::https_health_checks::v1::
@@ -402,14 +393,14 @@ HttpsHealthChecksRestConnectionImpl::PatchHttpsHealthCheck(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -428,7 +419,6 @@ HttpsHealthChecksRestConnectionImpl::PatchHttpsHealthCheck(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::PatchHttpsHealthCheck(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -467,18 +457,16 @@ HttpsHealthChecksRestConnectionImpl::PatchHttpsHealthCheck(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -497,7 +485,6 @@ HttpsHealthChecksRestConnectionImpl::TestIamPermissions(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::UpdateHttpsHealthCheck(
     google::cloud::cpp::compute::https_health_checks::v1::
@@ -545,14 +532,14 @@ HttpsHealthChecksRestConnectionImpl::UpdateHttpsHealthCheck(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -571,7 +558,6 @@ HttpsHealthChecksRestConnectionImpl::UpdateHttpsHealthCheck(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 HttpsHealthChecksRestConnectionImpl::UpdateHttpsHealthCheck(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -610,18 +596,16 @@ HttpsHealthChecksRestConnectionImpl::UpdateHttpsHealthCheck(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 

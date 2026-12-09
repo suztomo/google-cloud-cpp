@@ -17,7 +17,9 @@
 // source: google/cloud/compute/regions/v1/regions.proto
 
 #include "google/cloud/compute/regions/v1/regions_client.h"
+#include "google/cloud/compute/regions/v1/regions_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

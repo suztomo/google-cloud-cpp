@@ -85,7 +85,7 @@ Idempotency StoragePoolsConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency StoragePoolsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::storage_pools::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency StoragePoolsConnectionIdempotencyPolicy::UpdateStoragePool(

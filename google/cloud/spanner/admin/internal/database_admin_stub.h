@@ -257,7 +257,7 @@ class DatabaseAdminStub {
 
 class DefaultDatabaseAdminStub : public DatabaseAdminStub {
  public:
-  DefaultDatabaseAdminStub(
+  explicit DefaultDatabaseAdminStub(
       std::unique_ptr<
           google::spanner::admin::database::v1::DatabaseAdmin::StubInterface>
           grpc_stub,

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/reservation_slots/v1/reservation_slots.proto
 
 #include "google/cloud/compute/reservation_slots/v1/reservation_slots_client.h"
+#include "google/cloud/compute/reservation_slots/v1/reservation_slots_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

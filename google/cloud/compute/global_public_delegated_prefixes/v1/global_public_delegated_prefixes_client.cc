@@ -18,7 +18,9 @@
 // google/cloud/compute/global_public_delegated_prefixes/v1/global_public_delegated_prefixes.proto
 
 #include "google/cloud/compute/global_public_delegated_prefixes/v1/global_public_delegated_prefixes_client.h"
+#include "google/cloud/compute/global_public_delegated_prefixes/v1/global_public_delegated_prefixes_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

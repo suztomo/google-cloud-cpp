@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PACKET_MIRRORINGS_V1_MOCKS_MOCK_PACKET_MIRRORINGS_CONNECTION_H
 
 #include "google/cloud/compute/packet_mirrorings/v1/packet_mirrorings_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `PacketMirroringsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `PacketMirroringsClient`. To do so,
- * construct an object of type `PacketMirroringsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockPacketMirroringsConnection
     : public compute_packet_mirrorings_v1::PacketMirroringsConnection {
@@ -55,42 +43,18 @@ class MockPacketMirroringsConnection
            AggregatedListPacketMirroringsRequest request),
       (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeletePacketMirroring(Matcher<google::cloud::cpp::compute::packet_mirrorings::v1::DeletePacketMirroringRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeletePacketMirroring,
               (google::cloud::cpp::compute::packet_mirrorings::v1::
                    DeletePacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, DeletePacketMirroring(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               DeletePacketMirroring,
               (NoAwaitTag, google::cloud::cpp::compute::packet_mirrorings::v1::
                                DeletePacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// DeletePacketMirroring(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               DeletePacketMirroring,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -102,42 +66,18 @@ class MockPacketMirroringsConnection
                    GetPacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertPacketMirroring(Matcher<google::cloud::cpp::compute::packet_mirrorings::v1::InsertPacketMirroringRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertPacketMirroring,
               (google::cloud::cpp::compute::packet_mirrorings::v1::
                    InsertPacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, InsertPacketMirroring(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               InsertPacketMirroring,
               (NoAwaitTag, google::cloud::cpp::compute::packet_mirrorings::v1::
                                InsertPacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// InsertPacketMirroring(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               InsertPacketMirroring,
               (google::cloud::cpp::compute::v1::Operation const& operation),
@@ -149,42 +89,18 @@ class MockPacketMirroringsConnection
                    ListPacketMirroringsRequest request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchPacketMirroring(Matcher<google::cloud::cpp::compute::packet_mirrorings::v1::PatchPacketMirroringRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchPacketMirroring,
               (google::cloud::cpp::compute::packet_mirrorings::v1::
                    PatchPacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchPacketMirroring(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchPacketMirroring,
               (NoAwaitTag, google::cloud::cpp::compute::packet_mirrorings::v1::
                                PatchPacketMirroringRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchPacketMirroring(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchPacketMirroring,
               (google::cloud::cpp::compute::v1::Operation const& operation),

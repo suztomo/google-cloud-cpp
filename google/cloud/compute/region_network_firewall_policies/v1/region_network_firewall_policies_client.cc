@@ -18,7 +18,9 @@
 // google/cloud/compute/region_network_firewall_policies/v1/region_network_firewall_policies.proto
 
 #include "google/cloud/compute/region_network_firewall_policies/v1/region_network_firewall_policies_client.h"
+#include "google/cloud/compute/region_network_firewall_policies/v1/region_network_firewall_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

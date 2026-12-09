@@ -19,7 +19,6 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PROJECTS_V1_INTERNAL_PROJECTS_REST_CONNECTION_IMPL_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PROJECTS_V1_INTERNAL_PROJECTS_REST_CONNECTION_IMPL_H
 
-#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/compute/projects/v1/internal/projects_rest_stub.h"
 #include "google/cloud/compute/projects/v1/internal/projects_retry_traits.h"
 #include "google/cloud/compute/projects/v1/projects_connection.h"
@@ -108,10 +107,9 @@ class ProjectsRestConnectionImpl
       google::cloud::cpp::compute::projects::v1::GetXpnHostRequest const&
           request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::ProjectsGetXpnResources>
-  GetXpnResources(
-      google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest const&
-          request) override;
+  StreamRange<google::cloud::cpp::compute::v1::XpnResourceId> GetXpnResources(
+      google::cloud::cpp::compute::projects::v1::GetXpnResourcesRequest request)
+      override;
 
   StreamRange<google::cloud::cpp::compute::v1::Project> ListXpnHosts(
       google::cloud::cpp::compute::projects::v1::ListXpnHostsRequest request)

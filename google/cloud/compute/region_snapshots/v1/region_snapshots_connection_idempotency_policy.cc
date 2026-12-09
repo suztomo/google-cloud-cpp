@@ -79,7 +79,7 @@ Idempotency RegionSnapshotsConnectionIdempotencyPolicy::SetLabels(
 Idempotency RegionSnapshotsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_snapshots::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency RegionSnapshotsConnectionIdempotencyPolicy::UpdateKmsKey(

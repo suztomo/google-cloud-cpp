@@ -88,7 +88,7 @@ Idempotency
 RegionCompositeHealthChecksConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_composite_health_checks::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionCompositeHealthChecksConnectionIdempotencyPolicy>

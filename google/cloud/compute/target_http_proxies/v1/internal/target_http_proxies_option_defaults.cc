@@ -21,6 +21,9 @@
 #include "google/cloud/compute/target_http_proxies/v1/target_http_proxies_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,19 +35,17 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options TargetHttpProxiesDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_TARGET_HTTP_PROXIES_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_TARGET_HTTP_PROXIES_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_target_http_proxies_v1::
                        TargetHttpProxiesRetryPolicyOption>()) {
     options.set<
         compute_target_http_proxies_v1::TargetHttpProxiesRetryPolicyOption>(
         compute_target_http_proxies_v1::TargetHttpProxiesLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_target_http_proxies_v1::

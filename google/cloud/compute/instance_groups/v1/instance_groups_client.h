@@ -21,6 +21,8 @@
 
 #include "google/cloud/compute/instance_groups/v1/instance_groups_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
@@ -29,41 +31,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_instance_groups_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the instanceGroups resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups
-///
-/// This client uses InstanceGroups version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class InstanceGroupsClient {
  public:
   explicit InstanceGroupsClient(
@@ -90,42 +66,11 @@ class InstanceGroupsClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Adds a list of instances to the specified instance group.  All of the
   /// instances in the instance group must be in the same network/subnetwork.
   /// Read
   /// Adding instances for more information.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/addInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where the instance group is located.
-  /// @param instance_group  The name of the instance group where you are adding instances.
-  /// @param instance_groups_add_instances_request_resource  The InstanceGroupsAddInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.AddInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L191}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AddInstances(
       std::string const& project, std::string const& zone,
       std::string const& instance_group,
@@ -133,17 +78,11 @@ class InstanceGroupsClient {
           instance_groups_add_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Adds a list of instances to the specified instance group.  All of the
+  /// instances in the instance group must be in the same network/subnetwork.
+  /// Read
+  /// Adding instances for more information.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/addInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> AddInstances(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& instance_group,
@@ -151,157 +90,50 @@ class InstanceGroupsClient {
           instance_groups_add_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Adds a list of instances to the specified instance group.  All of the
   /// instances in the instance group must be in the same network/subnetwork.
   /// Read
   /// Adding instances for more information.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/addInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.AddInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.AddInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L191}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AddInstances(
       google::cloud::cpp::compute::instance_groups::v1::
           AddInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Adds a list of instances to the specified instance group.  All of the
+  /// instances in the instance group must be in the same network/subnetwork.
+  /// Read
+  /// Adding instances for more information.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/addInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> AddInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::instance_groups::v1::
           AddInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief AddInstances
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Adds a list of instances to the specified instance group.  All of the
+  /// instances in the instance group must be in the same network/subnetwork.
+  /// Read
+  /// Adding instances for more information.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/addInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AddInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of instance groups and sorts them by zone.
   ///
   /// To prevent failure, Google recommends that you set the
   /// `returnPartialSuccess` parameter to `true`.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/aggregatedList
-  ///
-  /// @param project  Project ID for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceGroupsScopedList], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.AggregatedListInstanceGroupsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L233}
-  /// [google.cloud.cpp.compute.v1.InstanceGroupsScopedList]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_077.proto#L449}
-  ///
-  // clang-format on
   StreamRange<std::pair<
       std::string, google::cloud::cpp::compute::v1::InstanceGroupsScopedList>>
   AggregatedListInstanceGroups(std::string const& project, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of instance groups and sorts them by zone.
   ///
   /// To prevent failure, Google recommends that you set the
   /// `returnPartialSuccess` parameter to `true`.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/aggregatedList
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.AggregatedListInstanceGroupsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceGroupsScopedList], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.AggregatedListInstanceGroupsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L233}
-  /// [google.cloud.cpp.compute.v1.InstanceGroupsScopedList]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_077.proto#L449}
-  ///
-  // clang-format on
   StreamRange<std::pair<
       std::string, google::cloud::cpp::compute::v1::InstanceGroupsScopedList>>
   AggregatedListInstanceGroups(
@@ -309,135 +141,55 @@ class InstanceGroupsClient {
           AggregatedListInstanceGroupsRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified instance group. The instances in the group are not
   /// deleted. Note that instance group must not belong to a backend service.
   /// Read
   /// Deleting an instance group for more information.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where the instance group is located.
-  /// @param instance_group  The name of the instance group to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.DeleteInstanceGroupRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L341}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInstanceGroup(std::string const& project, std::string const& zone,
                       std::string const& instance_group, Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInstanceGroup
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInstanceGroup(
-      NoAwaitTag, std::string const& project, std::string const& zone,
-      std::string const& instance_group, Options opts = {});
-
-  // clang-format off
-  ///
   /// Deletes the specified instance group. The instances in the group are not
   /// deleted. Note that instance group must not belong to a backend service.
   /// Read
   /// Deleting an instance group for more information.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.DeleteInstanceGroupRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.DeleteInstanceGroupRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L341}
-  ///
-  // clang-format on
+  StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInstanceGroup(
+      NoAwaitTag, std::string const& project, std::string const& zone,
+      std::string const& instance_group, Options opts = {});
+
+  /// Deletes the specified instance group. The instances in the group are not
+  /// deleted. Note that instance group must not belong to a backend service.
+  /// Read
+  /// Deleting an instance group for more information.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInstanceGroup(google::cloud::cpp::compute::instance_groups::v1::
                           DeleteInstanceGroupRequest const& request,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInstanceGroup
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified instance group. The instances in the group are not
+  /// deleted. Note that instance group must not belong to a backend service.
+  /// Read
+  /// Deleting an instance group for more information.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInstanceGroup(
       NoAwaitTag,
       google::cloud::cpp::compute::instance_groups::v1::
           DeleteInstanceGroupRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInstanceGroup
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified instance group. The instances in the group are not
+  /// deleted. Note that instance group must not belong to a backend service.
+  /// Read
+  /// Deleting an instance group for more information.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInstanceGroup(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified zonal instance group. Get a list of available zonal
   /// instance groups by making a list() request.
   ///
@@ -445,34 +197,10 @@ class InstanceGroupsClient {
   /// or regionInstanceGroupManagers
   /// methods instead.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where the instance group is located.
-  /// @param instance_group  The name of the instance group.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InstanceGroup])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.GetInstanceGroupRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L378}
-  /// [google.cloud.cpp.compute.v1.InstanceGroup]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_076.proto#L43}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::InstanceGroup> GetInstanceGroup(
       std::string const& project, std::string const& zone,
       std::string const& instance_group, Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns the specified zonal instance group. Get a list of available zonal
   /// instance groups by making a list() request.
   ///
@@ -480,164 +208,54 @@ class InstanceGroupsClient {
   /// or regionInstanceGroupManagers
   /// methods instead.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.GetInstanceGroupRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InstanceGroup])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.GetInstanceGroupRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L378}
-  /// [google.cloud.cpp.compute.v1.InstanceGroup]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_076.proto#L43}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::InstanceGroup> GetInstanceGroup(
       google::cloud::cpp::compute::instance_groups::v1::
           GetInstanceGroupRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates an instance group in the specified project using the
   /// parameters that are included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where you want to create the instance group.
-  /// @param instance_group_resource  The InstanceGroup for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.InsertInstanceGroupRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L393}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInstanceGroup(std::string const& project, std::string const& zone,
                       google::cloud::cpp::compute::v1::InstanceGroup const&
                           instance_group_resource,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInstanceGroup
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates an instance group in the specified project using the
+  /// parameters that are included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertInstanceGroup(
       NoAwaitTag, std::string const& project, std::string const& zone,
       google::cloud::cpp::compute::v1::InstanceGroup const&
           instance_group_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates an instance group in the specified project using the
   /// parameters that are included in the request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.InsertInstanceGroupRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.InsertInstanceGroupRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L393}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInstanceGroup(google::cloud::cpp::compute::instance_groups::v1::
                           InsertInstanceGroupRequest const& request,
                       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInstanceGroup
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates an instance group in the specified project using the
+  /// parameters that are included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertInstanceGroup(
       NoAwaitTag,
       google::cloud::cpp::compute::instance_groups::v1::
           InsertInstanceGroupRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInstanceGroup
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates an instance group in the specified project using the
+  /// parameters that are included in the request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInstanceGroup(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of zonal instance group resources contained within the
   /// specified zone.
   ///
@@ -645,42 +263,10 @@ class InstanceGroupsClient {
   /// or regionInstanceGroupManagers
   /// methods instead.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of thezone
-  ///  where the instance group is located.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceGroup], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.ListInstanceGroupsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L430}
-  /// [google.cloud.cpp.compute.v1.InstanceGroup]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_076.proto#L43}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceGroup>
   ListInstanceGroups(std::string const& project, std::string const& zone,
                      Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of zonal instance group resources contained within the
   /// specified zone.
   ///
@@ -688,84 +274,16 @@ class InstanceGroupsClient {
   /// or regionInstanceGroupManagers
   /// methods instead.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.ListInstanceGroupsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceGroup], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.ListInstanceGroupsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L430}
-  /// [google.cloud.cpp.compute.v1.InstanceGroup]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_076.proto#L43}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceGroup>
   ListInstanceGroups(google::cloud::cpp::compute::instance_groups::v1::
                          ListInstanceGroupsRequest request,
                      Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists the instances in the specified instance group.
   /// The orderBy query parameter is not supported.
   /// The filter query parameter is supported, but only for
   /// expressions that use `eq` (equal) or `ne` (not equal) operators.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/listInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where the instance group is located.
-  /// @param instance_group  The name of the instance group from which you want to generate a list
-  ///  of included instances.
-  /// @param instance_groups_list_instances_request_resource  The InstanceGroupsListInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceWithNamedPorts], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.ListInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L528}
-  /// [google.cloud.cpp.compute.v1.InstanceWithNamedPorts]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_076.proto#L115}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceWithNamedPorts>
   ListInstances(
       std::string const& project, std::string const& zone,
@@ -774,54 +292,17 @@ class InstanceGroupsClient {
           instance_groups_list_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists the instances in the specified instance group.
   /// The orderBy query parameter is not supported.
   /// The filter query parameter is supported, but only for
   /// expressions that use `eq` (equal) or `ne` (not equal) operators.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/listInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.ListInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceWithNamedPorts], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.ListInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L528}
-  /// [google.cloud.cpp.compute.v1.InstanceWithNamedPorts]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_076.proto#L115}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceWithNamedPorts>
   ListInstances(
       google::cloud::cpp::compute::instance_groups::v1::ListInstancesRequest
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Removes one or more instances from the specified instance group, but does
   /// not delete those instances.
   ///
@@ -830,36 +311,6 @@ class InstanceGroupsClient {
   /// connection draining, it can take up to 60 seconds after the connection
   /// draining duration before the VM instance is removed or deleted.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/removeInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where the instance group is located.
-  /// @param instance_group  The name of the instance group where the specified instances will be
-  ///  removed.
-  /// @param instance_groups_remove_instances_request_resource  The InstanceGroupsRemoveInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.RemoveInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L636}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> RemoveInstances(
       std::string const& project, std::string const& zone,
       std::string const& instance_group,
@@ -868,27 +319,6 @@ class InstanceGroupsClient {
               instance_groups_remove_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief RemoveInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveInstances(
-      NoAwaitTag, std::string const& project, std::string const& zone,
-      std::string const& instance_group,
-      google::cloud::cpp::compute::v1::
-          InstanceGroupsRemoveInstancesRequest const&
-              instance_groups_remove_instances_request_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Removes one or more instances from the specified instance group, but does
   /// not delete those instances.
   ///
@@ -897,104 +327,55 @@ class InstanceGroupsClient {
   /// connection draining, it can take up to 60 seconds after the connection
   /// draining duration before the VM instance is removed or deleted.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/removeInstances
+  StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveInstances(
+      NoAwaitTag, std::string const& project, std::string const& zone,
+      std::string const& instance_group,
+      google::cloud::cpp::compute::v1::
+          InstanceGroupsRemoveInstancesRequest const&
+              instance_groups_remove_instances_request_resource,
+      Options opts = {});
+
+  /// Removes one or more instances from the specified instance group, but does
+  /// not delete those instances.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.RemoveInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.RemoveInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L636}
-  ///
-  // clang-format on
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration before the VM instance is removed or deleted.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/removeInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> RemoveInstances(
       google::cloud::cpp::compute::instance_groups::v1::
           RemoveInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Removes one or more instances from the specified instance group, but does
+  /// not delete those instances.
   ///
-  /// @copybrief RemoveInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration before the VM instance is removed or deleted.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/removeInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> RemoveInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::instance_groups::v1::
           RemoveInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Removes one or more instances from the specified instance group, but does
+  /// not delete those instances.
   ///
-  /// @copybrief RemoveInstances
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration before the VM instance is removed or deleted.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/removeInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> RemoveInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the named ports for the specified instance group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/setNamedPorts
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone
-  ///  where the instance group is located.
-  /// @param instance_group  The name of the instance group where the named ports are updated.
-  /// @param instance_groups_set_named_ports_request_resource  The InstanceGroupsSetNamedPortsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.SetNamedPortsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L679}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetNamedPorts(
       std::string const& project, std::string const& zone,
       std::string const& instance_group,
@@ -1002,17 +383,8 @@ class InstanceGroupsClient {
           instance_groups_set_named_ports_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetNamedPorts
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the named ports for the specified instance group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/setNamedPorts
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetNamedPorts(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& instance_group,
@@ -1020,101 +392,29 @@ class InstanceGroupsClient {
           instance_groups_set_named_ports_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Sets the named ports for the specified instance group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/setNamedPorts
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.SetNamedPortsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.SetNamedPortsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L679}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetNamedPorts(
       google::cloud::cpp::compute::instance_groups::v1::
           SetNamedPortsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetNamedPorts
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the named ports for the specified instance group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/setNamedPorts
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetNamedPorts(
       NoAwaitTag,
       google::cloud::cpp::compute::instance_groups::v1::
           SetNamedPortsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetNamedPorts
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets the named ports for the specified instance group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/setNamedPorts
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetNamedPorts(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/testIamPermissions
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  The name of the zone for this request.
-  /// @param resource  Name or id of the resource for this request.
-  /// @param test_permissions_request_resource  The TestPermissionsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L721}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(
       std::string const& project, std::string const& zone,
@@ -1123,34 +423,8 @@ class InstanceGroupsClient {
           test_permissions_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns permissions that a caller has on the specified resource.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/instanceGroups/testIamPermissions
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.instance_groups.v1.TestIamPermissionsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.TestPermissionsResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.instance_groups.v1.TestIamPermissionsRequest]: @cloud_cpp_reference_link{google/cloud/compute/instance_groups/v1/instance_groups.proto#L721}
-  /// [google.cloud.cpp.compute.v1.TestPermissionsResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_177.proto#L30}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::TestPermissionsResponse>
   TestIamPermissions(google::cloud::cpp::compute::instance_groups::v1::
                          TestIamPermissionsRequest const& request,

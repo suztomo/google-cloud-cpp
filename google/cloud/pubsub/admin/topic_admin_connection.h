@@ -27,6 +27,7 @@
 #include "google/cloud/status_or.h"
 #include "google/cloud/stream_range.h"
 #include "google/cloud/version.h"
+#include "google/iam/v1/iam_policy.pb.h"
 #include "google/pubsub/v1/pubsub.pb.h"
 #include <memory>
 #include <string>
@@ -49,19 +50,9 @@ class TopicAdminRetryPolicy : public ::google::cloud::RetryPolicy {
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - More than a prescribed number of transient failures is detected.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class TopicAdminLimitedErrorCountRetryPolicy : public TopicAdminRetryPolicy {
  public:
-  /**
-   * Create an instance that tolerates up to @p maximum_failures transient
-   * errors.
-   *
-   * @note Disable the retry loop by providing an instance of this policy with
-   *     @p maximum_failures == 0.
-   */
   explicit TopicAdminLimitedErrorCountRetryPolicy(int maximum_failures)
       : impl_(maximum_failures) {}
 
@@ -101,32 +92,9 @@ class TopicAdminLimitedErrorCountRetryPolicy : public TopicAdminRetryPolicy {
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - The elapsed time in the retry loop exceeds a prescribed duration.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class TopicAdminLimitedTimeRetryPolicy : public TopicAdminRetryPolicy {
  public:
-  /**
-   * Constructor given a `std::chrono::duration<>` object.
-   *
-   * @tparam DurationRep a placeholder to match the `Rep` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the underlying
-   *     arithmetic type used to store the number of ticks. For our purposes it
-   *     is simply a formal parameter.
-   * @tparam DurationPeriod a placeholder to match the `Period` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the length of the
-   *     tick in seconds, expressed as a `std::ratio<>`. For our purposes it is
-   *     simply a formal parameter.
-   * @param maximum_duration the maximum time allowed before the policy expires.
-   *     While the application can express this time in any units they desire,
-   *     the class truncates to milliseconds.
-   *
-   * @see https://en.cppreference.com/w/cpp/chrono/duration for more information
-   *     about `std::chrono::duration`.
-   */
   template <typename DurationRep, typename DurationPeriod>
   explicit TopicAdminLimitedTimeRetryPolicy(
       std::chrono::duration<DurationRep, DurationPeriod> maximum_duration)
@@ -166,15 +134,6 @@ class TopicAdminLimitedTimeRetryPolicy : public TopicAdminRetryPolicy {
 
 /**
  * The `TopicAdminConnection` object for `TopicAdminClient`.
- *
- * This interface defines virtual methods for each of the user-facing overload
- * sets in `TopicAdminClient`. This allows users to inject custom behavior
- * (e.g., with a Google Mock object) when writing tests that use objects of type
- * `TopicAdminClient`.
- *
- * To create a concrete instance, see `MakeTopicAdminConnection()`.
- *
- * For mocking, see `pubsub_admin_mocks::MockTopicAdminConnection`.
  */
 class TopicAdminConnection {
  public:
@@ -218,35 +177,15 @@ class TopicAdminConnection {
 };
 
 /**
- * A factory function to construct an object of type `TopicAdminConnection`.
- *
- * The returned connection object should not be used directly; instead it
- * should be passed as an argument to the constructor of TopicAdminClient.
- *
- * The optional @p options argument may be used to configure aspects of the
- * returned `TopicAdminConnection`. Expected options are any of the types in
- * the following option lists:
- *
- * - `google::cloud::CommonOptionList`
- * - `google::cloud::GrpcOptionList`
- * - `google::cloud::UnifiedCredentialsOptionList`
- * - `google::cloud::pubsub_admin::TopicAdminPolicyOptionList`
- *
- * @note Unexpected options will be ignored. To log unexpected options instead,
- *     set `GOOGLE_CLOUD_CPP_ENABLE_CLOG=yes` in the environment.
- *
- * @param location Sets the prefix for the default `EndpointOption` value.
- * @param options (optional) Configure the `TopicAdminConnection` created by
- * this function.
+ * A factory function to construct an object of type
+ * `TopicAdminConnection`.
  */
 std::shared_ptr<TopicAdminConnection> MakeTopicAdminConnection(
     std::string const& location, Options options = {});
 
 /**
- * A factory function to construct an object of type `TopicAdminConnection`.
- *
- * This overload of `MakeTopicAdminConnection` does not require a location
- * argument, creating a connection to the global service endpoint.
+ * A factory function to construct an object of type
+ * `TopicAdminConnection`.
  */
 std::shared_ptr<TopicAdminConnection> MakeTopicAdminConnection(
     Options options = {});

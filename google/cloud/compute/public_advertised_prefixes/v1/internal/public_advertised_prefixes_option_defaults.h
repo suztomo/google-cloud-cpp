@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_public_advertised_prefixes_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options PublicAdvertisedPrefixesDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

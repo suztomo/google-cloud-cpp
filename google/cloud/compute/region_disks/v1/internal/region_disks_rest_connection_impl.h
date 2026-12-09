@@ -24,7 +24,6 @@
 #include "google/cloud/compute/region_disks/v1/region_disks_connection.h"
 #include "google/cloud/compute/region_disks/v1/region_disks_connection_idempotency_policy.h"
 #include "google/cloud/compute/region_disks/v1/region_disks_options.h"
-#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"

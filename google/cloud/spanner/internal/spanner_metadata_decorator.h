@@ -20,7 +20,6 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_SPANNER_INTERNAL_SPANNER_METADATA_DECORATOR_H
 
 #include "google/cloud/spanner/internal/spanner_stub.h"
-#include "google/cloud/options.h"
 #include "google/cloud/version.h"
 #include <map>
 #include <memory>

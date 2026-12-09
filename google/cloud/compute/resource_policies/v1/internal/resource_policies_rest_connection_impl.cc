@@ -17,9 +17,9 @@
 // source: google/cloud/compute/resource_policies/v1/resource_policies.proto
 
 #include "google/cloud/compute/resource_policies/v1/internal/resource_policies_rest_connection_impl.h"
-#include "google/cloud/compute/resource_policies/v1/internal/resource_policies_rest_stub_factory.h"
+#include "google/cloud/compute/resource_policies/v1/internal/resource_policies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -87,7 +87,6 @@ ResourcePoliciesRestConnectionImpl::AggregatedListResourcePolicies(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ResourcePoliciesRestConnectionImpl::DeleteResourcePolicy(
     google::cloud::cpp::compute::resource_policies::v1::
@@ -135,16 +134,16 @@ ResourcePoliciesRestConnectionImpl::DeleteResourcePolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -163,7 +162,6 @@ ResourcePoliciesRestConnectionImpl::DeleteResourcePolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ResourcePoliciesRestConnectionImpl::DeleteResourcePolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -202,20 +200,18 @@ ResourcePoliciesRestConnectionImpl::DeleteResourcePolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -250,7 +246,6 @@ ResourcePoliciesRestConnectionImpl::GetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ResourcePoliciesRestConnectionImpl::InsertResourcePolicy(
     google::cloud::cpp::compute::resource_policies::v1::
@@ -298,16 +293,16 @@ ResourcePoliciesRestConnectionImpl::InsertResourcePolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -326,7 +321,6 @@ ResourcePoliciesRestConnectionImpl::InsertResourcePolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ResourcePoliciesRestConnectionImpl::InsertResourcePolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -365,20 +359,18 @@ ResourcePoliciesRestConnectionImpl::InsertResourcePolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 
@@ -420,7 +412,6 @@ ResourcePoliciesRestConnectionImpl::ListResourcePolicies(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ResourcePoliciesRestConnectionImpl::PatchResourcePolicy(
     google::cloud::cpp::compute::resource_policies::v1::
@@ -468,16 +459,16 @@ ResourcePoliciesRestConnectionImpl::PatchResourcePolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     GetOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::region_operations::v1::
                     DeleteOperationRequest& r) {
+        r.set_operation(op);
         r.set_project(request.project());
         r.set_region(request.region());
-        r.set_operation(op);
       });
 }
 
@@ -496,7 +487,6 @@ ResourcePoliciesRestConnectionImpl::PatchResourcePolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 ResourcePoliciesRestConnectionImpl::PatchResourcePolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -535,20 +525,18 @@ ResourcePoliciesRestConnectionImpl::PatchResourcePolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::region_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
+        r.set_operation(info.operation);
         r.set_project(info.project);
         r.set_region(info.region);
-        r.set_operation(info.operation);
       });
 }
 

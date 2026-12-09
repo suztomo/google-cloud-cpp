@@ -18,9 +18,9 @@
 // google/cloud/compute/organization_security_policies/v1/organization_security_policies.proto
 
 #include "google/cloud/compute/organization_security_policies/v1/internal/organization_security_policies_rest_connection_impl.h"
-#include "google/cloud/compute/organization_security_policies/v1/internal/organization_security_policies_rest_stub_factory.h"
+#include "google/cloud/compute/organization_security_policies/v1/internal/organization_security_policies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -47,7 +47,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::
       options_(internal::MergeOptions(
           std::move(options),
           OrganizationSecurityPoliciesConnection::options())) {}
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::AddAssociation(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -98,18 +97,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddAssociation(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -127,7 +118,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddAssociation(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::AddAssociation(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -169,7 +159,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddAssociation(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -177,11 +166,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddAssociation(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::AddRule(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -232,18 +219,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddRule(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -261,7 +240,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::AddRule(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -303,7 +281,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddRule(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -311,11 +288,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::AddRule(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::CopyRules(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -366,18 +341,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::CopyRules(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -395,7 +362,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::CopyRules(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::CopyRules(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -437,7 +403,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::CopyRules(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -445,11 +410,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::CopyRules(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::DeleteSecurityPolicy(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -500,18 +463,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::DeleteSecurityPolicy(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -529,7 +484,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::DeleteSecurityPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::DeleteSecurityPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -571,7 +525,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::DeleteSecurityPolicy(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -579,7 +532,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::DeleteSecurityPolicy(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
@@ -631,7 +583,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::GetRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::InsertSecurityPolicy(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -682,18 +633,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::InsertSecurityPolicy(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -711,7 +654,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::InsertSecurityPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::InsertSecurityPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -753,7 +695,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::InsertSecurityPolicy(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -761,7 +702,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::InsertSecurityPolicy(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
@@ -842,7 +782,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::ListPreconfiguredExpressionSets(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::Move(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -893,18 +832,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::Move(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -922,7 +853,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::Move(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::Move(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -964,7 +894,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::Move(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -972,11 +901,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::Move(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::PatchSecurityPolicy(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -1027,18 +954,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchSecurityPolicy(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -1056,7 +975,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchSecurityPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::PatchSecurityPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1098,7 +1016,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchSecurityPolicy(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -1106,11 +1023,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchSecurityPolicy(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::PatchRule(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -1161,18 +1076,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchRule(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -1190,7 +1097,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::PatchRule(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1232,7 +1138,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchRule(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -1240,11 +1145,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::PatchRule(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::RemoveAssociation(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -1295,18 +1198,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveAssociation(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -1324,7 +1219,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveAssociation(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::RemoveAssociation(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1366,7 +1260,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveAssociation(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -1374,11 +1267,9 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveAssociation(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::RemoveRule(
     google::cloud::cpp::compute::organization_security_policies::v1::
@@ -1429,18 +1320,10 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveRule(
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::GetOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      },
+                    v1::GetOperationRequest& r) { r.set_operation(op); },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_organization_operations::
-                    v1::DeleteOperationRequest& r) {
-        // clang-format off
-      r.set_operation(op);
-        // clang-format on
-      });
+                    v1::DeleteOperationRequest& r) { r.set_operation(op); });
 }
 
 StatusOr<google::cloud::cpp::compute::v1::Operation>
@@ -1458,7 +1341,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveRule(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 OrganizationSecurityPoliciesRestConnectionImpl::RemoveRule(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -1500,7 +1382,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveRule(
                       v1::GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       },
       [operation](std::string const&,
@@ -1508,7 +1389,6 @@ OrganizationSecurityPoliciesRestConnectionImpl::RemoveRule(
                       v1::DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
         r.set_operation(info.operation);
       });
 }

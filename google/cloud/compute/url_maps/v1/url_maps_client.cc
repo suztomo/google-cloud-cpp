@@ -17,7 +17,9 @@
 // source: google/cloud/compute/url_maps/v1/url_maps.proto
 
 #include "google/cloud/compute/url_maps/v1/url_maps_client.h"
+#include "google/cloud/compute/url_maps/v1/url_maps_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

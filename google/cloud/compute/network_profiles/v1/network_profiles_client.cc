@@ -17,7 +17,9 @@
 // source: google/cloud/compute/network_profiles/v1/network_profiles.proto
 
 #include "google/cloud/compute/network_profiles/v1/network_profiles_client.h"
+#include "google/cloud/compute/network_profiles/v1/network_profiles_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

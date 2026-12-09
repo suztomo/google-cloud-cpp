@@ -72,7 +72,7 @@ Idempotency GlobalAddressesConnectionIdempotencyPolicy::SetLabels(
 Idempotency GlobalAddressesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::global_addresses::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<GlobalAddressesConnectionIdempotencyPolicy>

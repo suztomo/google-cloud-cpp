@@ -17,7 +17,9 @@
 // source: google/cloud/compute/interconnects/v1/interconnects.proto
 
 #include "google/cloud/compute/interconnects/v1/interconnects_client.h"
+#include "google/cloud/compute/interconnects/v1/interconnects_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

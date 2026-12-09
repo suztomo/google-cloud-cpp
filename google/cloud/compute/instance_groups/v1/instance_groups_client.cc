@@ -17,7 +17,9 @@
 // source: google/cloud/compute/instance_groups/v1/instance_groups.proto
 
 #include "google/cloud/compute/instance_groups/v1/instance_groups_client.h"
+#include "google/cloud/compute/instance_groups/v1/instance_groups_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

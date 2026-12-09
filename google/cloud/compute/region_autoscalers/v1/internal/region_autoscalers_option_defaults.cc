@@ -21,6 +21,9 @@
 #include "google/cloud/compute/region_autoscalers/v1/region_autoscalers_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,19 +35,17 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options RegionAutoscalersDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_REGION_AUTOSCALERS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_REGION_AUTOSCALERS_AUTHORITY",
       "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_region_autoscalers_v1::
                        RegionAutoscalersRetryPolicyOption>()) {
     options.set<
         compute_region_autoscalers_v1::RegionAutoscalersRetryPolicyOption>(
         compute_region_autoscalers_v1::RegionAutoscalersLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_region_autoscalers_v1::

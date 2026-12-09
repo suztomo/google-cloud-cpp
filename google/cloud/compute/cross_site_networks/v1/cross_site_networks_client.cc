@@ -17,7 +17,9 @@
 // source: google/cloud/compute/cross_site_networks/v1/cross_site_networks.proto
 
 #include "google/cloud/compute/cross_site_networks/v1/cross_site_networks_client.h"
+#include "google/cloud/compute/cross_site_networks/v1/cross_site_networks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

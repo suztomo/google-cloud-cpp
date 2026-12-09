@@ -18,7 +18,9 @@
 // google/cloud/compute/region_health_sources/v1/region_health_sources.proto
 
 #include "google/cloud/compute/region_health_sources/v1/region_health_sources_client.h"
+#include "google/cloud/compute/region_health_sources/v1/region_health_sources_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/node_types/v1/node_types.proto
 
 #include "google/cloud/compute/node_types/v1/node_types_client.h"
+#include "google/cloud/compute/node_types/v1/node_types_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -27,7 +27,6 @@ namespace google {
 namespace cloud {
 namespace compute_external_vpn_gateways_v1_internal {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
-
 Options ExternalVpnGatewaysDefaultOptions(Options options);
 
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_END

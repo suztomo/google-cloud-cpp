@@ -17,7 +17,9 @@
 // source: google/cloud/compute/security_policies/v1/security_policies.proto
 
 #include "google/cloud/compute/security_policies/v1/security_policies_client.h"
+#include "google/cloud/compute/security_policies/v1/security_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

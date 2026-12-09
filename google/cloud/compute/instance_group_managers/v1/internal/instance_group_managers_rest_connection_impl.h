@@ -25,7 +25,6 @@
 #include "google/cloud/compute/instance_group_managers/v1/instance_group_managers_options.h"
 #include "google/cloud/compute/instance_group_managers/v1/internal/instance_group_managers_rest_stub.h"
 #include "google/cloud/compute/instance_group_managers/v1/internal/instance_group_managers_retry_traits.h"
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"
@@ -163,11 +162,9 @@ class InstanceGroupManagersRestConnectionImpl
   ListErrors(google::cloud::cpp::compute::instance_group_managers::v1::
                  ListErrorsRequest request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::
-               InstanceGroupManagersListManagedInstancesResponse>
-  ListManagedInstances(
-      google::cloud::cpp::compute::instance_group_managers::v1::
-          ListManagedInstancesRequest const& request) override;
+  StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
+  ListManagedInstances(google::cloud::cpp::compute::instance_group_managers::
+                           v1::ListManagedInstancesRequest request) override;
 
   StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
   ListPerInstanceConfigs(

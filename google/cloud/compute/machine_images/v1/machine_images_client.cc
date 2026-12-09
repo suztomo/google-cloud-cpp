@@ -17,7 +17,9 @@
 // source: google/cloud/compute/machine_images/v1/machine_images.proto
 
 #include "google/cloud/compute/machine_images/v1/machine_images_client.h"
+#include "google/cloud/compute/machine_images/v1/machine_images_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

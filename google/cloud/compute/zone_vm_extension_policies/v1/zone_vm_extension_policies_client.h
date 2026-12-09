@@ -22,6 +22,8 @@
 
 #include "google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
@@ -30,41 +32,15 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_zone_vm_extension_policies_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the zoneVmExtensionPolicies resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies
-///
-/// This client uses ZoneVmExtensionPolicies version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class ZoneVmExtensionPoliciesClient {
  public:
   explicit ZoneVmExtensionPoliciesClient(
@@ -94,222 +70,58 @@ class ZoneVmExtensionPoliciesClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Deletes a specified zone VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request.
-  /// @param vm_extension_policy  Name of the zone VM extension policy to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.DeleteVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L101}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteVmExtensionPolicy(std::string const& project, std::string const& zone,
                           std::string const& vm_extension_policy,
                           Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteVmExtensionPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes a specified zone VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteVmExtensionPolicy(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& vm_extension_policy, Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes a specified zone VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.zone_vm_extension_policies.v1.DeleteVmExtensionPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.DeleteVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L101}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteVmExtensionPolicy(
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           DeleteVmExtensionPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteVmExtensionPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes a specified zone VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteVmExtensionPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           DeleteVmExtensionPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteVmExtensionPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes a specified zone VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteVmExtensionPolicy(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves details of a specific zone VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request.
-  /// @param vm_extension_policy  Name of the VM extension policy resource to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.VmExtensionPolicy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.v1.VmExtensionPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_181.proto#L25}
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.GetVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L137}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::VmExtensionPolicy>
   GetVmExtensionPolicy(std::string const& project, std::string const& zone,
                        std::string const& vm_extension_policy,
                        Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves details of a specific zone VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.zone_vm_extension_policies.v1.GetVmExtensionPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.VmExtensionPolicy])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.v1.VmExtensionPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_181.proto#L25}
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.GetVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L137}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::VmExtensionPolicy>
   GetVmExtensionPolicy(google::cloud::cpp::compute::zone_vm_extension_policies::
                            v1::GetVmExtensionPolicyRequest const& request,
                        Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a new zone-level VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request.
-  /// @param vm_extension_policy_resource  The VmExtensionPolicy for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.InsertVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L151}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertVmExtensionPolicy(
       std::string const& project, std::string const& zone,
@@ -317,206 +129,53 @@ class ZoneVmExtensionPoliciesClient {
           vm_extension_policy_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertVmExtensionPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a new zone-level VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertVmExtensionPolicy(
       NoAwaitTag, std::string const& project, std::string const& zone,
       google::cloud::cpp::compute::v1::VmExtensionPolicy const&
           vm_extension_policy_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a new zone-level VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/insert
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.zone_vm_extension_policies.v1.InsertVmExtensionPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.InsertVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L151}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertVmExtensionPolicy(
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           InsertVmExtensionPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertVmExtensionPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates a new zone-level VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation> InsertVmExtensionPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           InsertVmExtensionPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertVmExtensionPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates a new zone-level VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertVmExtensionPolicy(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists all VM extension policies within a specific zone for a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.VmExtensionPolicy], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.v1.VmExtensionPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_181.proto#L25}
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.ListZoneVmExtensionPoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L187}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::VmExtensionPolicy>
   ListZoneVmExtensionPolicies(std::string const& project,
                               std::string const& zone, Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists all VM extension policies within a specific zone for a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.zone_vm_extension_policies.v1.ListZoneVmExtensionPoliciesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.VmExtensionPolicy], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.v1.VmExtensionPolicy]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_181.proto#L25}
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.ListZoneVmExtensionPoliciesRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L187}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::VmExtensionPolicy>
   ListZoneVmExtensionPolicies(
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           ListZoneVmExtensionPoliciesRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Modifies an existing zone VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/update
-  ///
-  /// @param project  Project ID for this request.
-  /// @param zone  Name of the zone for this request.
-  /// @param vm_extension_policy  Name of the zone VM extension policy to update.
-  /// @param vm_extension_policy_resource  The VmExtensionPolicy for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.UpdateVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L284}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateVmExtensionPolicy(
       std::string const& project, std::string const& zone,
@@ -525,17 +184,8 @@ class ZoneVmExtensionPoliciesClient {
           vm_extension_policy_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateVmExtensionPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Modifies an existing zone VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/update
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateVmExtensionPolicy(
       NoAwaitTag, std::string const& project, std::string const& zone,
       std::string const& vm_extension_policy,
@@ -543,72 +193,24 @@ class ZoneVmExtensionPoliciesClient {
           vm_extension_policy_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Modifies an existing zone VM extension policy within a project.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/update
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.zone_vm_extension_policies.v1.UpdateVmExtensionPolicyRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.zone_vm_extension_policies.v1.UpdateVmExtensionPolicyRequest]: @cloud_cpp_reference_link{google/cloud/compute/zone_vm_extension_policies/v1/zone_vm_extension_policies.proto#L284}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateVmExtensionPolicy(
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           UpdateVmExtensionPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateVmExtensionPolicy
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Modifies an existing zone VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/update
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdateVmExtensionPolicy(
       NoAwaitTag,
       google::cloud::cpp::compute::zone_vm_extension_policies::v1::
           UpdateVmExtensionPolicyRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdateVmExtensionPolicy
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Modifies an existing zone VM extension policy within a project.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/zoneVmExtensionPolicies/update
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdateVmExtensionPolicy(
       google::cloud::cpp::compute::v1::Operation const& operation,

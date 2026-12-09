@@ -17,7 +17,9 @@
 // source: google/cloud/compute/autoscalers/v1/autoscalers.proto
 
 #include "google/cloud/compute/autoscalers/v1/autoscalers_client.h"
+#include "google/cloud/compute/autoscalers/v1/autoscalers_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

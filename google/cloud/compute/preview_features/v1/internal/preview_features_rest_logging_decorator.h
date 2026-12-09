@@ -19,11 +19,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PREVIEW_FEATURES_V1_INTERNAL_PREVIEW_FEATURES_REST_LOGGING_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_PREVIEW_FEATURES_V1_INTERNAL_PREVIEW_FEATURES_REST_LOGGING_DECORATOR_H
 
-#include "google/cloud/compute/global_operations/v1/global_operations.pb.h"
 #include "google/cloud/compute/preview_features/v1/internal/preview_features_rest_stub.h"
-#include "google/cloud/compute/preview_features/v1/preview_features.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

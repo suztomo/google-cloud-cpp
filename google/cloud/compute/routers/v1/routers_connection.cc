@@ -135,10 +135,12 @@ RoutersConnection::GetNatIpInfo(
   return Status(StatusCode::kUnimplemented, "not implemented");
 }
 
-StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
 RoutersConnection::GetNatMappingInfo(
-    google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&) {
-  return Status(StatusCode::kUnimplemented, "not implemented");
+    google::cloud::cpp::compute::routers::v1::
+        GetNatMappingInfoRequest) {  // NOLINT(performance-unnecessary-value-param)
+  return google::cloud::internal::MakeUnimplementedPaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>>();
 }
 
 StatusOr<google::cloud::cpp::compute::v1::RoutersGetRoutePolicyResponse>
@@ -185,22 +187,28 @@ RoutersConnection::ListRouters(
       StreamRange<google::cloud::cpp::compute::v1::Router>>();
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes>
+StreamRange<google::cloud::cpp::compute::v1::BgpRoute>
 RoutersConnection::ListBgpRoutes(
-    google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&) {
-  return Status(StatusCode::kUnimplemented, "not implemented");
+    google::cloud::cpp::compute::routers::v1::
+        ListBgpRoutesRequest) {  // NOLINT(performance-unnecessary-value-param)
+  return google::cloud::internal::MakeUnimplementedPaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::BgpRoute>>();
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets>
+StreamRange<google::cloud::cpp::compute::v1::NamedSet>
 RoutersConnection::ListNamedSets(
-    google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&) {
-  return Status(StatusCode::kUnimplemented, "not implemented");
+    google::cloud::cpp::compute::routers::v1::
+        ListNamedSetsRequest) {  // NOLINT(performance-unnecessary-value-param)
+  return google::cloud::internal::MakeUnimplementedPaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::NamedSet>>();
 }
 
-StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
+StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>
 RoutersConnection::ListRoutePolicies(
-    google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&) {
-  return Status(StatusCode::kUnimplemented, "not implemented");
+    google::cloud::cpp::compute::routers::v1::
+        ListRoutePoliciesRequest) {  // NOLINT(performance-unnecessary-value-param)
+  return google::cloud::internal::MakeUnimplementedPaginationRange<
+      StreamRange<google::cloud::cpp::compute::v1::RoutePolicy>>();
 }
 
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>

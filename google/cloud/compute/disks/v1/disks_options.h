@@ -33,8 +33,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct DisksRetryPolicyOption {
   using Type = std::shared_ptr<DisksRetryPolicy>;
@@ -42,8 +40,6 @@ struct DisksRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct DisksBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -51,8 +47,6 @@ struct DisksBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct DisksConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<DisksConnectionIdempotencyPolicy>;
@@ -61,8 +55,6 @@ struct DisksConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct DisksPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -70,8 +62,6 @@ struct DisksPollingPolicyOption {
 
 /**
  * The options applicable to Disks.
- *
- * @ingroup google-cloud-compute-options
  */
 using DisksPolicyOptionList =
     OptionList<DisksRetryPolicyOption, DisksBackoffPolicyOption,

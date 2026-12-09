@@ -17,7 +17,9 @@
 // source: google/cloud/compute/resource_policies/v1/resource_policies.proto
 
 #include "google/cloud/compute/resource_policies/v1/resource_policies_client.h"
+#include "google/cloud/compute/resource_policies/v1/resource_policies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -18,7 +18,9 @@
 // google/cloud/compute/network_edge_security_services/v1/network_edge_security_services.proto
 
 #include "google/cloud/compute/network_edge_security_services/v1/network_edge_security_services_client.h"
+#include "google/cloud/compute/network_edge_security_services/v1/network_edge_security_services_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

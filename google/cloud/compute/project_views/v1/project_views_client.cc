@@ -17,7 +17,9 @@
 // source: google/cloud/compute/project_views/v1/project_views.proto
 
 #include "google/cloud/compute/project_views/v1/project_views_client.h"
+#include "google/cloud/compute/project_views/v1/project_views_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

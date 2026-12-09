@@ -1,0 +1,239 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+language: cpp
+repo: googleapis/google-cloud-cpp
+sources:
+  googleapis:
+    commit: 57aa4dbce5d23b2115b2732b10dcb7ddc8e8698d
+    sha256: 8cbdbd7b67d3ed5e09b5e3e8c4c46c340263a3b1d47bbc5171ef07e215ee2c5c
+  protobuf:
+    commit: 35cd01f9fe9afbeea38cc7b979a3b6bfcde82c03
+    sha256: f8264c6e56b1fe59d06aa1b99ee81f76246ed2b46cf2c86b8a50f8482fa05665
+    subpath: src
+  discovery:
+    commit: 9f8a165ecc629ec648b3bf96353eceb9d7e1ed88
+    sha256: e0abe22b1cdb02a1e2debefa97b290e1ea33682a4cbc0b677ca3894f408ab3c0
+
+libraries:
+  - name: secretmanager
+    output: google/cloud/secretmanager/v1
+    cpp:
+      modules:
+        - service_proto: google/cloud/secretmanager/v1/service.proto
+          output: google/cloud/secretmanager/v1
+          copyright_year: "2021"
+          retryable_status_codes:
+            - kUnavailable
+          keep:
+            - .repo-metadata.json
+
+  - name: storage
+    output: google/cloud/storage
+    cpp:
+      modules:
+        - service_proto: google/storage/v2/storage.proto
+          output: google/cloud/storage
+          copyright_year: "2022"
+          staging_clean: true
+          omit_client: true
+          omit_connection: true
+          omit_stub_factory: true
+          omit_repo_metadata: true
+          generate_round_robin_decorator: true
+          gen_async_rpcs:
+            - ComposeObject
+            - DeleteObject
+            - GetBucket
+            - ReadObject
+            - RewriteObject
+            - StartResumableWrite
+            - QueryWriteStatus
+            - WriteObject
+          omitted_rpcs:
+            - GetServiceAccount
+            - CreateHmacKey
+            - DeleteHmacKey
+            - GetHmacKey
+            - ListHmacKeys
+            - UpdateHmacKey
+            - DeleteNotificationConfig
+            - GetNotificationConfig
+            - CreateNotificationConfig
+            - ListNotificationConfigs
+
+  - name: spanner
+    output: google/cloud/spanner
+    cpp:
+      modules:
+        - service_proto: google/spanner/v1/spanner.proto
+          output: google/cloud/spanner
+          copyright_year: "2023"
+          staging_clean: true
+          omit_client: true
+          omit_connection: true
+          omit_stub_factory: true
+          omit_repo_metadata: true
+          experimental_operation_context: true
+          omitted_rpcs:
+            - GetSession
+            - ListSessions
+            - Read
+          gen_async_rpcs:
+            - CreateSession
+            - BatchCreateSessions
+            - DeleteSession
+            - ExecuteSql
+        - service_proto: google/spanner/admin/database/v1/spanner_database_admin.proto
+          output: google/cloud/spanner/admin
+          copyright_year: "2021"
+          service_endpoint_env_var: GOOGLE_CLOUD_CPP_SPANNER_DEFAULT_ENDPOINT
+          emulator_endpoint_env_var: SPANNER_EMULATOR_HOST
+          retryable_status_codes:
+            - kUnavailable
+          generate_rest_transport: true
+          omit_repo_metadata: true
+          omitted_rpcs:
+            - InternalUpdateGraphOperation
+          keep:
+            - integration_tests
+            - samples/BUILD.bazel
+            - samples/CMakeLists.txt
+        - service_proto: google/spanner/admin/instance/v1/spanner_instance_admin.proto
+          output: google/cloud/spanner/admin
+          copyright_year: "2021"
+          service_endpoint_env_var: GOOGLE_CLOUD_CPP_SPANNER_DEFAULT_ENDPOINT
+          emulator_endpoint_env_var: SPANNER_EMULATOR_HOST
+          retryable_status_codes:
+            - kUnavailable
+          generate_rest_transport: true
+          omit_repo_metadata: true
+          keep:
+            - integration_tests
+            - samples/BUILD.bazel
+            - samples/CMakeLists.txt
+
+  - name: pubsub
+    output: google/cloud/pubsub
+    cpp:
+      modules:
+        - service_proto: google/pubsub/v1/pubsub.proto
+          output: google/cloud/pubsub
+          copyright_year: "2022"
+          staging_clean: true
+          omit_client: true
+          omit_connection: true
+          omit_stub_factory: true
+          omit_repo_metadata: true
+          generate_round_robin_decorator: true
+          endpoint_location_style: LOCATION_OPTIONALLY_DEPENDENT
+          omitted_rpcs:
+            - Acknowledge
+            - ModifyAckDeadline
+            - "Pull(std::string const&, bool, std::int32_t)"
+          gen_async_rpcs:
+            - StreamingPull
+            - Acknowledge
+            - ModifyAckDeadline
+            - Publish
+        - service_proto: google/pubsub/v1/pubsub.proto
+          output: google/cloud/pubsub/admin
+          copyright_year: "2023"
+          retryable_status_codes:
+            - kUnavailable
+          emulator_endpoint_env_var: PUBSUB_EMULATOR_HOST
+          endpoint_location_style: LOCATION_OPTIONALLY_DEPENDENT
+          omit_repo_metadata: true
+          omitted_rpcs:
+            - Acknowledge
+            - ModifyAckDeadline
+            - Publish
+            - "Pull(std::string const&, bool, std::int32_t)"
+            - Pull
+            - StreamingPull
+          service_name_mapping:
+            Publisher: TopicAdmin
+            Subscriber: SubscriptionAdmin
+          service_name_to_comment:
+            TopicAdmin: " A service to manipulate topics."
+            SubscriptionAdmin: " A service to manipulate subscriptions."
+          keep:
+            - samples/BUILD.bazel
+            - samples/CMakeLists.txt
+        - service_proto: google/pubsub/v1/schema.proto
+          output: google/cloud/pubsub
+          copyright_year: "2023"
+          staging_clean: true
+          retryable_status_codes:
+            - kUnavailable
+          emulator_endpoint_env_var: PUBSUB_EMULATOR_HOST
+          endpoint_location_style: LOCATION_OPTIONALLY_DEPENDENT
+
+  - name: compute
+    output: google/cloud/compute
+    copyright_year: "2023"
+    roots:
+      - protos
+      - googleapis
+      - protobuf-src
+    cpp:
+      auto_discover_protos: protos/google/cloud/compute/*/v1/*.proto
+      excluded_services:
+        - future_reservations
+      defaults:
+        generate_grpc_transport: false
+        generate_rest_transport: true
+        omit_repo_metadata: true
+        retryable_status_codes:
+          - kUnavailable
+        keep:
+          - "*_proto_export.h"
+      copyright_year_overrides:
+        advice: "2026"
+        cross_site_networks: "2026"
+        global_frontend_settings: "2026"
+        global_vm_extension_policies: "2026"
+        hosts: "2026"
+        image_views: "2026"
+        instance_group_manager_resize_requests: "2024"
+        instance_settings: "2024"
+        instant_snapshot_groups: "2026"
+        instant_snapshots: "2024"
+        interconnect_attachment_groups: "2025"
+        interconnect_groups: "2025"
+        managed_rulesets: "2026"
+        network_profiles: "2025"
+        organization_security_policies: "2026"
+        preview_features: "2026"
+        project_views: "2026"
+        region_backend_buckets: "2026"
+        region_composite_health_checks: "2026"
+        region_health_aggregation_policies: "2026"
+        region_health_sources: "2026"
+        region_instance_group_manager_resize_requests: "2026"
+        region_instant_snapshot_groups: "2026"
+        region_instant_snapshots: "2024"
+        region_snapshot_settings: "2026"
+        region_snapshots: "2026"
+        region_zones: "2024"
+        reliability_risks: "2026"
+        reservation_blocks: "2025"
+        reservation_slots: "2026"
+        reservation_sub_blocks: "2025"
+        rollout_plans: "2026"
+        rollouts: "2026"
+        storage_pool_types: "2024"
+        storage_pools: "2024"
+        wire_groups: "2026"
+        zone_vm_extension_policies: "2026"

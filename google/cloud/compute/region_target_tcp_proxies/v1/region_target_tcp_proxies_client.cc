@@ -18,7 +18,9 @@
 // google/cloud/compute/region_target_tcp_proxies/v1/region_target_tcp_proxies.proto
 
 #include "google/cloud/compute/region_target_tcp_proxies/v1/region_target_tcp_proxies_client.h"
+#include "google/cloud/compute/region_target_tcp_proxies/v1/region_target_tcp_proxies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -17,10 +17,10 @@
 // source: google/spanner/admin/database/v1/spanner_database_admin.proto
 
 #include "google/cloud/spanner/admin/internal/database_admin_rest_connection_impl.h"
-#include "google/cloud/spanner/admin/internal/database_admin_rest_stub_factory.h"
+#include "google/cloud/spanner/admin/internal/database_admin_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
 #include "google/cloud/internal/async_rest_long_running_operation.h"
+#include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
 #include "google/cloud/internal/rest_retry_loop.h"
@@ -76,7 +76,6 @@ DatabaseAdminRestConnectionImpl::ListDatabases(
         return result;
       });
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Database>>
 DatabaseAdminRestConnectionImpl::CreateDatabase(
     google::spanner::admin::database::v1::CreateDatabaseRequest const&
@@ -132,7 +131,6 @@ DatabaseAdminRestConnectionImpl::CreateDatabase(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Database>>
 DatabaseAdminRestConnectionImpl::CreateDatabase(
     google::longrunning::Operation const& operation) {
@@ -184,7 +182,6 @@ DatabaseAdminRestConnectionImpl::GetDatabase(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Database>>
 DatabaseAdminRestConnectionImpl::UpdateDatabase(
     google::spanner::admin::database::v1::UpdateDatabaseRequest const&
@@ -240,7 +237,6 @@ DatabaseAdminRestConnectionImpl::UpdateDatabase(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Database>>
 DatabaseAdminRestConnectionImpl::UpdateDatabase(
     google::longrunning::Operation const& operation) {
@@ -277,7 +273,6 @@ DatabaseAdminRestConnectionImpl::UpdateDatabase(
           google::spanner::admin::database::v1::Database>,
       polling_policy(*current), __func__);
 }
-
 future<
     StatusOr<google::spanner::admin::database::v1::UpdateDatabaseDdlMetadata>>
 DatabaseAdminRestConnectionImpl::UpdateDatabaseDdl(
@@ -335,7 +330,6 @@ DatabaseAdminRestConnectionImpl::UpdateDatabaseDdl(
       },
       *current, request, __func__);
 }
-
 future<
     StatusOr<google::spanner::admin::database::v1::UpdateDatabaseDdlMetadata>>
 DatabaseAdminRestConnectionImpl::UpdateDatabaseDdl(
@@ -443,7 +437,6 @@ DatabaseAdminRestConnectionImpl::TestIamPermissions(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Backup>>
 DatabaseAdminRestConnectionImpl::CreateBackup(
     google::spanner::admin::database::v1::CreateBackupRequest const& request) {
@@ -497,7 +490,6 @@ DatabaseAdminRestConnectionImpl::CreateBackup(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Backup>>
 DatabaseAdminRestConnectionImpl::CreateBackup(
     google::longrunning::Operation const& operation) {
@@ -534,7 +526,6 @@ DatabaseAdminRestConnectionImpl::CreateBackup(
           google::spanner::admin::database::v1::Backup>,
       polling_policy(*current), __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Backup>>
 DatabaseAdminRestConnectionImpl::CopyBackup(
     google::spanner::admin::database::v1::CopyBackupRequest const& request) {
@@ -588,7 +579,6 @@ DatabaseAdminRestConnectionImpl::CopyBackup(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Backup>>
 DatabaseAdminRestConnectionImpl::CopyBackup(
     google::longrunning::Operation const& operation) {
@@ -705,7 +695,6 @@ DatabaseAdminRestConnectionImpl::ListBackups(
         return result;
       });
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Database>>
 DatabaseAdminRestConnectionImpl::RestoreDatabase(
     google::spanner::admin::database::v1::RestoreDatabaseRequest const&
@@ -761,7 +750,6 @@ DatabaseAdminRestConnectionImpl::RestoreDatabase(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::spanner::admin::database::v1::Database>>
 DatabaseAdminRestConnectionImpl::RestoreDatabase(
     google::longrunning::Operation const& operation) {

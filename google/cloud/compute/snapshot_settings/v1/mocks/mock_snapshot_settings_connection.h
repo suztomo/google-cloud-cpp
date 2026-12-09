@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_SNAPSHOT_SETTINGS_V1_MOCKS_MOCK_SNAPSHOT_SETTINGS_CONNECTION_H
 
 #include "google/cloud/compute/snapshot_settings/v1/snapshot_settings_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `SnapshotSettingsConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `SnapshotSettingsClient`. To do so,
- * construct an object of type `SnapshotSettingsClient` with an instance of this
- * class. Then use the Google Test framework functions to program the behavior
- * of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockSnapshotSettingsConnection
     : public compute_snapshot_settings_v1::SnapshotSettingsConnection {
@@ -53,42 +41,18 @@ class MockSnapshotSettingsConnection
                    GetSnapshotSettingsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchSnapshotSettings(Matcher<google::cloud::cpp::compute::snapshot_settings::v1::PatchSnapshotSettingsRequest
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchSnapshotSettings,
               (google::cloud::cpp::compute::snapshot_settings::v1::
                    PatchSnapshotSettingsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// EXPECT_CALL(*mock, PatchSnapshotSettings(_, _))
-  /// @endcode
   MOCK_METHOD(StatusOr<google::cloud::cpp::compute::v1::Operation>,
               PatchSnapshotSettings,
               (NoAwaitTag, google::cloud::cpp::compute::snapshot_settings::v1::
                                PatchSnapshotSettingsRequest const& request),
               (override));
 
-  /// To disambiguate calls, use:
-  ///
-  /// @code
-  /// using ::testing::_;
-  /// using ::testing::Matcher;
-  /// EXPECT_CALL(*mock,
-  /// PatchSnapshotSettings(Matcher<google::cloud::cpp::compute::v1::Operation
-  /// const&>(_)))
-  /// @endcode
   MOCK_METHOD(future<StatusOr<google::cloud::cpp::compute::v1::Operation>>,
               PatchSnapshotSettings,
               (google::cloud::cpp::compute::v1::Operation const& operation),

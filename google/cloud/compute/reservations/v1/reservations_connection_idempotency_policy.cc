@@ -88,7 +88,7 @@ Idempotency ReservationsConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency ReservationsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::reservations::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency ReservationsConnectionIdempotencyPolicy::UpdateReservation(

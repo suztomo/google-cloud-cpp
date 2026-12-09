@@ -287,7 +287,7 @@ Idempotency InstancesConnectionIdempotencyPolicy::Suspend(
 Idempotency InstancesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::instances::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency InstancesConnectionIdempotencyPolicy::UpdateInstance(

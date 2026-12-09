@@ -19,6 +19,7 @@
 #include "google/cloud/pubsub/internal/subscriber_round_robin_decorator.h"
 #include <memory>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 // Must be included last.
@@ -73,7 +74,7 @@ StatusOr<google::pubsub::v1::PullResponse> SubscriberRoundRobin::Pull(
   return Child()->Pull(context, options, request);
 }
 
-std::unique_ptr<google::cloud::AsyncStreamingReadWriteRpc<
+std::unique_ptr<::google::cloud::AsyncStreamingReadWriteRpc<
     google::pubsub::v1::StreamingPullRequest,
     google::pubsub::v1::StreamingPullResponse>>
 SubscriberRoundRobin::AsyncStreamingPull(

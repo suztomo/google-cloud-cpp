@@ -17,7 +17,9 @@
 // source: google/cloud/compute/routes/v1/routes.proto
 
 #include "google/cloud/compute/routes/v1/routes_client.h"
+#include "google/cloud/compute/routes/v1/routes_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

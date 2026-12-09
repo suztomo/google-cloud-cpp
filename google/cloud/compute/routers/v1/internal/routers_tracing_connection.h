@@ -94,9 +94,9 @@ class RoutersTracingConnection : public compute_routers_v1::RoutersConnection {
       google::cloud::cpp::compute::routers::v1::GetNatIpInfoRequest const&
           request) override;
 
-  StatusOr<google::cloud::cpp::compute::v1::VmEndpointNatMappingsList>
+  StreamRange<google::cloud::cpp::compute::v1::VmEndpointNatMappings>
   GetNatMappingInfo(
-      google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest const&
+      google::cloud::cpp::compute::routers::v1::GetNatMappingInfoRequest
           request) override;
 
   StatusOr<google::cloud::cpp::compute::v1::RoutersGetRoutePolicyResponse>
@@ -125,17 +125,16 @@ class RoutersTracingConnection : public compute_routers_v1::RoutersConnection {
       google::cloud::cpp::compute::routers::v1::ListRoutersRequest request)
       override;
 
-  StatusOr<google::cloud::cpp::compute::v1::RoutersListBgpRoutes> ListBgpRoutes(
-      google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest const&
-          request) override;
+  StreamRange<google::cloud::cpp::compute::v1::BgpRoute> ListBgpRoutes(
+      google::cloud::cpp::compute::routers::v1::ListBgpRoutesRequest request)
+      override;
 
-  StatusOr<google::cloud::cpp::compute::v1::RoutersListNamedSets> ListNamedSets(
-      google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest const&
-          request) override;
+  StreamRange<google::cloud::cpp::compute::v1::NamedSet> ListNamedSets(
+      google::cloud::cpp::compute::routers::v1::ListNamedSetsRequest request)
+      override;
 
-  StatusOr<google::cloud::cpp::compute::v1::RoutersListRoutePolicies>
-  ListRoutePolicies(
-      google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest const&
+  StreamRange<google::cloud::cpp::compute::v1::RoutePolicy> ListRoutePolicies(
+      google::cloud::cpp::compute::routers::v1::ListRoutePoliciesRequest
           request) override;
 
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> PatchRouter(

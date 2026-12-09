@@ -22,48 +22,25 @@
 
 #include "google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/no_await_tag.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
+#include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_region_instance_group_managers_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the regionInstanceGroupManagers resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers
-///
-/// This client uses RegionInstanceGroupManagers version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class RegionInstanceGroupManagersClient {
  public:
   explicit RegionInstanceGroupManagersClient(
@@ -95,54 +72,24 @@ class RegionInstanceGroupManagersClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Flags the specified instances to be immediately removed from the managed
   /// instance group. Abandoning an instance does not delete the
   /// instance, but it does remove the instance from any target pools that are
-  /// applied by the managed instance group. This method reduces thetargetSize of
-  /// the managed instance group by the
-  /// number of instances that you abandon. This operation is marked asDONE when
-  /// the action is scheduled even if the instances have
-  /// not yet been removed from the group. You must separately verify the
-  /// status of the abandoning action with thelistmanagedinstances
+  /// applied by the managed instance group. This method reduces thetargetSize
+  /// of the managed instance group by the number of instances that you abandon.
+  /// This operation is marked asDONE when the action is scheduled even if the
+  /// instances have not yet been removed from the group. You must separately
+  /// verify the status of the abandoning action with thelistmanagedinstances
   /// method.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/abandonInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_abandon_instances_request_resource  The RegionInstanceGroupManagersAbandonInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.AbandonInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L531}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AbandonInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -151,17 +98,24 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_abandon_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances to be immediately removed from the managed
+  /// instance group. Abandoning an instance does not delete the
+  /// instance, but it does remove the instance from any target pools that are
+  /// applied by the managed instance group. This method reduces thetargetSize
+  /// of the managed instance group by the number of instances that you abandon.
+  /// This operation is marked asDONE when the action is scheduled even if the
+  /// instances have not yet been removed from the group. You must separately
+  /// verify the status of the abandoning action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief AbandonInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/abandonInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> AbandonInstances(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -170,123 +124,77 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_abandon_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances to be immediately removed from the managed
   /// instance group. Abandoning an instance does not delete the
   /// instance, but it does remove the instance from any target pools that are
-  /// applied by the managed instance group. This method reduces thetargetSize of
-  /// the managed instance group by the
-  /// number of instances that you abandon. This operation is marked asDONE when
-  /// the action is scheduled even if the instances have
-  /// not yet been removed from the group. You must separately verify the
-  /// status of the abandoning action with thelistmanagedinstances
+  /// applied by the managed instance group. This method reduces thetargetSize
+  /// of the managed instance group by the number of instances that you abandon.
+  /// This operation is marked asDONE when the action is scheduled even if the
+  /// instances have not yet been removed from the group. You must separately
+  /// verify the status of the abandoning action with thelistmanagedinstances
   /// method.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/abandonInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.AbandonInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.AbandonInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L531}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AbandonInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           AbandonInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances to be immediately removed from the managed
+  /// instance group. Abandoning an instance does not delete the
+  /// instance, but it does remove the instance from any target pools that are
+  /// applied by the managed instance group. This method reduces thetargetSize
+  /// of the managed instance group by the number of instances that you abandon.
+  /// This operation is marked asDONE when the action is scheduled even if the
+  /// instances have not yet been removed from the group. You must separately
+  /// verify the status of the abandoning action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief AbandonInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/abandonInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> AbandonInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           AbandonInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances to be immediately removed from the managed
+  /// instance group. Abandoning an instance does not delete the
+  /// instance, but it does remove the instance from any target pools that are
+  /// applied by the managed instance group. This method reduces thetargetSize
+  /// of the managed instance group by the number of instances that you abandon.
+  /// This operation is marked asDONE when the action is scheduled even if the
+  /// instances have not yet been removed from the group. You must separately
+  /// verify the status of the abandoning action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief AbandonInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/abandonInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> AbandonInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Apply updates to selected instances the managed instance group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/applyUpdatesToInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request, should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group, should conform to RFC1035.
-  /// @param region_instance_group_managers_apply_updates_request_resource  The RegionInstanceGroupManagersApplyUpdatesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ApplyUpdatesToInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L575}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   ApplyUpdatesToInstances(
       std::string const& project, std::string const& region,
@@ -296,17 +204,8 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_apply_updates_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief ApplyUpdatesToInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Apply updates to selected instances the managed instance group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/applyUpdatesToInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> ApplyUpdatesToInstances(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -315,118 +214,36 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_apply_updates_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Apply updates to selected instances the managed instance group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/applyUpdatesToInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ApplyUpdatesToInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ApplyUpdatesToInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L575}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   ApplyUpdatesToInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ApplyUpdatesToInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief ApplyUpdatesToInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Apply updates to selected instances the managed instance group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/applyUpdatesToInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> ApplyUpdatesToInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ApplyUpdatesToInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief ApplyUpdatesToInstances
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Apply updates to selected instances the managed instance group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/applyUpdatesToInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   ApplyUpdatesToInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// Creates instances with per-instance configurations in this regional managed
-  /// instance group. Instances are created using the current instance template.
-  /// The create instances operation is marked DONE if
-  /// the createInstances request is successful. The underlying
-  /// actions take additional time. You must separately verify the status of
-  /// thecreating or actions with the listmanagedinstances
-  /// method.
+  /// Creates instances with per-instance configurations in this regional
+  /// managed instance group. Instances are created using the current instance
+  /// template. The create instances operation is marked DONE if the
+  /// createInstances request is successful. The underlying actions take
+  /// additional time. You must separately verify the status of thecreating or
+  /// actions with the listmanagedinstances method.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/createInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  The name of theregion
-  ///  where the managed instance group is located.
-  ///  It should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group.
-  ///  It should conform to RFC1035.
-  /// @param region_instance_group_managers_create_instances_request_resource  The RegionInstanceGroupManagersCreateInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.CreateInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L604}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> CreateInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -435,17 +252,13 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_create_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief CreateInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates instances with per-instance configurations in this regional
+  /// managed instance group. Instances are created using the current instance
+  /// template. The create instances operation is marked DONE if the
+  /// createInstances request is successful. The underlying actions take
+  /// additional time. You must separately verify the status of thecreating or
+  /// actions with the listmanagedinstances method.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/createInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> CreateInstances(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -454,188 +267,72 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_create_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// Creates instances with per-instance configurations in this regional managed
-  /// instance group. Instances are created using the current instance template.
-  /// The create instances operation is marked DONE if
-  /// the createInstances request is successful. The underlying
-  /// actions take additional time. You must separately verify the status of
-  /// thecreating or actions with the listmanagedinstances
-  /// method.
+  /// Creates instances with per-instance configurations in this regional
+  /// managed instance group. Instances are created using the current instance
+  /// template. The create instances operation is marked DONE if the
+  /// createInstances request is successful. The underlying actions take
+  /// additional time. You must separately verify the status of thecreating or
+  /// actions with the listmanagedinstances method.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/createInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.CreateInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.CreateInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L604}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> CreateInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           CreateInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief CreateInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Creates instances with per-instance configurations in this regional
+  /// managed instance group. Instances are created using the current instance
+  /// template. The create instances operation is marked DONE if the
+  /// createInstances request is successful. The underlying actions take
+  /// additional time. You must separately verify the status of thecreating or
+  /// actions with the listmanagedinstances method.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/createInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> CreateInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           CreateInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief CreateInstances
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Creates instances with per-instance configurations in this regional
+  /// managed instance group. Instances are created using the current instance
+  /// template. The create instances operation is marked DONE if the
+  /// createInstances request is successful. The underlying actions take
+  /// additional time. You must separately verify the status of thecreating or
+  /// actions with the listmanagedinstances method.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/createInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> CreateInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified managed instance group and all of the instances
   /// in that group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/delete
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group to delete.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.DeleteInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L650}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInstanceGroupManager(std::string const& project,
                              std::string const& region,
                              std::string const& instance_group_manager,
                              Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInstanceGroupManager
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified managed instance group and all of the instances
+  /// in that group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   DeleteInstanceGroupManager(NoAwaitTag, std::string const& project,
                              std::string const& region,
                              std::string const& instance_group_manager,
                              Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes the specified managed instance group and all of the instances
   /// in that group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/delete
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.DeleteInstanceGroupManagerRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.DeleteInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L650}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInstanceGroupManager(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           DeleteInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInstanceGroupManager
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes the specified managed instance group and all of the instances
+  /// in that group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/delete
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   DeleteInstanceGroupManager(
       NoAwaitTag,
@@ -643,68 +340,31 @@ class RegionInstanceGroupManagersClient {
           DeleteInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeleteInstanceGroupManager
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes the specified managed instance group and all of the instances
+  /// in that group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/delete
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeleteInstanceGroupManager(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// immediately deleted. The instances are also removed from any target
-  /// pools of which they were a member. This method reduces thetargetSize of the
-  /// managed instance group by the number of
-  /// instances that you delete.
-  /// The deleteInstances operation is marked DONE if
-  /// the deleteInstances request is successful. The underlying
-  /// actions take additional time. You must separately verify the status of
-  /// thedeleting action with thelistmanagedinstances
-  /// method.
+  /// pools of which they were a member. This method reduces thetargetSize of
+  /// the managed instance group by the number of instances that you delete. The
+  /// deleteInstances operation is marked DONE if the deleteInstances request is
+  /// successful. The underlying actions take additional time. You must
+  /// separately verify the status of thedeleting action with
+  /// thelistmanagedinstances method.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deleteInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_delete_instances_request_resource  The RegionInstanceGroupManagersDeleteInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.DeleteInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L692}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> DeleteInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -713,17 +373,23 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_delete_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately deleted. The instances are also removed from any target
+  /// pools of which they were a member. This method reduces thetargetSize of
+  /// the managed instance group by the number of instances that you delete. The
+  /// deleteInstances operation is marked DONE if the deleteInstances request is
+  /// successful. The underlying actions take additional time. You must
+  /// separately verify the status of thedeleting action with
+  /// thelistmanagedinstances method.
   ///
-  /// @copybrief DeleteInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deleteInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInstances(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -732,124 +398,75 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_delete_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// immediately deleted. The instances are also removed from any target
-  /// pools of which they were a member. This method reduces thetargetSize of the
-  /// managed instance group by the number of
-  /// instances that you delete.
-  /// The deleteInstances operation is marked DONE if
-  /// the deleteInstances request is successful. The underlying
-  /// actions take additional time. You must separately verify the status of
-  /// thedeleting action with thelistmanagedinstances
-  /// method.
+  /// pools of which they were a member. This method reduces thetargetSize of
+  /// the managed instance group by the number of instances that you delete. The
+  /// deleteInstances operation is marked DONE if the deleteInstances request is
+  /// successful. The underlying actions take additional time. You must
+  /// separately verify the status of thedeleting action with
+  /// thelistmanagedinstances method.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deleteInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.DeleteInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.DeleteInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L692}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> DeleteInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           DeleteInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately deleted. The instances are also removed from any target
+  /// pools of which they were a member. This method reduces thetargetSize of
+  /// the managed instance group by the number of instances that you delete. The
+  /// deleteInstances operation is marked DONE if the deleteInstances request is
+  /// successful. The underlying actions take additional time. You must
+  /// separately verify the status of thedeleting action with
+  /// thelistmanagedinstances method.
   ///
-  /// @copybrief DeleteInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deleteInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeleteInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           DeleteInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately deleted. The instances are also removed from any target
+  /// pools of which they were a member. This method reduces thetargetSize of
+  /// the managed instance group by the number of instances that you delete. The
+  /// deleteInstances operation is marked DONE if the deleteInstances request is
+  /// successful. The underlying actions take additional time. You must
+  /// separately verify the status of thedeleting action with
+  /// thelistmanagedinstances method.
   ///
-  /// @copybrief DeleteInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deleteInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> DeleteInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes selected per-instance configurations for the managed instance
   /// group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deletePerInstanceConfigs
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request, should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group. It should conform to RFC1035.
-  /// @param region_instance_group_manager_delete_instance_config_req_resource  The RegionInstanceGroupManagerDeleteInstanceConfigReq for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.DeletePerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L740}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeletePerInstanceConfigs(
       std::string const& project, std::string const& region,
@@ -859,17 +476,9 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_manager_delete_instance_config_req_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeletePerInstanceConfigs
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes selected per-instance configurations for the managed instance
+  /// group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deletePerInstanceConfigs
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeletePerInstanceConfigs(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -878,144 +487,47 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_manager_delete_instance_config_req_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Deletes selected per-instance configurations for the managed instance
   /// group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deletePerInstanceConfigs
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.DeletePerInstanceConfigsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.DeletePerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L740}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeletePerInstanceConfigs(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           DeletePerInstanceConfigsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeletePerInstanceConfigs
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Deletes selected per-instance configurations for the managed instance
+  /// group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deletePerInstanceConfigs
   StatusOr<google::cloud::cpp::compute::v1::Operation> DeletePerInstanceConfigs(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           DeletePerInstanceConfigsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief DeletePerInstanceConfigs
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Deletes selected per-instance configurations for the managed instance
+  /// group.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/deletePerInstanceConfigs
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   DeletePerInstanceConfigs(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns all of the details about the specified managed instance group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/get
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group to return.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InstanceGroupManager])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.GetInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L769}
-  /// [google.cloud.cpp.compute.v1.InstanceGroupManager]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_038.proto#L85}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::InstanceGroupManager>
   GetInstanceGroupManager(std::string const& project, std::string const& region,
                           std::string const& instance_group_manager,
                           Options opts = {});
 
-  // clang-format off
-  ///
   /// Returns all of the details about the specified managed instance group.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/get
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.GetInstanceGroupManagerRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.InstanceGroupManager])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.GetInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L769}
-  /// [google.cloud.cpp.compute.v1.InstanceGroupManager]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_038.proto#L85}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::InstanceGroupManager>
   GetInstanceGroupManager(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           GetInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Creates a managed instance group using the information that you specify
   /// in the request. After the group is created, instances in the group are
   /// created using the specified instance template.
@@ -1027,33 +539,6 @@ class RegionInstanceGroupManagersClient {
   ///
   /// A regional managed instance group can contain up to 2000 instances.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/insert
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager_resource  The InstanceGroupManager for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.InsertInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L786}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInstanceGroupManager(
       std::string const& project, std::string const& region,
@@ -1061,26 +546,6 @@ class RegionInstanceGroupManagersClient {
           instance_group_manager_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief InsertInstanceGroupManager
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation>
-  InsertInstanceGroupManager(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      google::cloud::cpp::compute::v1::InstanceGroupManager const&
-          instance_group_manager_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Creates a managed instance group using the information that you specify
   /// in the request. After the group is created, instances in the group are
   /// created using the specified instance template.
@@ -1092,53 +557,41 @@ class RegionInstanceGroupManagersClient {
   ///
   /// A regional managed instance group can contain up to 2000 instances.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/insert
+  StatusOr<google::cloud::cpp::compute::v1::Operation>
+  InsertInstanceGroupManager(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      google::cloud::cpp::compute::v1::InstanceGroupManager const&
+          instance_group_manager_resource,
+      Options opts = {});
+
+  /// Creates a managed instance group using the information that you specify
+  /// in the request. After the group is created, instances in the group are
+  /// created using the specified instance template.
+  /// This operation is marked as DONE when the group is created
+  /// even if the instances in the group have not yet been created. You must
+  /// separately verify the status of the individual instances with
+  /// thelistmanagedinstances
+  /// method.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.InsertInstanceGroupManagerRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.InsertInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L786}
-  ///
-  // clang-format on
+  /// A regional managed instance group can contain up to 2000 instances.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInstanceGroupManager(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           InsertInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Creates a managed instance group using the information that you specify
+  /// in the request. After the group is created, instances in the group are
+  /// created using the specified instance template.
+  /// This operation is marked as DONE when the group is created
+  /// even if the instances in the group have not yet been created. You must
+  /// separately verify the status of the individual instances with
+  /// thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief InsertInstanceGroupManager
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// A regional managed instance group can contain up to 2000 instances.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/insert
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   InsertInstanceGroupManager(
       NoAwaitTag,
@@ -1146,192 +599,55 @@ class RegionInstanceGroupManagersClient {
           InsertInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Creates a managed instance group using the information that you specify
+  /// in the request. After the group is created, instances in the group are
+  /// created using the specified instance template.
+  /// This operation is marked as DONE when the group is created
+  /// even if the instances in the group have not yet been created. You must
+  /// separately verify the status of the individual instances with
+  /// thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief InsertInstanceGroupManager
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// A regional managed instance group can contain up to 2000 instances.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/insert
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   InsertInstanceGroupManager(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of managed instance groups that are contained
   /// within the specified region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/list
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceGroupManager], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListRegionInstanceGroupManagersRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1138}
-  /// [google.cloud.cpp.compute.v1.InstanceGroupManager]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_038.proto#L85}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceGroupManager>
   ListRegionInstanceGroupManagers(std::string const& project,
                                   std::string const& region, Options opts = {});
 
-  // clang-format off
-  ///
   /// Retrieves the list of managed instance groups that are contained
   /// within the specified region.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/list
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ListRegionInstanceGroupManagersRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceGroupManager], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListRegionInstanceGroupManagersRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1138}
-  /// [google.cloud.cpp.compute.v1.InstanceGroupManager]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_038.proto#L85}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceGroupManager>
   ListRegionInstanceGroupManagers(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ListRegionInstanceGroupManagersRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists all errors thrown by actions on instances for a given regional
   /// managed instance group. The filter andorderBy query parameters are not
   /// supported.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/listErrors
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  ///  This should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group.
-  ///  It must be a string that meets the requirements in RFC1035, or an
-  ///  unsigned long integer: must match regexp pattern:
-  ///  (?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)|1-9{0,19}.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceManagedByIgmError], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListErrorsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L822}
-  /// [google.cloud.cpp.compute.v1.InstanceManagedByIgmError]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_038.proto#L949}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceManagedByIgmError>
   ListErrors(std::string const& project, std::string const& region,
              std::string const& instance_group_manager, Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists all errors thrown by actions on instances for a given regional
   /// managed instance group. The filter andorderBy query parameters are not
   /// supported.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/listErrors
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ListErrorsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.InstanceManagedByIgmError], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListErrorsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L822}
-  /// [google.cloud.cpp.compute.v1.InstanceManagedByIgmError]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_038.proto#L949}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::InstanceManagedByIgmError>
   ListErrors(google::cloud::cpp::compute::region_instance_group_managers::v1::
                  ListErrorsRequest request,
              Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists the instances in the managed instance group and instances that are
   /// scheduled to be created. The list includes any current actions
   /// that the group has scheduled for its instances. The orderBy
@@ -1339,35 +655,11 @@ class RegionInstanceGroupManagersClient {
   /// supported only if the group's `listManagedInstancesResults` field is set
   /// to `PAGINATED`.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/listManagedInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  The name of the managed instance group.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.RegionInstanceGroupManagersListInstancesResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListManagedInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L930}
-  /// [google.cloud.cpp.compute.v1.RegionInstanceGroupManagersListInstancesResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_127.proto#L405}
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::
-               RegionInstanceGroupManagersListInstancesResponse>
+  StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
   ListManagedInstances(std::string const& project, std::string const& region,
                        std::string const& instance_group_manager,
                        Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists the instances in the managed instance group and instances that are
   /// scheduled to be created. The list includes any current actions
   /// that the group has scheduled for its instances. The orderBy
@@ -1375,123 +667,29 @@ class RegionInstanceGroupManagersClient {
   /// supported only if the group's `listManagedInstancesResults` field is set
   /// to `PAGINATED`.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/listManagedInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ListManagedInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.RegionInstanceGroupManagersListInstancesResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListManagedInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L930}
-  /// [google.cloud.cpp.compute.v1.RegionInstanceGroupManagersListInstancesResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_127.proto#L405}
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::
-               RegionInstanceGroupManagersListInstancesResponse>
+  StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
   ListManagedInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
-          ListManagedInstancesRequest const& request,
+          ListManagedInstancesRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists all of the per-instance configurations defined for the managed
   /// instance group. The orderBy query parameter is not supported.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/listPerInstanceConfigs
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request, should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group. It should conform to RFC1035.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.PerInstanceConfig], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListPerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1034}
-  /// [google.cloud.cpp.compute.v1.PerInstanceConfig]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_114.proto#L24}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
   ListPerInstanceConfigs(std::string const& project, std::string const& region,
                          std::string const& instance_group_manager,
                          Options opts = {});
 
-  // clang-format off
-  ///
   /// Lists all of the per-instance configurations defined for the managed
   /// instance group. The orderBy query parameter is not supported.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/listPerInstanceConfigs
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ListPerInstanceConfigsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return a [StreamRange](@ref google::cloud::StreamRange)
-  ///     to iterate of the results. See the documentation of this type for
-  ///     details. In brief, this class has `begin()` and `end()` member
-  ///     functions returning a iterator class meeting the
-  ///     [input iterator requirements]. The value type for this iterator is a
-  ///     [`StatusOr`] as the iteration may fail even after some values are
-  ///     retrieved successfully, for example, if there is a network disconnect.
-  ///     An empty set of results does not indicate an error, it indicates
-  ///     that there are no resources meeting the request criteria.
-  ///     On a successful iteration the `StatusOr<T>` contains elements of type
-  ///     [google.cloud.cpp.compute.v1.PerInstanceConfig], or rather,
-  ///     the C++ class generated by Protobuf from that type. Please consult the
-  ///     Protobuf documentation for details on the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ListPerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1034}
-  /// [google.cloud.cpp.compute.v1.PerInstanceConfig]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_114.proto#L24}
-  ///
-  // clang-format on
   StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>
   ListPerInstanceConfigs(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ListPerInstanceConfigsRequest request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Updates a managed instance group using the information that you specify
   /// in the request.
   /// This operation is marked as DONE when the group is patched
@@ -1509,34 +707,6 @@ class RegionInstanceGroupManagersClient {
   /// instances in
   /// a MIG.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patch
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  The name of the instance group manager.
-  /// @param instance_group_manager_resource  The InstanceGroupManager for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.PatchInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1236}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchInstanceGroupManager(
       std::string const& project, std::string const& region,
@@ -1545,27 +715,6 @@ class RegionInstanceGroupManagersClient {
           instance_group_manager_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchInstanceGroupManager
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation>
-  PatchInstanceGroupManager(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& instance_group_manager,
-      google::cloud::cpp::compute::v1::InstanceGroupManager const&
-          instance_group_manager_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Updates a managed instance group using the information that you specify
   /// in the request.
   /// This operation is marked as DONE when the group is patched
@@ -1583,53 +732,54 @@ class RegionInstanceGroupManagersClient {
   /// instances in
   /// a MIG.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patch
+  StatusOr<google::cloud::cpp::compute::v1::Operation>
+  PatchInstanceGroupManager(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& instance_group_manager,
+      google::cloud::cpp::compute::v1::InstanceGroupManager const&
+          instance_group_manager_resource,
+      Options opts = {});
+
+  /// Updates a managed instance group using the information that you specify
+  /// in the request.
+  /// This operation is marked as DONE when the group is patched
+  /// even if the instances in the group are still in the process of being
+  /// patched. You must separately verify the status of the individual instances
+  /// with the listmanagedinstances
+  /// method. This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.PatchInstanceGroupManagerRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.PatchInstanceGroupManagerRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1236}
-  ///
-  // clang-format on
+  /// If you update your group to specify a new template or instance
+  /// configuration, it's possible that your intended specification for each VM
+  /// in the group is different from the current state of that VM. To learn how
+  /// to apply an updated configuration to the VMs in a MIG, seeUpdating
+  /// instances in
+  /// a MIG.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patch
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchInstanceGroupManager(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           PatchInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Updates a managed instance group using the information that you specify
+  /// in the request.
+  /// This operation is marked as DONE when the group is patched
+  /// even if the instances in the group are still in the process of being
+  /// patched. You must separately verify the status of the individual instances
+  /// with the listmanagedinstances
+  /// method. This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
   ///
-  /// @copybrief PatchInstanceGroupManager
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// If you update your group to specify a new template or instance
+  /// configuration, it's possible that your intended specification for each VM
+  /// in the group is different from the current state of that VM. To learn how
+  /// to apply an updated configuration to the VMs in a MIG, seeUpdating
+  /// instances in
+  /// a MIG.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patch
   StatusOr<google::cloud::cpp::compute::v1::Operation>
   PatchInstanceGroupManager(
       NoAwaitTag,
@@ -1637,55 +787,32 @@ class RegionInstanceGroupManagersClient {
           PatchInstanceGroupManagerRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Updates a managed instance group using the information that you specify
+  /// in the request.
+  /// This operation is marked as DONE when the group is patched
+  /// even if the instances in the group are still in the process of being
+  /// patched. You must separately verify the status of the individual instances
+  /// with the listmanagedinstances
+  /// method. This method supportsPATCH
+  /// semantics and uses theJSON merge
+  /// patch format and processing rules.
   ///
-  /// @copybrief PatchInstanceGroupManager
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// If you update your group to specify a new template or instance
+  /// configuration, it's possible that your intended specification for each VM
+  /// in the group is different from the current state of that VM. To learn how
+  /// to apply an updated configuration to the VMs in a MIG, seeUpdating
+  /// instances in
+  /// a MIG.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patch
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchInstanceGroupManager(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Inserts or patches per-instance configurations for the managed instance
   /// group. perInstanceConfig.name serves as a key used to
   /// distinguish whether to perform insert or patch.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patchPerInstanceConfigs
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request, should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group.
-  ///  It should conform to RFC1035.
-  /// @param region_instance_group_manager_patch_instance_config_req_resource  The RegionInstanceGroupManagerPatchInstanceConfigReq for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.PatchPerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1278}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchPerInstanceConfigs(
       std::string const& project, std::string const& region,
@@ -1695,17 +822,10 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_manager_patch_instance_config_req_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchPerInstanceConfigs
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Inserts or patches per-instance configurations for the managed instance
+  /// group. perInstanceConfig.name serves as a key used to
+  /// distinguish whether to perform insert or patch.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patchPerInstanceConfigs
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchPerInstanceConfigs(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -1714,124 +834,50 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_manager_patch_instance_config_req_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Inserts or patches per-instance configurations for the managed instance
   /// group. perInstanceConfig.name serves as a key used to
   /// distinguish whether to perform insert or patch.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patchPerInstanceConfigs
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.PatchPerInstanceConfigsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.PatchPerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1278}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchPerInstanceConfigs(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           PatchPerInstanceConfigsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchPerInstanceConfigs
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Inserts or patches per-instance configurations for the managed instance
+  /// group. perInstanceConfig.name serves as a key used to
+  /// distinguish whether to perform insert or patch.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patchPerInstanceConfigs
   StatusOr<google::cloud::cpp::compute::v1::Operation> PatchPerInstanceConfigs(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           PatchPerInstanceConfigsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief PatchPerInstanceConfigs
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Inserts or patches per-instance configurations for the managed instance
+  /// group. perInstanceConfig.name serves as a key used to
+  /// distinguish whether to perform insert or patch.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/patchPerInstanceConfigs
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   PatchPerInstanceConfigs(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified VM instances in the managed instance group to be
-  /// immediately recreated. Each instance is recreated using the group's current
-  /// configuration. This operation is marked as DONE when the flag
-  /// is set even if the instances have not yet been recreated. You must
-  /// separately verify the status of each instance by checking itscurrentAction
-  /// field; for more information, see Checking
-  /// the status of managed instances.
+  /// immediately recreated. Each instance is recreated using the group's
+  /// current configuration. This operation is marked as DONE when the flag is
+  /// set even if the instances have not yet been recreated. You must separately
+  /// verify the status of each instance by checking itscurrentAction field; for
+  /// more information, see Checking the status of managed instances.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/recreateInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_recreate_request_resource  The RegionInstanceGroupManagersRecreateRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.RecreateInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1323}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   RecreateInstances(
       std::string const& project, std::string const& region,
@@ -1841,17 +887,21 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_recreate_request_resource,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified VM instances in the managed instance group to be
+  /// immediately recreated. Each instance is recreated using the group's
+  /// current configuration. This operation is marked as DONE when the flag is
+  /// set even if the instances have not yet been recreated. You must separately
+  /// verify the status of each instance by checking itscurrentAction field; for
+  /// more information, see Checking the status of managed instances.
   ///
-  /// @copybrief RecreateInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/recreateInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> RecreateInstances(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -1860,242 +910,172 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_recreate_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified VM instances in the managed instance group to be
-  /// immediately recreated. Each instance is recreated using the group's current
-  /// configuration. This operation is marked as DONE when the flag
-  /// is set even if the instances have not yet been recreated. You must
-  /// separately verify the status of each instance by checking itscurrentAction
-  /// field; for more information, see Checking
-  /// the status of managed instances.
+  /// immediately recreated. Each instance is recreated using the group's
+  /// current configuration. This operation is marked as DONE when the flag is
+  /// set even if the instances have not yet been recreated. You must separately
+  /// verify the status of each instance by checking itscurrentAction field; for
+  /// more information, see Checking the status of managed instances.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/recreateInstances
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.RecreateInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.RecreateInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1323}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   RecreateInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           RecreateInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified VM instances in the managed instance group to be
+  /// immediately recreated. Each instance is recreated using the group's
+  /// current configuration. This operation is marked as DONE when the flag is
+  /// set even if the instances have not yet been recreated. You must separately
+  /// verify the status of each instance by checking itscurrentAction field; for
+  /// more information, see Checking the status of managed instances.
   ///
-  /// @copybrief RecreateInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/recreateInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> RecreateInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           RecreateInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified VM instances in the managed instance group to be
+  /// immediately recreated. Each instance is recreated using the group's
+  /// current configuration. This operation is marked as DONE when the flag is
+  /// set even if the instances have not yet been recreated. You must separately
+  /// verify the status of each instance by checking itscurrentAction field; for
+  /// more information, see Checking the status of managed instances.
   ///
-  /// @copybrief RecreateInstances
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/recreateInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   RecreateInstances(google::cloud::cpp::compute::v1::Operation const& operation,
                     Options opts = {});
 
-  // clang-format off
-  ///
   /// Changes the intended size of the managed instance group. If you increase
   /// the size, the group creates new instances using the current instance
   /// template. If you decrease the size, the group deletes one or more
   /// instances.
   ///
-  /// The resize operation is marked DONE if theresize request is successful. The
-  /// underlying actions take
-  /// additional time. You must separately verify the status of thecreating or
-  /// deleting actions with thelistmanagedinstances
+  /// The resize operation is marked DONE if theresize request is successful.
+  /// The underlying actions take additional time. You must separately verify
+  /// the status of thecreating or deleting actions with thelistmanagedinstances
   /// method.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resize
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param size  Number of instances that should exist in this instance group
-  ///  manager.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ResizeRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1371}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> Resize(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager, std::int32_t size,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief Resize
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> Resize(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& instance_group_manager, std::int32_t size,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Changes the intended size of the managed instance group. If you increase
   /// the size, the group creates new instances using the current instance
   /// template. If you decrease the size, the group deletes one or more
   /// instances.
   ///
-  /// The resize operation is marked DONE if theresize request is successful. The
-  /// underlying actions take
-  /// additional time. You must separately verify the status of thecreating or
-  /// deleting actions with thelistmanagedinstances
+  /// The resize operation is marked DONE if theresize request is successful.
+  /// The underlying actions take additional time. You must separately verify
+  /// the status of thecreating or deleting actions with thelistmanagedinstances
   /// method.
   ///
   /// If the group is part of a backend
   /// service that has enabled
   /// connection draining, it can take up to 60 seconds after the connection
-  /// draining duration has elapsed before the VM instance is removed or deleted.
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resize
+  StatusOr<google::cloud::cpp::compute::v1::Operation> Resize(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& instance_group_manager, std::int32_t size,
+      Options opts = {});
+
+  /// Changes the intended size of the managed instance group. If you increase
+  /// the size, the group creates new instances using the current instance
+  /// template. If you decrease the size, the group deletes one or more
+  /// instances.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ResizeRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
+  /// The resize operation is marked DONE if theresize request is successful.
+  /// The underlying actions take additional time. You must separately verify
+  /// the status of thecreating or deleting actions with thelistmanagedinstances
+  /// method.
   ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ResizeRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1371}
-  ///
-  // clang-format on
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resize
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> Resize(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ResizeRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Changes the intended size of the managed instance group. If you increase
+  /// the size, the group creates new instances using the current instance
+  /// template. If you decrease the size, the group deletes one or more
+  /// instances.
   ///
-  /// @copybrief Resize
+  /// The resize operation is marked DONE if theresize request is successful.
+  /// The underlying actions take additional time. You must separately verify
+  /// the status of thecreating or deleting actions with thelistmanagedinstances
+  /// method.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resize
   StatusOr<google::cloud::cpp::compute::v1::Operation> Resize(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ResizeRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Changes the intended size of the managed instance group. If you increase
+  /// the size, the group creates new instances using the current instance
+  /// template. If you decrease the size, the group deletes one or more
+  /// instances.
   ///
-  /// @copybrief Resize
+  /// The resize operation is marked DONE if theresize request is successful.
+  /// The underlying actions take additional time. You must separately verify
+  /// the status of thecreating or deleting actions with thelistmanagedinstances
+  /// method.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is removed or
+  /// deleted.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resize
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> Resize(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// resumed. This method increases thetargetSize and decreases the
   /// targetSuspendedSize
@@ -2107,42 +1087,15 @@ class RegionInstanceGroupManagersClient {
   /// method.
   ///
   /// In this request, you can only specify instances that are suspended. For
-  /// example, if an instance was previously suspended using the suspendInstances
-  /// method, it can be resumed using the resumeInstances method.
+  /// example, if an instance was previously suspended using the
+  /// suspendInstances method, it can be resumed using the resumeInstances
+  /// method.
   ///
   /// If a health check is attached to the managed instance group, the specified
   /// instances will be verified as healthy after they are resumed.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resumeInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_resume_instances_request_resource  The RegionInstanceGroupManagersResumeInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ResumeInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1413}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> ResumeInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2151,27 +1104,6 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_resume_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief ResumeInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> ResumeInstances(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& instance_group_manager,
-      google::cloud::cpp::compute::v1::
-          RegionInstanceGroupManagersResumeInstancesRequest const&
-              region_instance_group_managers_resume_instances_request_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// resumed. This method increases thetargetSize and decreases the
   /// targetSuspendedSize
@@ -2183,112 +1115,101 @@ class RegionInstanceGroupManagersClient {
   /// method.
   ///
   /// In this request, you can only specify instances that are suspended. For
-  /// example, if an instance was previously suspended using the suspendInstances
-  /// method, it can be resumed using the resumeInstances method.
+  /// example, if an instance was previously suspended using the
+  /// suspendInstances method, it can be resumed using the resumeInstances
+  /// method.
   ///
   /// If a health check is attached to the managed instance group, the specified
   /// instances will be verified as healthy after they are resumed.
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resumeInstances
+  StatusOr<google::cloud::cpp::compute::v1::Operation> ResumeInstances(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& instance_group_manager,
+      google::cloud::cpp::compute::v1::
+          RegionInstanceGroupManagersResumeInstancesRequest const&
+              region_instance_group_managers_resume_instances_request_resource,
+      Options opts = {});
+
+  /// Flags the specified instances in the managed instance group to be
+  /// resumed. This method increases thetargetSize and decreases the
+  /// targetSuspendedSize
+  /// of the managed instance group by the number of instances that you resume.
+  /// The resumeInstances operation is marked DONE if
+  /// the resumeInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theRESUMING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.ResumeInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
+  /// In this request, you can only specify instances that are suspended. For
+  /// example, if an instance was previously suspended using the
+  /// suspendInstances method, it can be resumed using the resumeInstances
+  /// method.
   ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.ResumeInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1413}
+  /// If a health check is attached to the managed instance group, the specified
+  /// instances will be verified as healthy after they are resumed.
   ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resumeInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> ResumeInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ResumeInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// resumed. This method increases thetargetSize and decreases the
+  /// targetSuspendedSize
+  /// of the managed instance group by the number of instances that you resume.
+  /// The resumeInstances operation is marked DONE if
+  /// the resumeInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theRESUMING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief ResumeInstances
+  /// In this request, you can only specify instances that are suspended. For
+  /// example, if an instance was previously suspended using the
+  /// suspendInstances method, it can be resumed using the resumeInstances
+  /// method.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
+  /// If a health check is attached to the managed instance group, the specified
+  /// instances will be verified as healthy after they are resumed.
   ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resumeInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> ResumeInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           ResumeInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// resumed. This method increases thetargetSize and decreases the
+  /// targetSuspendedSize
+  /// of the managed instance group by the number of instances that you resume.
+  /// The resumeInstances operation is marked DONE if
+  /// the resumeInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theRESUMING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief ResumeInstances
+  /// In this request, you can only specify instances that are suspended. For
+  /// example, if an instance was previously suspended using the
+  /// suspendInstances method, it can be resumed using the resumeInstances
+  /// method.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
+  /// If a health check is attached to the managed instance group, the specified
+  /// instances will be verified as healthy after they are resumed.
   ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/resumeInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> ResumeInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// Sets the instance template to use when creating new instances or recreating
-  /// instances in this group. Existing instances are not affected.
+  /// Sets the instance template to use when creating new instances or
+  /// recreating instances in this group. Existing instances are not affected.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setInstanceTemplate
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  The name of the managed instance group.
-  /// @param region_instance_group_managers_set_template_request_resource  The RegionInstanceGroupManagersSetTemplateRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.SetInstanceTemplateRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1457}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   SetInstanceTemplate(
       std::string const& project, std::string const& region,
@@ -2298,17 +1219,9 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_set_template_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetInstanceTemplate
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the instance template to use when creating new instances or
+  /// recreating instances in this group. Existing instances are not affected.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setInstanceTemplate
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetInstanceTemplate(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2317,111 +1230,35 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_set_template_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// Sets the instance template to use when creating new instances or recreating
-  /// instances in this group. Existing instances are not affected.
+  /// Sets the instance template to use when creating new instances or
+  /// recreating instances in this group. Existing instances are not affected.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setInstanceTemplate
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.SetInstanceTemplateRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.SetInstanceTemplateRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1457}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   SetInstanceTemplate(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           SetInstanceTemplateRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetInstanceTemplate
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Sets the instance template to use when creating new instances or
+  /// recreating instances in this group. Existing instances are not affected.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setInstanceTemplate
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetInstanceTemplate(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           SetInstanceTemplateRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetInstanceTemplate
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Sets the instance template to use when creating new instances or
+  /// recreating instances in this group. Existing instances are not affected.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setInstanceTemplate
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   SetInstanceTemplate(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Modifies the target pools to which all new instances in this group are
   /// assigned. Existing instances in the group are not affected.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setTargetPools
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_set_target_pools_request_resource  The RegionInstanceGroupManagersSetTargetPoolsRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.SetTargetPoolsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1501}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetTargetPools(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2430,17 +1267,9 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_set_target_pools_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetTargetPools
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Modifies the target pools to which all new instances in this group are
+  /// assigned. Existing instances in the group are not affected.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setTargetPools
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetTargetPools(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2449,78 +1278,30 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_set_target_pools_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Modifies the target pools to which all new instances in this group are
   /// assigned. Existing instances in the group are not affected.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setTargetPools
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.SetTargetPoolsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.SetTargetPoolsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1501}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetTargetPools(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           SetTargetPoolsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetTargetPools
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Modifies the target pools to which all new instances in this group are
+  /// assigned. Existing instances in the group are not affected.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setTargetPools
   StatusOr<google::cloud::cpp::compute::v1::Operation> SetTargetPools(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           SetTargetPoolsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SetTargetPools
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Modifies the target pools to which all new instances in this group are
+  /// assigned. Existing instances in the group are not affected.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/setTargetPools
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SetTargetPools(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// started. This method increases thetargetSize and decreases the
   /// targetStoppedSize
@@ -2540,34 +1321,6 @@ class RegionInstanceGroupManagersClient {
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/startInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_start_instances_request_resource  The RegionInstanceGroupManagersStartInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.StartInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1545}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> StartInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2576,27 +1329,6 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_start_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StartInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> StartInstances(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& instance_group_manager,
-      google::cloud::cpp::compute::v1::
-          RegionInstanceGroupManagersStartInstancesRequest const&
-              region_instance_group_managers_start_instances_request_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// started. This method increases thetargetSize and decreases the
   /// targetStoppedSize
@@ -2616,73 +1348,86 @@ class RegionInstanceGroupManagersClient {
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/startInstances
+  StatusOr<google::cloud::cpp::compute::v1::Operation> StartInstances(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& instance_group_manager,
+      google::cloud::cpp::compute::v1::
+          RegionInstanceGroupManagersStartInstancesRequest const&
+              region_instance_group_managers_start_instances_request_resource,
+      Options opts = {});
+
+  /// Flags the specified instances in the managed instance group to be
+  /// started. This method increases thetargetSize and decreases the
+  /// targetStoppedSize
+  /// of the managed instance group by the number of instances that you start.
+  /// The startInstances operation is marked DONE if
+  /// the startInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSTARTING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.StartInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
+  /// In this request, you can only specify instances that are stopped. For
+  /// example, if an instance was previously stopped using the stopInstances
+  /// method, it can be started using the startInstances method.
   ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.StartInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1545}
+  /// If a health check is attached to the managed instance group, the specified
+  /// instances will be verified as healthy after they are started.
   ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/startInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> StartInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           StartInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// started. This method increases thetargetSize and decreases the
+  /// targetStoppedSize
+  /// of the managed instance group by the number of instances that you start.
+  /// The startInstances operation is marked DONE if
+  /// the startInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSTARTING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief StartInstances
+  /// In this request, you can only specify instances that are stopped. For
+  /// example, if an instance was previously stopped using the stopInstances
+  /// method, it can be started using the startInstances method.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
+  /// If a health check is attached to the managed instance group, the specified
+  /// instances will be verified as healthy after they are started.
   ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/startInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> StartInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           StartInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// started. This method increases thetargetSize and decreases the
+  /// targetStoppedSize
+  /// of the managed instance group by the number of instances that you start.
+  /// The startInstances operation is marked DONE if
+  /// the startInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSTARTING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief StartInstances
+  /// In this request, you can only specify instances that are stopped. For
+  /// example, if an instance was previously stopped using the stopInstances
+  /// method, it can be started using the startInstances method.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
+  /// If a health check is attached to the managed instance group, the specified
+  /// instances will be verified as healthy after they are started.
   ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/startInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> StartInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// immediately stopped. You can only specify instances that are running in
   /// this request. This method reduces thetargetSize and increases the
@@ -2713,34 +1458,6 @@ class RegionInstanceGroupManagersClient {
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/stopInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  The name of the managed instance group.
-  /// @param region_instance_group_managers_stop_instances_request_resource  The RegionInstanceGroupManagersStopInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.StopInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1589}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> StopInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2749,27 +1466,6 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_stop_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief StopInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> StopInstances(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& instance_group_manager,
-      google::cloud::cpp::compute::v1::
-          RegionInstanceGroupManagersStopInstancesRequest const&
-              region_instance_group_managers_stop_instances_request_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// immediately stopped. You can only specify instances that are running in
   /// this request. This method reduces thetargetSize and increases the
@@ -2800,73 +1496,119 @@ class RegionInstanceGroupManagersClient {
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/stopInstances
+  StatusOr<google::cloud::cpp::compute::v1::Operation> StopInstances(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& instance_group_manager,
+      google::cloud::cpp::compute::v1::
+          RegionInstanceGroupManagersStopInstancesRequest const&
+              region_instance_group_managers_stop_instances_request_resource,
+      Options opts = {});
+
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately stopped. You can only specify instances that are running in
+  /// this request. This method reduces thetargetSize and increases the
+  /// targetStoppedSize
+  /// of the managed instance group by the number of instances that you stop.
+  /// The stopInstances operation is marked DONE if
+  /// the stopInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSTOPPING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.StopInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
+  /// If the standbyPolicy.initialDelaySec field is set, the group
+  /// delays stopping the instances until initialDelaySec have
+  /// passed from instance.creationTimestamp (that is, when the
+  /// instance was created). This delay gives your application time to
+  /// set itself up and initialize on the instance. If more thaninitialDelaySec
+  /// seconds have passed sinceinstance.creationTimestamp when this method is
+  /// called, there
+  /// will be zero delay.
   ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.StopInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1589}
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is stopped.
   ///
-  // clang-format on
+  /// Stopped instances can be started using the startInstances
+  /// method.
+  ///
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/stopInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> StopInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           StopInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately stopped. You can only specify instances that are running in
+  /// this request. This method reduces thetargetSize and increases the
+  /// targetStoppedSize
+  /// of the managed instance group by the number of instances that you stop.
+  /// The stopInstances operation is marked DONE if
+  /// the stopInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSTOPPING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief StopInstances
+  /// If the standbyPolicy.initialDelaySec field is set, the group
+  /// delays stopping the instances until initialDelaySec have
+  /// passed from instance.creationTimestamp (that is, when the
+  /// instance was created). This delay gives your application time to
+  /// set itself up and initialize on the instance. If more thaninitialDelaySec
+  /// seconds have passed sinceinstance.creationTimestamp when this method is
+  /// called, there
+  /// will be zero delay.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is stopped.
   ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
+  /// Stopped instances can be started using the startInstances
+  /// method.
   ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/stopInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> StopInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           StopInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately stopped. You can only specify instances that are running in
+  /// this request. This method reduces thetargetSize and increases the
+  /// targetStoppedSize
+  /// of the managed instance group by the number of instances that you stop.
+  /// The stopInstances operation is marked DONE if
+  /// the stopInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSTOPPING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief StopInstances
+  /// If the standbyPolicy.initialDelaySec field is set, the group
+  /// delays stopping the instances until initialDelaySec have
+  /// passed from instance.creationTimestamp (that is, when the
+  /// instance was created). This delay gives your application time to
+  /// set itself up and initialize on the instance. If more thaninitialDelaySec
+  /// seconds have passed sinceinstance.creationTimestamp when this method is
+  /// called, there
+  /// will be zero delay.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is stopped.
   ///
-  // clang-format on
+  /// Stopped instances can be started using the startInstances
+  /// method.
+  ///
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/stopInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> StopInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// immediately suspended. You can only specify instances that are running in
   /// this request. This method reduces thetargetSize and increases the
@@ -2897,34 +1639,6 @@ class RegionInstanceGroupManagersClient {
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/suspendInstances
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request.
-  /// @param instance_group_manager  Name of the managed instance group.
-  /// @param region_instance_group_managers_suspend_instances_request_resource  The RegionInstanceGroupManagersSuspendInstancesRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.SuspendInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1637}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SuspendInstances(
       std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -2933,27 +1647,6 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_managers_suspend_instances_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief SuspendInstances
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
-  StatusOr<google::cloud::cpp::compute::v1::Operation> SuspendInstances(
-      NoAwaitTag, std::string const& project, std::string const& region,
-      std::string const& instance_group_manager,
-      google::cloud::cpp::compute::v1::
-          RegionInstanceGroupManagersSuspendInstancesRequest const&
-              region_instance_group_managers_suspend_instances_request_resource,
-      Options opts = {});
-
-  // clang-format off
-  ///
   /// Flags the specified instances in the managed instance group to be
   /// immediately suspended. You can only specify instances that are running in
   /// this request. This method reduces thetargetSize and increases the
@@ -2984,106 +1677,123 @@ class RegionInstanceGroupManagersClient {
   ///
   /// You can specify a maximum of 1000 instances with this method per request.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/suspendInstances
+  StatusOr<google::cloud::cpp::compute::v1::Operation> SuspendInstances(
+      NoAwaitTag, std::string const& project, std::string const& region,
+      std::string const& instance_group_manager,
+      google::cloud::cpp::compute::v1::
+          RegionInstanceGroupManagersSuspendInstancesRequest const&
+              region_instance_group_managers_suspend_instances_request_resource,
+      Options opts = {});
+
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately suspended. You can only specify instances that are running in
+  /// this request. This method reduces thetargetSize and increases the
+  /// targetSuspendedSize
+  /// of the managed instance group by the number of instances that you suspend.
+  /// The suspendInstances operation is marked DONE if
+  /// the suspendInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSUSPENDING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.SuspendInstancesRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
+  /// If the standbyPolicy.initialDelaySec field is set, the group
+  /// delays suspension of the instances until initialDelaySec have
+  /// passed from instance.creationTimestamp (that is, when the
+  /// instance was created). This delay gives your application time to
+  /// set itself up and initialize on the instance. If more thaninitialDelaySec
+  /// seconds have passed sinceinstance.creationTimestamp when this method is
+  /// called, there
+  /// will be zero delay.
   ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.SuspendInstancesRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1637}
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is suspended.
   ///
-  // clang-format on
+  /// Suspended instances can be resumed using the resumeInstances
+  /// method.
+  ///
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/suspendInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SuspendInstances(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           SuspendInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately suspended. You can only specify instances that are running in
+  /// this request. This method reduces thetargetSize and increases the
+  /// targetSuspendedSize
+  /// of the managed instance group by the number of instances that you suspend.
+  /// The suspendInstances operation is marked DONE if
+  /// the suspendInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSUSPENDING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief SuspendInstances
+  /// If the standbyPolicy.initialDelaySec field is set, the group
+  /// delays suspension of the instances until initialDelaySec have
+  /// passed from instance.creationTimestamp (that is, when the
+  /// instance was created). This delay gives your application time to
+  /// set itself up and initialize on the instance. If more thaninitialDelaySec
+  /// seconds have passed sinceinstance.creationTimestamp when this method is
+  /// called, there
+  /// will be zero delay.
   ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is suspended.
   ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
+  /// Suspended instances can be resumed using the resumeInstances
+  /// method.
   ///
-  // clang-format on
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/suspendInstances
   StatusOr<google::cloud::cpp::compute::v1::Operation> SuspendInstances(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           SuspendInstancesRequest const& request,
       Options opts = {});
 
-  // clang-format off
+  /// Flags the specified instances in the managed instance group to be
+  /// immediately suspended. You can only specify instances that are running in
+  /// this request. This method reduces thetargetSize and increases the
+  /// targetSuspendedSize
+  /// of the managed instance group by the number of instances that you suspend.
+  /// The suspendInstances operation is marked DONE if
+  /// the suspendInstances request is successful. The underlying
+  /// actions take additional time. You must separately verify the status of
+  /// theSUSPENDING action with thelistmanagedinstances
+  /// method.
   ///
-  /// @copybrief SuspendInstances
+  /// If the standbyPolicy.initialDelaySec field is set, the group
+  /// delays suspension of the instances until initialDelaySec have
+  /// passed from instance.creationTimestamp (that is, when the
+  /// instance was created). This delay gives your application time to
+  /// set itself up and initialize on the instance. If more thaninitialDelaySec
+  /// seconds have passed sinceinstance.creationTimestamp when this method is
+  /// called, there
+  /// will be zero delay.
   ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
+  /// If the group is part of a backend
+  /// service that has enabled
+  /// connection draining, it can take up to 60 seconds after the connection
+  /// draining duration has elapsed before the VM instance is suspended.
   ///
-  // clang-format on
+  /// Suspended instances can be resumed using the resumeInstances
+  /// method.
+  ///
+  /// You can specify a maximum of 1000 instances with this method per request.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/suspendInstances
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>> SuspendInstances(
       google::cloud::cpp::compute::v1::Operation const& operation,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Inserts or updates per-instance configurations for the managed instance
   /// group. perInstanceConfig.name serves as a key used to
   /// distinguish whether to perform insert or patch.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/updatePerInstanceConfigs
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region scoping this request, should conform to RFC1035.
-  /// @param instance_group_manager  The name of the managed instance group.
-  ///  It should conform to RFC1035.
-  /// @param region_instance_group_manager_update_instance_config_req_resource  The RegionInstanceGroupManagerUpdateInstanceConfigReq for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.UpdatePerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1681}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdatePerInstanceConfigs(
       std::string const& project, std::string const& region,
@@ -3093,17 +1803,10 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_manager_update_instance_config_req_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdatePerInstanceConfigs
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Inserts or updates per-instance configurations for the managed instance
+  /// group. perInstanceConfig.name serves as a key used to
+  /// distinguish whether to perform insert or patch.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/updatePerInstanceConfigs
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdatePerInstanceConfigs(
       NoAwaitTag, std::string const& project, std::string const& region,
       std::string const& instance_group_manager,
@@ -3112,74 +1815,30 @@ class RegionInstanceGroupManagersClient {
               region_instance_group_manager_update_instance_config_req_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Inserts or updates per-instance configurations for the managed instance
   /// group. perInstanceConfig.name serves as a key used to
   /// distinguish whether to perform insert or patch.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/updatePerInstanceConfigs
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.region_instance_group_managers.v1.UpdatePerInstanceConfigsRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return A [`future`] that becomes satisfied when the LRO
-  ///     ([Long Running Operation]) completes or the polling policy in effect
-  ///     for this call is exhausted. The future is satisfied with an error if
-  ///     the LRO completes with an error or the polling policy is exhausted.
-  ///     In this case the [`StatusOr`] returned by the future contains the
-  ///     error. If the LRO completes successfully the value of the future
-  ///     contains the LRO's result. For this RPC the result is a
-  ///     [google.cloud.cpp.compute.v1.Operation] proto message.
-  ///     The C++ class representing this message is created by Protobuf, using
-  ///     the [Protobuf mapping rules].
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [Long Running Operation]: http://cloud/compute/docs/api/how-tos/api-requests-responses#handling_api_responses
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.region_instance_group_managers.v1.UpdatePerInstanceConfigsRequest]: @cloud_cpp_reference_link{google/cloud/compute/region_instance_group_managers/v1/region_instance_group_managers.proto#L1681}
-  ///
-  // clang-format on
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdatePerInstanceConfigs(
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           UpdatePerInstanceConfigsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdatePerInstanceConfigs
-  ///
-  /// Specifying the [`NoAwaitTag`] immediately returns the
-  /// [`google::cloud::cpp::compute::v1::Operation`] that corresponds to the Long Running
-  /// Operation that has been started. No polling for operation status occurs.
-  ///
-  /// [`NoAwaitTag`]: @ref google::cloud::NoAwaitTag
-  ///
-  // clang-format on
+  /// Inserts or updates per-instance configurations for the managed instance
+  /// group. perInstanceConfig.name serves as a key used to
+  /// distinguish whether to perform insert or patch.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/updatePerInstanceConfigs
   StatusOr<google::cloud::cpp::compute::v1::Operation> UpdatePerInstanceConfigs(
       NoAwaitTag,
       google::cloud::cpp::compute::region_instance_group_managers::v1::
           UpdatePerInstanceConfigsRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
-  /// @copybrief UpdatePerInstanceConfigs
-  ///
-  /// This method accepts a `google::cloud::cpp::compute::v1::Operation` that corresponds
-  /// to a previously started Long Running Operation (LRO) and polls the status
-  /// of the LRO in the background.
-  ///
-  // clang-format on
+  /// Inserts or updates per-instance configurations for the managed instance
+  /// group. perInstanceConfig.name serves as a key used to
+  /// distinguish whether to perform insert or patch.
+  /// https://cloud.google.com/compute/docs/reference/rest/v1/regionInstanceGroupManagers/updatePerInstanceConfigs
   future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
   UpdatePerInstanceConfigs(
       google::cloud::cpp::compute::v1::Operation const& operation,

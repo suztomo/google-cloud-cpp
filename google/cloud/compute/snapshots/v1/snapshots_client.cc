@@ -17,7 +17,9 @@
 // source: google/cloud/compute/snapshots/v1/snapshots.proto
 
 #include "google/cloud/compute/snapshots/v1/snapshots_client.h"
+#include "google/cloud/compute/snapshots/v1/snapshots_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

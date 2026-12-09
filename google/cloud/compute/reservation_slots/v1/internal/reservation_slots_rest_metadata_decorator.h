@@ -20,11 +20,8 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_RESERVATION_SLOTS_V1_INTERNAL_RESERVATION_SLOTS_REST_METADATA_DECORATOR_H
 
 #include "google/cloud/compute/reservation_slots/v1/internal/reservation_slots_rest_stub.h"
-#include "google/cloud/compute/reservation_slots/v1/reservation_slots.pb.h"
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
-#include "google/cloud/future.h"
-#include "google/cloud/rest_options.h"
 #include "google/cloud/version.h"
+#include <future>
 #include <memory>
 #include <string>
 

@@ -17,7 +17,9 @@
 // source: google/cloud/compute/packet_mirrorings/v1/packet_mirrorings.proto
 
 #include "google/cloud/compute/packet_mirrorings/v1/packet_mirrorings_client.h"
+#include "google/cloud/compute/packet_mirrorings/v1/packet_mirrorings_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

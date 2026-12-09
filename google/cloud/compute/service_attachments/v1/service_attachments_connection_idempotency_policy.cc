@@ -90,7 +90,7 @@ Idempotency ServiceAttachmentsConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency ServiceAttachmentsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::service_attachments::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<ServiceAttachmentsConnectionIdempotencyPolicy>

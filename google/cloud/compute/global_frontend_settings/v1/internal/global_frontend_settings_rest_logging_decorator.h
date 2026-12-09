@@ -20,10 +20,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_GLOBAL_FRONTEND_SETTINGS_V1_INTERNAL_GLOBAL_FRONTEND_SETTINGS_REST_LOGGING_DECORATOR_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_GLOBAL_FRONTEND_SETTINGS_V1_INTERNAL_GLOBAL_FRONTEND_SETTINGS_REST_LOGGING_DECORATOR_H
 
-#include "google/cloud/compute/global_frontend_settings/v1/global_frontend_settings.pb.h"
 #include "google/cloud/compute/global_frontend_settings/v1/internal/global_frontend_settings_rest_stub.h"
-#include "google/cloud/future.h"
-#include "google/cloud/internal/rest_context.h"
 #include "google/cloud/tracing_options.h"
 #include "google/cloud/version.h"
 #include <memory>

@@ -18,6 +18,11 @@
 
 #include "google/cloud/secretmanager/v1/internal/secret_manager_auth_decorator.h"
 #include "google/cloud/secretmanager/v1/service.grpc.pb.h"
+#include "google/cloud/internal/async_read_write_stream_auth.h"
+#include "google/cloud/internal/async_streaming_read_rpc_auth.h"
+#include "google/cloud/internal/async_streaming_write_rpc_auth.h"
+#include "google/cloud/internal/streaming_write_rpc_impl.h"
+#include "google/cloud/status_or.h"
 #include <memory>
 #include <utility>
 

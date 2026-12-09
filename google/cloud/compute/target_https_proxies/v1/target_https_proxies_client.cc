@@ -18,7 +18,9 @@
 // google/cloud/compute/target_https_proxies/v1/target_https_proxies.proto
 
 #include "google/cloud/compute/target_https_proxies/v1/target_https_proxies_client.h"
+#include "google/cloud/compute/target_https_proxies/v1/target_https_proxies_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

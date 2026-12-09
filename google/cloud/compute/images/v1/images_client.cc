@@ -17,7 +17,9 @@
 // source: google/cloud/compute/images/v1/images.proto
 
 #include "google/cloud/compute/images/v1/images_client.h"
+#include "google/cloud/compute/images/v1/images_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

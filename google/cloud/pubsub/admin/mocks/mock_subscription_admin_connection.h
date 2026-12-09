@@ -20,7 +20,7 @@
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_PUBSUB_ADMIN_MOCKS_MOCK_SUBSCRIPTION_ADMIN_CONNECTION_H
 
 #include "google/cloud/pubsub/admin/subscription_admin_connection.h"
-#include <gmock/gmock.h>
+#include "gmock/gmock.h"
 
 namespace google {
 namespace cloud {
@@ -29,18 +29,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * A class to mock `SubscriptionAdminConnection`.
- *
- * Application developers may want to test their code with simulated responses,
- * including errors, from an object of type `SubscriptionAdminClient`. To do so,
- * construct an object of type `SubscriptionAdminClient` with an instance of
- * this class. Then use the Google Test framework functions to program the
- * behavior of this mock.
- *
- * @see [This example][bq-mock] for how to test your application with GoogleTest.
- * While the example showcases types from the BigQuery library, the underlying
- * principles apply for any pair of `*Client` and `*Connection`.
- *
- * [bq-mock]: @cloud_cpp_docs_link{bigquery,bigquery-read-mock}
  */
 class MockSubscriptionAdminConnection
     : public pubsub_admin::SubscriptionAdminConnection {

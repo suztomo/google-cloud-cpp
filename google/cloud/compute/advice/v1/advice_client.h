@@ -21,47 +21,24 @@
 
 #include "google/cloud/compute/advice/v1/advice_rest_connection.h"
 #include "google/cloud/future.h"
+#include "google/cloud/iam_updater.h"
+#include "google/cloud/internal/make_status.h"
 #include "google/cloud/options.h"
 #include "google/cloud/polling_policy.h"
 #include "google/cloud/status_or.h"
 #include "google/cloud/version.h"
+#include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace google {
 namespace cloud {
 namespace compute_advice_v1 {
 GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
-///
 /// Service for the advice resource.
 /// https://cloud.google.com/compute/docs/reference/rest/v1/advice
-///
-/// This client uses Advice version 2026-11-01.
-///
-/// @par Equality
-///
-/// Instances of this class created via copy-construction or copy-assignment
-/// always compare equal. Instances created with equal
-/// `std::shared_ptr<*Connection>` objects compare equal. Objects that compare
-/// equal share the same underlying resources.
-///
-/// @par Performance
-///
-/// Creating a new instance of this class is a relatively expensive operation,
-/// new objects establish new connections to the service. In contrast,
-/// copy-construction, move-construction, and the corresponding assignment
-/// operations are relatively efficient as the copies share all underlying
-/// resources.
-///
-/// @par Thread Safety
-///
-/// Concurrent access to different instances of this class, even if they compare
-/// equal, is guaranteed to work. Two or more threads operating on the same
-/// instance of this class is not guaranteed to work. Since copy-construction
-/// and move-construction is a relatively efficient operation, consider using
-/// such a copy when using this class from multiple threads.
-///
 class AdviceClient {
  public:
   explicit AdviceClient(std::shared_ptr<AdviceConnection> connection,
@@ -86,203 +63,56 @@ class AdviceClient {
   }
   ///@}
 
-  // clang-format off
-  ///
   /// Advise how, where and when to create the requested amount of instances
-  /// with specified accelerators, within the specified time and location limits.
-  /// The method recommends creating future reservations for the requested
-  /// resources.
+  /// with specified accelerators, within the specified time and location
+  /// limits. The method recommends creating future reservations for the
+  /// requested resources.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/advice/calendarMode
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param calendar_mode_advice_request_resource  The CalendarModeAdviceRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CalendarModeAdviceResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.advice.v1.CalendarModeRequest]: @cloud_cpp_reference_link{google/cloud/compute/advice/v1/advice.proto#L81}
-  /// [google.cloud.cpp.compute.v1.CalendarModeAdviceResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_025.proto#L40}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CalendarModeAdviceResponse>
   CalendarMode(std::string const& project, std::string const& region,
                google::cloud::cpp::compute::v1::CalendarModeAdviceRequest const&
                    calendar_mode_advice_request_resource,
                Options opts = {});
 
-  // clang-format off
-  ///
   /// Advise how, where and when to create the requested amount of instances
-  /// with specified accelerators, within the specified time and location limits.
-  /// The method recommends creating future reservations for the requested
-  /// resources.
+  /// with specified accelerators, within the specified time and location
+  /// limits. The method recommends creating future reservations for the
+  /// requested resources.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/advice/calendarMode
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.advice.v1.CalendarModeRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CalendarModeAdviceResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.advice.v1.CalendarModeRequest]: @cloud_cpp_reference_link{google/cloud/compute/advice/v1/advice.proto#L81}
-  /// [google.cloud.cpp.compute.v1.CalendarModeAdviceResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_025.proto#L40}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CalendarModeAdviceResponse>
   CalendarMode(
       google::cloud::cpp::compute::advice::v1::CalendarModeRequest const&
           request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Advice on making real-time decisions (such as choosing zone or
   /// machine types) during deployment to maximize your chances of obtaining
   /// capacity.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/advice/capacity
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param capacity_advice_request_resource  The CapacityAdviceRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CapacityAdviceResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.advice.v1.CapacityRequest]: @cloud_cpp_reference_link{google/cloud/compute/advice/v1/advice.proto#L112}
-  /// [google.cloud.cpp.compute.v1.CapacityAdviceResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_025.proto#L170}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CapacityAdviceResponse> Capacity(
       std::string const& project, std::string const& region,
       google::cloud::cpp::compute::v1::CapacityAdviceRequest const&
           capacity_advice_request_resource,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Advice on making real-time decisions (such as choosing zone or
   /// machine types) during deployment to maximize your chances of obtaining
   /// capacity.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/advice/capacity
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.advice.v1.CapacityRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CapacityAdviceResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.advice.v1.CapacityRequest]: @cloud_cpp_reference_link{google/cloud/compute/advice/v1/advice.proto#L112}
-  /// [google.cloud.cpp.compute.v1.CapacityAdviceResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_025.proto#L170}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CapacityAdviceResponse> Capacity(
       google::cloud::cpp::compute::advice::v1::CapacityRequest const& request,
       Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the capacity history.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/advice/capacityHistory
-  ///
-  /// @param project  Project ID for this request.
-  /// @param region  Name of the region for this request.
-  /// @param capacity_history_request_resource  The CapacityHistoryRequest for this request.
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CapacityHistoryResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.advice.v1.CapacityHistoryRequest]: @cloud_cpp_reference_link{google/cloud/compute/advice/v1/advice.proto#L97}
-  /// [google.cloud.cpp.compute.v1.CapacityHistoryResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_025.proto#L301}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CapacityHistoryResponse>
   CapacityHistory(std::string const& project, std::string const& region,
                   google::cloud::cpp::compute::v1::CapacityHistoryRequest const&
                       capacity_history_request_resource,
                   Options opts = {});
 
-  // clang-format off
-  ///
   /// Gets the capacity history.
   /// https://cloud.google.com/compute/docs/reference/rest/v1/advice/capacityHistory
-  ///
-  /// @param request Unary RPCs, such as the one wrapped by this
-  ///     function, receive a single `request` proto message which includes all
-  ///     the inputs for the RPC. In this case, the proto message is a
-  ///     [google.cloud.cpp.compute.advice.v1.CapacityHistoryRequest].
-  ///     Proto messages are converted to C++ classes by Protobuf, using the
-  ///     [Protobuf mapping rules].
-  /// @param opts Optional. Override the class-level options, such as retry and
-  ///     backoff policies.
-  /// @return the result of the RPC. The response message type
-  ///     ([google.cloud.cpp.compute.v1.CapacityHistoryResponse])
-  ///     is mapped to a C++ class using the [Protobuf mapping rules].
-  ///     If the request fails, the [`StatusOr`] contains the error details.
-  ///
-  /// [Protobuf mapping rules]: https://protobuf.dev/reference/cpp/cpp-generated/
-  /// [input iterator requirements]: https://en.cppreference.com/w/cpp/named_req/InputIterator
-  /// [`std::string`]: https://en.cppreference.com/w/cpp/string/basic_string
-  /// [`future`]: @ref google::cloud::future
-  /// [`StatusOr`]: @ref google::cloud::StatusOr
-  /// [`Status`]: @ref google::cloud::Status
-  /// [google.cloud.cpp.compute.advice.v1.CapacityHistoryRequest]: @cloud_cpp_reference_link{google/cloud/compute/advice/v1/advice.proto#L97}
-  /// [google.cloud.cpp.compute.v1.CapacityHistoryResponse]: @cloud_cpp_reference_link{google/cloud/compute/v1/internal/common_025.proto#L301}
-  ///
-  // clang-format on
   StatusOr<google::cloud::cpp::compute::v1::CapacityHistoryResponse>
   CapacityHistory(
       google::cloud::cpp::compute::advice::v1::CapacityHistoryRequest const&

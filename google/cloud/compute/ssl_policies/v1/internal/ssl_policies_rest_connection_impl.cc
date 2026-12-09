@@ -17,9 +17,9 @@
 // source: google/cloud/compute/ssl_policies/v1/ssl_policies.proto
 
 #include "google/cloud/compute/ssl_policies/v1/internal/ssl_policies_rest_connection_impl.h"
-#include "google/cloud/compute/ssl_policies/v1/internal/ssl_policies_rest_stub_factory.h"
+#include "google/cloud/compute/ssl_policies/v1/internal/ssl_policies_option_defaults.h"
 #include "google/cloud/common_options.h"
-#include "google/cloud/credentials.h"
+#include "google/cloud/internal/async_rest_long_running_operation.h"
 #include "google/cloud/internal/async_rest_long_running_operation_custom.h"
 #include "google/cloud/internal/extract_long_running_result.h"
 #include "google/cloud/internal/pagination_range.h"
@@ -84,7 +84,6 @@ SslPoliciesRestConnectionImpl::AggregatedListSslPolicies(
         return result;
       });
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 SslPoliciesRestConnectionImpl::DeleteSslPolicy(
     google::cloud::cpp::compute::ssl_policies::v1::DeleteSslPolicyRequest const&
@@ -132,14 +131,14 @@ SslPoliciesRestConnectionImpl::DeleteSslPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -159,7 +158,6 @@ SslPoliciesRestConnectionImpl::DeleteSslPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 SslPoliciesRestConnectionImpl::DeleteSslPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -198,18 +196,16 @@ SslPoliciesRestConnectionImpl::DeleteSslPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -244,7 +240,6 @@ SslPoliciesRestConnectionImpl::GetIamPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 SslPoliciesRestConnectionImpl::InsertSslPolicy(
     google::cloud::cpp::compute::ssl_policies::v1::InsertSslPolicyRequest const&
@@ -292,14 +287,14 @@ SslPoliciesRestConnectionImpl::InsertSslPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -319,7 +314,6 @@ SslPoliciesRestConnectionImpl::InsertSslPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 SslPoliciesRestConnectionImpl::InsertSslPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -358,18 +352,16 @@ SslPoliciesRestConnectionImpl::InsertSslPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 
@@ -425,7 +417,6 @@ SslPoliciesRestConnectionImpl::ListAvailableFeatures(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 SslPoliciesRestConnectionImpl::PatchSslPolicy(
     google::cloud::cpp::compute::ssl_policies::v1::PatchSslPolicyRequest const&
@@ -473,14 +464,14 @@ SslPoliciesRestConnectionImpl::PatchSslPolicy(
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     GetOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       },
       [request](std::string const& op,
                 google::cloud::cpp::compute::global_operations::v1::
                     DeleteOperationRequest& r) {
-        r.set_project(request.project());
         r.set_operation(op);
+        r.set_project(request.project());
       });
 }
 
@@ -500,7 +491,6 @@ SslPoliciesRestConnectionImpl::PatchSslPolicy(
       },
       *current, request, __func__);
 }
-
 future<StatusOr<google::cloud::cpp::compute::v1::Operation>>
 SslPoliciesRestConnectionImpl::PatchSslPolicy(
     google::cloud::cpp::compute::v1::Operation const& operation) {
@@ -539,18 +529,16 @@ SslPoliciesRestConnectionImpl::PatchSslPolicy(
                       GetOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       },
       [operation](std::string const&,
                   google::cloud::cpp::compute::global_operations::v1::
                       DeleteOperationRequest& r) {
         auto info = google::cloud::rest_internal::ParseComputeOperationInfo(
             operation.self_link());
-
-        r.set_project(info.project);
         r.set_operation(info.operation);
+        r.set_project(info.project);
       });
 }
 

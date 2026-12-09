@@ -25,7 +25,6 @@
 #include "google/cloud/compute/instant_snapshot_groups/v1/instant_snapshot_groups_options.h"
 #include "google/cloud/compute/instant_snapshot_groups/v1/internal/instant_snapshot_groups_rest_stub.h"
 #include "google/cloud/compute/instant_snapshot_groups/v1/internal/instant_snapshot_groups_retry_traits.h"
-#include "google/cloud/compute/zone_operations/v1/zone_operations.pb.h"
 #include "google/cloud/background_threads.h"
 #include "google/cloud/backoff_policy.h"
 #include "google/cloud/options.h"

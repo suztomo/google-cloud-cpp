@@ -18,7 +18,11 @@
 
 #include "google/cloud/pubsub/internal/subscriber_logging_decorator.h"
 #include "google/cloud/internal/async_read_write_stream_logging.h"
+#include "google/cloud/internal/async_streaming_read_rpc_logging.h"
+#include "google/cloud/internal/async_streaming_write_rpc_logging.h"
 #include "google/cloud/internal/log_wrapper.h"
+#include "google/cloud/internal/streaming_read_rpc_logging.h"
+#include "google/cloud/internal/streaming_write_rpc_logging.h"
 #include "google/cloud/status_or.h"
 #include "google/pubsub/v1/pubsub.grpc.pb.h"
 #include <memory>
@@ -39,7 +43,9 @@ SubscriberLogging::SubscriberLogging(std::shared_ptr<SubscriberStub> child,
                                      std::set<std::string> const& components)
     : child_(std::move(child)),
       tracing_options_(std::move(tracing_options)),
-      stream_logging_(components.find("rpc-streams") != components.end()) {}
+      stream_logging_(components.find("rpc-streams") != components.end()) {
+  (void)stream_logging_;
+}
 
 StatusOr<google::pubsub::v1::Subscription>
 SubscriberLogging::CreateSubscription(
@@ -121,7 +127,6 @@ SubscriberLogging::AsyncStreamingPull(
       ::google::cloud::internal::AsyncStreamingReadWriteRpcLogging<
           google::pubsub::v1::StreamingPullRequest,
           google::pubsub::v1::StreamingPullResponse>;
-
   auto request_id = google::cloud::internal::RequestIdForLogging();
   GCP_LOG(DEBUG) << __func__ << "(" << request_id << ")";
   auto stream =
@@ -251,10 +256,11 @@ future<Status> SubscriberLogging::AsyncModifyAckDeadline(
     google::cloud::internal::ImmutableOptions options,
     google::pubsub::v1::ModifyAckDeadlineRequest const& request) {
   return google::cloud::internal::LogWrapper(
-      [this](google::cloud::CompletionQueue& cq,
-             std::shared_ptr<grpc::ClientContext> context,
-             google::cloud::internal::ImmutableOptions options,
-             google::pubsub::v1::ModifyAckDeadlineRequest const& request) {
+      [this](
+          google::cloud::CompletionQueue& cq,
+          std::shared_ptr<grpc::ClientContext> context,
+          google::cloud::internal::ImmutableOptions options,
+          google::pubsub::v1::ModifyAckDeadlineRequest const& request) mutable {
         return child_->AsyncModifyAckDeadline(cq, std::move(context),
                                               std::move(options), request);
       },
@@ -271,7 +277,7 @@ future<Status> SubscriberLogging::AsyncAcknowledge(
       [this](google::cloud::CompletionQueue& cq,
              std::shared_ptr<grpc::ClientContext> context,
              google::cloud::internal::ImmutableOptions options,
-             google::pubsub::v1::AcknowledgeRequest const& request) {
+             google::pubsub::v1::AcknowledgeRequest const& request) mutable {
         return child_->AsyncAcknowledge(cq, std::move(context),
                                         std::move(options), request);
       },

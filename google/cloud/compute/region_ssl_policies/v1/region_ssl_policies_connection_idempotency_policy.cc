@@ -85,7 +85,7 @@ Idempotency RegionSslPoliciesConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency RegionSslPoliciesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_ssl_policies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<RegionSslPoliciesConnectionIdempotencyPolicy>

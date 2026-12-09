@@ -19,6 +19,7 @@
 #ifndef GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_VPN_TUNNELS_V1_VPN_TUNNELS_CONNECTION_H
 #define GOOGLE_CLOUD_CPP_GOOGLE_CLOUD_COMPUTE_VPN_TUNNELS_V1_VPN_TUNNELS_CONNECTION_H
 
+#include "google/cloud/compute/region_operations/v1/region_operations.pb.h"
 #include "google/cloud/compute/vpn_tunnels/v1/internal/vpn_tunnels_retry_traits.h"
 #include "google/cloud/compute/vpn_tunnels/v1/vpn_tunnels.pb.h"
 #include "google/cloud/compute/vpn_tunnels/v1/vpn_tunnels_connection_idempotency_policy.h"
@@ -51,19 +52,9 @@ class VpnTunnelsRetryPolicy : public ::google::cloud::RetryPolicy {
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - More than a prescribed number of transient failures is detected.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class VpnTunnelsLimitedErrorCountRetryPolicy : public VpnTunnelsRetryPolicy {
  public:
-  /**
-   * Create an instance that tolerates up to @p maximum_failures transient
-   * errors.
-   *
-   * @note Disable the retry loop by providing an instance of this policy with
-   *     @p maximum_failures == 0.
-   */
   explicit VpnTunnelsLimitedErrorCountRetryPolicy(int maximum_failures)
       : impl_(maximum_failures) {}
 
@@ -103,32 +94,9 @@ class VpnTunnelsLimitedErrorCountRetryPolicy : public VpnTunnelsRetryPolicy {
  * This policy stops retrying if:
  * - An RPC returns a non-transient error.
  * - The elapsed time in the retry loop exceeds a prescribed duration.
- *
- * In this class the following status codes are treated as transient errors:
- * - [`kUnavailable`](@ref google::cloud::StatusCode)
  */
 class VpnTunnelsLimitedTimeRetryPolicy : public VpnTunnelsRetryPolicy {
  public:
-  /**
-   * Constructor given a `std::chrono::duration<>` object.
-   *
-   * @tparam DurationRep a placeholder to match the `Rep` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the underlying
-   *     arithmetic type used to store the number of ticks. For our purposes it
-   *     is simply a formal parameter.
-   * @tparam DurationPeriod a placeholder to match the `Period` tparam for @p
-   *     duration's type. The semantics of this template parameter are
-   *     documented in `std::chrono::duration<>`. In brief, the length of the
-   *     tick in seconds, expressed as a `std::ratio<>`. For our purposes it is
-   *     simply a formal parameter.
-   * @param maximum_duration the maximum time allowed before the policy expires.
-   *     While the application can express this time in any units they desire,
-   *     the class truncates to milliseconds.
-   *
-   * @see https://en.cppreference.com/w/cpp/chrono/duration for more information
-   *     about `std::chrono::duration`.
-   */
   template <typename DurationRep, typename DurationPeriod>
   explicit VpnTunnelsLimitedTimeRetryPolicy(
       std::chrono::duration<DurationRep, DurationPeriod> maximum_duration)
@@ -168,15 +136,6 @@ class VpnTunnelsLimitedTimeRetryPolicy : public VpnTunnelsRetryPolicy {
 
 /**
  * The `VpnTunnelsConnection` object for `VpnTunnelsClient`.
- *
- * This interface defines virtual methods for each of the user-facing overload
- * sets in `VpnTunnelsClient`. This allows users to inject custom behavior
- * (e.g., with a Google Mock object) when writing tests that use objects of type
- * `VpnTunnelsClient`.
- *
- * To create a concrete instance, see `MakeVpnTunnelsConnection()`.
- *
- * For mocking, see `compute_vpn_tunnels_v1_mocks::MockVpnTunnelsConnection`.
  */
 class VpnTunnelsConnection {
  public:

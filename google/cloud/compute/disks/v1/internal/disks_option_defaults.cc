@@ -21,6 +21,9 @@
 #include "google/cloud/compute/disks/v1/disks_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,15 +35,13 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options DisksDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_DISKS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_DISKS_AUTHORITY", "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_disks_v1::DisksRetryPolicyOption>()) {
     options.set<compute_disks_v1::DisksRetryPolicyOption>(
-        compute_disks_v1::DisksLimitedTimeRetryPolicy(std::chrono::minutes(10))
+        compute_disks_v1::DisksLimitedTimeRetryPolicy(std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_disks_v1::DisksBackoffPolicyOption>()) {

@@ -21,6 +21,9 @@
 #include "google/cloud/compute/rollouts/v1/rollouts_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,16 +35,14 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options RolloutsDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_ROLLOUTS_ENDPOINT", "",
       "GOOGLE_CLOUD_CPP_ROLLOUTS_AUTHORITY", "compute.googleapis.com");
-  options = internal::PopulateGrpcOptions(std::move(options));
   if (!options.has<compute_rollouts_v1::RolloutsRetryPolicyOption>()) {
     options.set<compute_rollouts_v1::RolloutsRetryPolicyOption>(
         compute_rollouts_v1::RolloutsLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options.has<compute_rollouts_v1::RolloutsBackoffPolicyOption>()) {

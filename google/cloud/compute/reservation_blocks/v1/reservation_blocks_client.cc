@@ -17,7 +17,9 @@
 // source: google/cloud/compute/reservation_blocks/v1/reservation_blocks.proto
 
 #include "google/cloud/compute/reservation_blocks/v1/reservation_blocks_client.h"
+#include "google/cloud/compute/reservation_blocks/v1/reservation_blocks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

@@ -314,16 +314,18 @@ RegionInstanceGroupManagersTracingConnection::ListErrors(
       std::move(span), std::move(sr));
 }
 
-StatusOr<google::cloud::cpp::compute::v1::
-             RegionInstanceGroupManagersListInstancesResponse>
+StreamRange<google::cloud::cpp::compute::v1::ManagedInstance>
 RegionInstanceGroupManagersTracingConnection::ListManagedInstances(
     google::cloud::cpp::compute::region_instance_group_managers::v1::
-        ListManagedInstancesRequest const& request) {
+        ListManagedInstancesRequest request) {
   auto span = internal::MakeSpan(
       "compute_region_instance_group_managers_v1::"
       "RegionInstanceGroupManagersConnection::ListManagedInstances");
-  auto scope = opentelemetry::trace::Scope(span);
-  return internal::EndSpan(*span, child_->ListManagedInstances(request));
+  internal::OTelScope scope(span);
+  auto sr = child_->ListManagedInstances(std::move(request));
+  return internal::MakeTracedStreamRange<
+      google::cloud::cpp::compute::v1::ManagedInstance>(std::move(span),
+                                                        std::move(sr));
 }
 
 StreamRange<google::cloud::cpp::compute::v1::PerInstanceConfig>

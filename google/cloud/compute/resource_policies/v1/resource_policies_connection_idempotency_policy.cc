@@ -86,7 +86,7 @@ Idempotency ResourcePoliciesConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency ResourcePoliciesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::resource_policies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<ResourcePoliciesConnectionIdempotencyPolicy>

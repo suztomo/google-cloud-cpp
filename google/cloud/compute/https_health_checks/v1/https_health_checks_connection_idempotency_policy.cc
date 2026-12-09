@@ -69,7 +69,7 @@ Idempotency HttpsHealthChecksConnectionIdempotencyPolicy::PatchHttpsHealthCheck(
 Idempotency HttpsHealthChecksConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::https_health_checks::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency

@@ -104,7 +104,7 @@ Idempotency
 RegionBackendServicesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::region_backend_services::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 Idempotency

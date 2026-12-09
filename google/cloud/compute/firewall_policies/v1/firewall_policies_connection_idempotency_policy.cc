@@ -136,7 +136,7 @@ Idempotency FirewallPoliciesConnectionIdempotencyPolicy::SetIamPolicy(
 Idempotency FirewallPoliciesConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::firewall_policies::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<FirewallPoliciesConnectionIdempotencyPolicy>

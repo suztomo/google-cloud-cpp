@@ -34,8 +34,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 
 /**
  * Use with `google::cloud::Options` to configure the retry policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ExternalVpnGatewaysRetryPolicyOption {
   using Type = std::shared_ptr<ExternalVpnGatewaysRetryPolicy>;
@@ -43,8 +41,6 @@ struct ExternalVpnGatewaysRetryPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure the backoff policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ExternalVpnGatewaysBackoffPolicyOption {
   using Type = std::shared_ptr<BackoffPolicy>;
@@ -52,8 +48,6 @@ struct ExternalVpnGatewaysBackoffPolicyOption {
 
 /**
  * Use with `google::cloud::Options` to configure which operations are retried.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ExternalVpnGatewaysConnectionIdempotencyPolicyOption {
   using Type = std::shared_ptr<ExternalVpnGatewaysConnectionIdempotencyPolicy>;
@@ -62,8 +56,6 @@ struct ExternalVpnGatewaysConnectionIdempotencyPolicyOption {
 /**
  * Use with `google::cloud::Options` to configure the long-running operations
  * polling policy.
- *
- * @ingroup google-cloud-compute-options
  */
 struct ExternalVpnGatewaysPollingPolicyOption {
   using Type = std::shared_ptr<PollingPolicy>;
@@ -71,8 +63,6 @@ struct ExternalVpnGatewaysPollingPolicyOption {
 
 /**
  * The options applicable to ExternalVpnGateways.
- *
- * @ingroup google-cloud-compute-options
  */
 using ExternalVpnGatewaysPolicyOptionList =
     OptionList<ExternalVpnGatewaysRetryPolicyOption,

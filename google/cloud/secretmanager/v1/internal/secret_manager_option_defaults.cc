@@ -21,6 +21,9 @@
 #include "google/cloud/secretmanager/v1/secret_manager_options.h"
 #include "google/cloud/internal/populate_common_options.h"
 #include "google/cloud/internal/populate_grpc_options.h"
+#include "google/cloud/options.h"
+#include "google/cloud/version.h"
+#include "absl/strings/str_cat.h"
 #include <memory>
 #include <utility>
 
@@ -32,7 +35,6 @@ GOOGLE_CLOUD_CPP_INLINE_NAMESPACE_BEGIN
 namespace {
 auto constexpr kBackoffScaling = 2.0;
 }  // namespace
-
 Options SecretManagerServiceDefaultOptions(Options options) {
   options = internal::PopulateCommonOptions(
       std::move(options), "GOOGLE_CLOUD_CPP_SECRET_MANAGER_SERVICE_ENDPOINT",
@@ -42,7 +44,7 @@ Options SecretManagerServiceDefaultOptions(Options options) {
   if (!options.has<secretmanager_v1::SecretManagerServiceRetryPolicyOption>()) {
     options.set<secretmanager_v1::SecretManagerServiceRetryPolicyOption>(
         secretmanager_v1::SecretManagerServiceLimitedTimeRetryPolicy(
-            std::chrono::minutes(10))
+            std::chrono::minutes(30))
             .clone());
   }
   if (!options

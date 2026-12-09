@@ -17,7 +17,9 @@
 // source: google/cloud/compute/storage_pool_types/v1/storage_pool_types.proto
 
 #include "google/cloud/compute/storage_pool_types/v1/storage_pool_types_client.h"
+#include "google/cloud/compute/storage_pool_types/v1/storage_pool_types_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {

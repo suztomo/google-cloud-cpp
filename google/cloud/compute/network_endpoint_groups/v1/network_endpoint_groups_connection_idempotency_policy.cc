@@ -96,7 +96,7 @@ Idempotency
 NetworkEndpointGroupsConnectionIdempotencyPolicy::TestIamPermissions(
     google::cloud::cpp::compute::network_endpoint_groups::v1::
         TestIamPermissionsRequest const&) {
-  return Idempotency::kNonIdempotent;
+  return Idempotency::kIdempotent;
 }
 
 std::unique_ptr<NetworkEndpointGroupsConnectionIdempotencyPolicy>

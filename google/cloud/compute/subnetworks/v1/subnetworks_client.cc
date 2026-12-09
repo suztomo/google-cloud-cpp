@@ -17,7 +17,9 @@
 // source: google/cloud/compute/subnetworks/v1/subnetworks.proto
 
 #include "google/cloud/compute/subnetworks/v1/subnetworks_client.h"
+#include "google/cloud/compute/subnetworks/v1/subnetworks_options.h"
 #include <memory>
+#include <thread>
 #include <utility>
 
 namespace google {
